@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Komşuda Pişer Bize de Düşer</title>
-<meta name="claude:search" content="Mahalle içinde ev erzakı ve ev yemeği paylaşma girişiminin tanıtım ve ön kayıt sitesi. Ziyaretçi nasıl çalıştığını ve güvenli teslim kurallarını okur, park çemberini seçip mahallesine gelince haber almak için kaydolur. Esnafın gün sonu fazlası için de bir bölüm içerir. Lacivert, mavi ve buz mavisi renkli, bina girişi çizimli bir açılış sayfası. Bekleme listesi, ön kayıt sayfası, komşuluk ağı.">
+<meta name="claude:search" content="Mahalle içinde ev erzakı ve ev yemeği paylaşma girişiminin tanıtım ve ön kayıt sitesi. Ziyaretçi nasıl çalıştığını ve güvenli teslim kurallarını okur, park çemberini seçip mahallesine gelince haber almak için kaydolur. Esnafın her gün askıya koyduğu ürün için de bir bölüm içerir. Lacivert, mavi ve buz mavisi renkli, bina girişi çizimli bir açılış sayfası. Bekleme listesi, ön kayıt sayfası, komşuluk ağı.">
 <meta name="description" content="Evde fazla kalan erzakı ve ev yemeğini mahallendeki komşuyla paylaş. Bire bir, bina girişinde, ücretsiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
@@ -173,10 +173,10 @@ footer p{margin:0}
    <ul><li>Son kullanma tarihi geçmemiş</li><li>Küf, koku, bozulma yok</li><li>Açılmış paketse ağzı kapalı</li></ul></div>
   <div class="f"><h3>Ev yemeği</h3><p style="margin:0">Fazla pişen mutancana, kuru fasulye, sarma. İçindekiler ve alerjenler ilanda yazar.</p>
    <ul><li>Aynı gün pişmiş</li><li>Kapaklı kapta teslim</li><li>Kap bir sonraki teslimde geri döner</li></ul></div>
-  <div class="e" id="esnaf"><h3>Esnaftan</h3><p style="margin:0">Askıda ekmek geleneğinin devamı: fırının akşam kalan ekmeği, manavın elden çıkacak sebzesi, bakkalın ve marketin tarihi yaklaşan ürünü.</p>
-   <ul><li>Bedava verilir, satış yok</li><li>Reklam, logo, kampanya yok</li><li>Teslim dükkânın önünde</li></ul></div>
+  <div class="e" id="esnaf"><h3>Esnaftan: günün askısı</h3><p style="margin:0">Askıda ekmek geleneğinin devamı: fırın, manav, bakkal, makarnacı, tatlıcı her gün satıştaki taze ürünlerinden birini askıya koyar. Kısmetine kim çıkarsa o alır.</p>
+   <ul><li>Günde bir ürün, taze ve sağlam</li><li>Kalan ya da tarihi yaklaşan ürün konmaz</li><li>Bedava; reklam, kampanya yok</li><li>Teslim dükkânın önünde</li></ul></div>
  </div>
- <div class="esnaf"><p><b>Fırın, bakkal, manav ya da market misin?</b> Gün sonu fazlanı çöpe atmak yerine mahallene ücretsiz ver. Aynı kurallar senin için de geçerli.</p><a class="btn" href="#haber">Esnaf olarak katıl</a></div>
+ <div class="esnaf"><p><b>Esnaf mısın?</b> Her gün satıştaki ürünlerinden birini mahallene askıya koy: bir ekmek, bir paket makarna, bir tatlı. Ücretsiz, reklamsız, kuryesiz.</p><a class="btn" href="#haber">Esnaf olarak katıl</a></div>
  <p class="small" style="font-size:15px;color:var(--soft)">Her şey ücretsizdir. Para alışverişi yapılmaz.</p>
 </div></section>
 
@@ -196,7 +196,7 @@ footer p{margin:0}
   <div id="fields">
    <label for="ad">Adın</label><input id="ad" name="ad" autocomplete="given-name" required>
    <label for="ilet">E-posta ya da telefon</label><input id="ilet" name="iletisim" autocomplete="email" required>
-   <label for="kim">Nasıl katılıyorsun?</label><select id="kim" name="kim"><option value="">Komşu olarak</option><option>Fırın</option><option>Bakkal</option><option>Manav</option><option>Market</option><option>Başka bir esnaf</option></select>
+   <label for="kim">Nasıl katılıyorsun?</label><select id="kim" name="kim"><option value="">Komşu olarak</option><option>Fırın</option><option>Bakkal</option><option>Manav</option><option>Market</option><option>Makarnacı</option><option>Tatlıcı / çikolatacı</option><option>Başka bir esnaf</option></select>
    <label for="cem">En yakın park</label><select id="cem" name="cember"></select>
    <div id="digerW" hidden><label for="diger">Park ya da mahalle adı</label><input id="diger" name="diger" placeholder="Örn. Ihlamur, Fulya, Arnavutköy"></div>
    <label class="chk"><input type="checkbox" id="kvkk" required><span>Çemberim açılınca bu bilgilerle bana ulaşılmasını kabul ediyorum. Bilgilerim başka amaçla kullanılmaz ve istediğimde silinir.</span></label>
@@ -215,7 +215,7 @@ footer p{margin:0}
  <details><summary>Yemeğin içinde ne olduğunu nasıl bileceğim?</summary><p>Paylaşan kişi malzemeleri işaretler, alerjen içerenler (kuruyemiş, süt, gluten, yumurta, susam) ilanda ayrıca yazar.</p></details>
  <details><summary>Neden kurye yok?</summary><p>Kurye işin içine girince ücret, kâr ve kapıya gelen yabancılar da girer. Alan kişi kendisi gider: veren komşunun bina girişine ya da dükkânın önüne. Böylece paylaşım ücretsiz, güvenli ve yüz yüze kalır.</p></details>
  <details><summary>Neden satış yok?</summary><p>Burada her şey ücretsiz. Para girince paylaşım ticarete döner; güven, komşuluk ve “bugün benden, yarın senden” duygusu kaybolur. Esnaf da ürününü satmaz, askıda ekmek gibi mahalleye bırakır.</p></details>
- <details><summary>Esnaf nasıl katılır?</summary><p>Fırın, bakkal, manav ya da market, gün sonunda kalan ve hâlâ yenebilir ürünlerini ücretsiz ilan eder; komşu dükkânın önünden alır. Satış, reklam ve kampanya yapılmaz; bozuk ürün kuralı esnaf için de aynıdır.</p></details>
+ <details><summary>Esnaf nasıl katılır?</summary><p>Esnaf her gün satıştaki taze ürünlerinden birini “günün askısı” olarak ücretsiz ilan eder; ilk ayıran komşu dükkânın önünden alır. Kalan, tarihi yaklaşmış ya da açılmış ürün konmaz. Satış, reklam ve kampanya yapılmaz; bozuk ürün kuralı esnaf için de aynıdır.</p></details>
  <details><summary>Bozuk ürün gelirse?</summary><p>Uygulamadan bildirirsin. Farklı üç komşudan bildirim alan hesap kapatılır.</p></details>
 </div></section>
 

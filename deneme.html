@@ -56,6 +56,7 @@ form .btn{width:auto}
 @keyframes r{to{transform:rotate(360deg)}}
 .priv{font-size:13px;color:var(--soft)}
 .leaflet-container{font:14px "Nunito Sans",sans-serif}
+.leaflet-tile-pane{filter:saturate(.55) contrast(.95)}
 .me{width:18px;height:18px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 4px rgba(29,95,168,.3)}
 .pk{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
 .pk.sel{width:20px;height:20px;background:var(--blue);border-color:#fff;box-shadow:0 0 0 3px var(--blue)}
@@ -107,9 +108,9 @@ const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.kumi
 
 const $=id=>document.getElementById(id);
 const map=L.map('map',{zoomControl:true}).setView([39.1,35.2],6);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{
- maxZoom:19,subdomains:'abcd',
- attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+ maxZoom:19,
+ attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları'}).addTo(map);
 
 const katman=L.layerGroup().addTo(map);
 let son=null; // {lat,lon,parklar}

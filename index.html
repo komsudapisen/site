@@ -233,7 +233,7 @@ const CEMBERLER=[
  {id:'macka',ad:'Maçka Parkı',yer:'Şişli / Beşiktaş',durum:'kayit'}];
 const DURUM={acik:['open','Vitrin açık'],pilot:['','Pilot · yakında açılıyor'],kayit:['','Ön kayıt açık']};
 // Ön kayıt formu: Google Form bağlanınca doldurulacak.
-const FORM={action:'https://docs.google.com/forms/d/e/1FAIpQLSciFRkyYDWxkAm3G0Jx92RMoqwLCWsbCQQNjA5Rs0K-Abo4EQ/formResponse',yedek:'https://docs.google.com/forms/d/e/1FAIpQLSciFRkyYDWxkAm3G0Jx92RMoqwLCWsbCQQNjA5Rs0K-Abo4EQ/viewform',alan:{ad:'entry.271151146',iletisim:'entry.1594263298',cember:'entry.2141493164'}};
+const FORM={action:'https://docs.google.com/forms/d/e/1FAIpQLSciPmx0Ddat8AZFm7SlOYAoOGhGlgd58AcDVBUgcxnrZM8EWg/formResponse',yedek:'https://docs.google.com/forms/d/e/1FAIpQLSciPmx0Ddat8AZFm7SlOYAoOGhGlgd58AcDVBUgcxnrZM8EWg/viewform',alan:{ad:'entry.315364279',iletisim:'entry.859618867',cember:'entry.377949354'}};
 
 const $=id=>document.getElementById(id);
 $('circ').innerHTML=CEMBERLER.map(c=>{const [k,t]=DURUM[c.durum];return `<div><i></i><div><h3>${c.ad}</h3><div style="color:var(--soft);font-size:14px">${c.yer}</div><span class="${k}">${t}</span></div></div>`}).join('');

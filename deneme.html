@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Komşu · Çemberini bul (deneme)</title>
+<meta name="description" content="Komşu deneme sayfası: konumunu ver ya da semtini yaz, sistem seni en yakın parkın 600 metrelik çemberine yerleştirsin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<style>
+:root{--nav:#0b2545;--blue:#1d5fa8;--sky:#9fd3f7;--ice:#e6f2fc;--light:#f7fbfe;--ink:#0b1d33;--soft:#46607e;--pale:#cfe8fb;--line:#d6e6f5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--light);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;margin:0;line-height:1.1}
+a{color:inherit}
+.top{background:var(--nav);color:#fff;padding:12px max(4vw,16px);display:flex;align-items:center;gap:12px}
+.logo{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:50%;border:3px solid var(--sky);display:grid;place-items:center;font-style:normal}
+.logo i:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--sky)}
+.pill{font-size:13px;font-weight:800;background:var(--sky);color:var(--nav);border-radius:99px;padding:3px 10px}
+.top .back{margin-left:auto;font-size:14px;color:var(--pale);text-decoration:none}
+.top .back:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:20px max(4vw,16px) 40px;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);grid-template-areas:"intro map" "ctrl map" "res map" "priv map";grid-template-rows:auto auto auto 1fr;gap:14px 20px;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "ctrl" "map" "res" "priv";grid-template-rows:none}}
+.intro{grid-area:intro}.ctrl{grid-area:ctrl}.res{grid-area:res}.priv{grid-area:priv;margin:0}.mapcol{grid-area:map;position:sticky;top:12px}
+.intro h1{font-size:clamp(28px,4vw,36px);color:var(--nav)}
+.intro p{margin:8px 0 0;color:var(--soft)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.btn{font:800 16px "Nunito Sans",sans-serif;border:0;border-radius:12px;padding:12px 16px;cursor:pointer;background:var(--blue);color:#fff;width:100%}
+.btn:hover{background:var(--nav)}
+.btn.ghost{background:var(--ice);color:var(--nav)}
+.btn.ghost:hover{background:var(--pale)}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.or{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:14px;margin:10px 0}
+.or:before,.or:after{content:"";height:1px;background:var(--line);flex:1}
+form{display:flex;gap:8px}
+input{font:16px "Nunito Sans",sans-serif;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;flex:1;background:#fff;color:var(--ink)}
+form .btn{width:auto}
+.hint{font-size:14px;color:var(--soft);margin:10px 0 0}
+#map{height:min(68vh,620px);border-radius:18px;border:1px solid var(--line);background:var(--ice)}
+@media(max-width:860px){#map{height:56vh}.mapcol{position:static}}
+.res h2{font-size:22px;color:var(--nav)}
+.res .d{color:var(--soft);margin:4px 0 10px}
+.tag{display:inline-block;font-size:13px;font-weight:800;border-radius:99px;padding:3px 10px;background:var(--ice);color:var(--blue)}
+.tag.open{background:var(--blue);color:#fff}
+.res ol{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.res li button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:10px;width:100%;padding:8px 10px;border-radius:10px;background:var(--light);box-sizing:border-box}
+.res li button:hover,.res li button:focus-visible{background:var(--ice)}
+.res li button[aria-current=true]{background:var(--ice);font-weight:800}
+.res li span:last-child{color:var(--soft);white-space:nowrap}
+.res .cta{margin-top:14px;display:block;text-align:center;text-decoration:none}
+.msg{padding:10px 12px;border-radius:12px;background:var(--ice);color:var(--nav);font-size:15px}
+.load{display:flex;align-items:center;gap:10px;color:var(--soft)}
+.load:before{content:"";width:18px;height:18px;border-radius:50%;border:3px solid var(--pale);border-top-color:var(--blue);animation:r 0.8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+.priv{font-size:13px;color:var(--soft)}
+.leaflet-container{font:14px "Nunito Sans",sans-serif}
+.me{width:18px;height:18px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 4px rgba(29,95,168,.3)}
+.pk{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.pk.sel{width:20px;height:20px;background:var(--blue);border-color:#fff;box-shadow:0 0 0 3px var(--blue)}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="logo" href="./"><i></i>Komşu</a><span class="pill">Deneme</span>
+ <a class="back" href="./">Ana sayfaya dön</a>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+   <h1>Çemberini bul</h1>
+   <p>Komşu, seni evine en yakın parkın çevresindeki 600 metrelik çembere yerleştirir. Türkiye’nin her yerinde çalışır; parklar haritadan kendiliğinden gelir.</p>
+  </div>
+
+  <div class="card ctrl">
+   <button class="btn" id="konum" type="button">📍 Konumumu bul</button>
+   <div class="or">ya da</div>
+   <form id="ara">
+    <label for="q" class="sr" style="position:absolute;left:-9999px">Semt ya da sokak</label>
+    <input id="q" placeholder="Semt, sokak ya da park yaz" autocomplete="off">
+    <button class="btn" type="submit">Ara</button>
+   </form>
+   <p class="hint">Haritada evinin yakınına dokunarak da deneyebilirsin.</p>
+   <button class="btn ghost" id="ornek" type="button" style="margin-top:10px">Örnek: Abbasağa Parkı, Beşiktaş</button>
+  </div>
+
+  <div class="mapcol"><div id="map" role="application" aria-label="Harita: parklar ve çemberin"></div></div>
+  <div class="card res" id="sonuc" aria-live="polite">
+   <p class="msg" style="margin:0">Henüz bir yer seçmedin. Konumunu ver, semtini yaz ya da haritaya dokun.</p>
+  </div>
+
+  <p class="priv">Konumun kaydedilmez ve kimseyle paylaşılmaz. Park aramak için yalnızca yaklaşık konum (yaklaşık 100 metre hassasiyetle) OpenStreetMap’e sorulur. Bu sayfa bir denemedir; kayıt almaz.</p>
+
+</main>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script>
+const YARICAP=600, ARAMA=2000;
+// Bizim çemberlerimiz: sitedeki listeyle aynı. Durumlar elle güncellenir.
+const BILINEN=[
+ {ad:'Abbasağa Parkı',durum:'pilot'},
+ {ad:'Yıldız Parkı',durum:'kayit'},
+ {ad:'Maçka Parkı',durum:'kayit'}];
+const DURUM={acik:['open','Vitrin açık'],pilot:['','Pilot · 15 kişi olunca açılıyor'],kayit:['','Ön kayıt açık · 15 kişi olunca açılır'],yeni:['','Henüz kimse yok · ilk sen ol']};
+const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+
+const $=id=>document.getElementById(id);
+const map=L.map('map',{zoomControl:true}).setView([39.1,35.2],6);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{
+ maxZoom:19,subdomains:'abcd',
+ attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+
+const katman=L.layerGroup().addTo(map);
+let son=null; // {lat,lon,parklar}
+
+function mesafe(a,b,c,d){const R=6371000,r=x=>x*Math.PI/180;const x=r(c-a),y=r(d-b);
+ const h=Math.sin(x/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+const m=x=>x<1000?Math.round(x/10)*10+' m':(x/1000).toFixed(1).replace('.',',')+' km';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const kucuk=s=>s.toLocaleLowerCase('tr');
+function durumu(ad){const b=BILINEN.find(x=>kucuk(ad).includes(kucuk(x.ad.replace(' Parkı',''))));return b?b.durum:'yeni'}
+
+function yaz(html){$('sonuc').innerHTML=html}
+function yukleniyor(t){yaz('<div class="load">'+esc(t)+'</div>')}
+
+async function parklar(lat,lon){
+ const q=`[out:json][timeout:25];(way["leisure"="park"](around:${ARAMA},${lat},${lon});relation["leisure"="park"](around:${ARAMA},${lat},${lon}););out center tags;`;
+ let hata;
+ for(const u of OVERPASS){
+  try{
+   const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),20000);
+   const r=await fetch(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'},signal:ctl.signal});
+   clearTimeout(t);
+   if(!r.ok)throw new Error('HTTP '+r.status);
+   const j=await r.json();
+   const liste=[],gor=new Set();
+   for(const e of j.elements||[]){
+    const c=e.center||(e.lat?{lat:e.lat,lon:e.lon}:null);if(!c)continue;
+    const ad=(e.tags&&(e.tags['name:tr']||e.tags.name))||null;
+    if(!ad)continue; // isimsiz küçük yeşil alanları atla
+    const anahtar=kucuk(ad);if(gor.has(anahtar))continue;gor.add(anahtar);
+    liste.push({ad,lat:c.lat,lon:c.lon,uz:mesafe(lat,lon,c.lat,c.lon)});
+   }
+   return liste.sort((a,b)=>a.uz-b.uz);
+  }catch(e){hata=e}
+ }
+ throw hata||new Error('Parklar alınamadı');
+}
+
+async function yerlestir(lat,lon,etiket){
+ // gizlilik: konumu yaklaşık 100 metreye yuvarla
+ lat=Math.round(lat*1000)/1000;lon=Math.round(lon*1000)/1000;
+ katman.clearLayers();
+ L.marker([lat,lon],{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18]}),title:'Sen'}).addTo(katman);
+ map.setView([lat,lon],15);
+ yukleniyor('Yakındaki parklar aranıyor…');
+ let liste;
+ try{liste=await parklar(lat,lon)}catch(e){
+  yaz('<p class="msg" style="margin:0">Parklar şu an alınamadı. Harita sunucusu yoğun olabilir; birkaç saniye sonra tekrar dene.</p>');return}
+ son={lat,lon,liste,etiket};
+ if(!liste.length){
+  L.circle([lat,lon],{radius:YARICAP,color:'#1d5fa8',weight:2,dashArray:'6 6',fillColor:'#9fd3f7',fillOpacity:.15}).addTo(katman);
+  yaz(`<span class="tag">Yeni çember</span><h2 style="margin-top:8px">Yakınında isimli park yok</h2>
+   <p class="d">2 km içinde park bulunamadı. Böyle yerlerde çember senin bulunduğun noktanın çevresinde açılır; teslim noktası olarak cami avlusu, meydan ya da bir esnaf önü seçilir.</p>
+   <a class="btn cta" href="./#haber">Bu bölge için haber ver</a>`);
+  return}
+ sec(0);
+}
+
+function sec(i){
+ const {lat,lon,liste}=son,p=liste[i];
+ katman.clearLayers();
+ L.marker([lat,lon],{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18]}),title:'Sen'}).addTo(katman).bindTooltip('Sen');
+ const cember=L.circle([p.lat,p.lon],{radius:YARICAP,color:'#1d5fa8',weight:2.5,fillColor:'#9fd3f7',fillOpacity:.22}).addTo(katman);
+ liste.slice(0,8).forEach((q,j)=>{
+  const mk=L.marker([q.lat,q.lon],{icon:L.divIcon({className:'',html:`<div class="pk${j===i?' sel':''}"></div>`,iconSize:j===i?[20,20]:[14,14]}),title:q.ad}).addTo(katman);
+  mk.bindTooltip(q.ad);mk.on('click',()=>sec(j));
+ });
+ map.fitBounds(cember.getBounds().extend([lat,lon]),{padding:[30,30],maxZoom:16});
+ const ic=p.uz<=YARICAP, d=durumu(p.ad), [cls,txt]=DURUM[d];
+ const diger=liste.slice(0,6).map((q,j)=>`<li><button type="button" data-i="${j}" aria-current="${j===i}"><span>${esc(q.ad)}</span><span>${m(q.uz)}</span></button></li>`).join('');
+ yaz(`<span class="tag ${cls}">${esc(txt)}</span>
+  <h2 style="margin-top:8px">${esc(p.ad)} çemberi</h2>
+  <p class="d">${ic?`Parka ${m(p.uz)} uzaktasın, 600 metrelik çemberin içindesin.`:`Parka ${m(p.uz)} uzaktasın. Çemberin biraz dışında kalıyorsun ama en yakın park bu; seni buraya yazarız.`}</p>
+  <div style="font-weight:800;font-size:15px">Yakındaki parklar</div>
+  <ol>${diger}</ol>
+  <a class="btn cta" href="./#haber">Bu çember için haber ver</a>`);
+ $('sonuc').querySelectorAll('li button').forEach(b=>b.onclick=()=>sec(+b.dataset.i));
+}
+
+$('konum').onclick=()=>{
+ if(!window.isSecureContext||!navigator.geolocation){
+  yaz('<p class="msg" style="margin:0">Tarayıcın şu an konum vermiyor. Semtini yaz ya da haritaya dokun.</p>');return}
+ yukleniyor('Konumun alınıyor…');
+ navigator.geolocation.getCurrentPosition(
+  p=>yerlestir(p.coords.latitude,p.coords.longitude,'Konumun'),
+  ()=>yaz('<p class="msg" style="margin:0">Konum izni verilmedi. Sorun değil: semtini yaz ya da haritada evinin yakınına dokun.</p>'),
+  {enableHighAccuracy:false,timeout:15000,maximumAge:60000});
+};
+
+$('ara').onsubmit=async e=>{
+ e.preventDefault();const q=$('q').value.trim();if(!q)return;
+ yukleniyor('“'+q+'” aranıyor…');
+ try{
+  const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=tr&accept-language=tr&q='+encodeURIComponent(q));
+  const j=await r.json();
+  if(!j.length){yaz('<p class="msg" style="margin:0">Bu adı bulamadık. Semt ve ilçeyi birlikte yazmayı dene, örneğin “Kocatepe, Giresun”.</p>');return}
+  yerlestir(+j[0].lat,+j[0].lon,j[0].display_name);
+ }catch(_){yaz('<p class="msg" style="margin:0">Arama şu an yapılamadı. Haritaya dokunarak deneyebilirsin.</p>')}
+};
+
+$('ornek').onclick=()=>yerlestir(41.0466,29.0027,'Örnek');
+map.on('click',e=>yerlestir(e.latlng.lat,e.latlng.lng,'Seçtiğin nokta'));
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Komşuda Pişer Bize de Düşer</title>
-<meta name="claude:search" content="Mahalle içinde ev erzakı ve ev yemeği paylaşma girişiminin tanıtım ve ön kayıt sitesi. Ziyaretçi nasıl çalıştığını ve güvenli teslim kurallarını okur, park çemberini seçip mahallesine gelince haber almak için kaydolur. Kırmızı, yeşil ve safran renkli, bina girişi çizimli bir açılış sayfası. Bekleme listesi, ön kayıt sayfası, komşuluk ağı.">
+<meta name="claude:search" content="Mahalle içinde ev erzakı ve ev yemeği paylaşma girişiminin tanıtım ve ön kayıt sitesi. Ziyaretçi nasıl çalıştığını ve güvenli teslim kurallarını okur, park çemberini seçip mahallesine gelince haber almak için kaydolur. Esnafın gün sonu fazlası için de bir bölüm içerir. Kırmızı, yeşil ve safran renkli, bina girişi çizimli bir açılış sayfası. Bekleme listesi, ön kayıt sayfası, komşuluk ağı.">
 <meta name="description" content="Evde fazla kalan erzakı ve ev yemeğini mahallendeki komşuyla paylaş. Bire bir, bina girişinde, ücretsiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
@@ -57,6 +57,10 @@ a{color:inherit}
 .share{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
 .share>div{border-radius:20px;padding:22px;background:var(--park2)}
 .share>div.f{background:var(--nar2)}
+.share>div.e{background:light-dark(#fff3cf,#33280d)}
+.esnaf{background:var(--park2);border-radius:22px;padding:24px;margin-top:24px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.esnaf p{margin:0;max-width:62ch}
+.esnaf .btn{background:var(--park);color:#fff}
 .share ul{margin:8px 0 0;padding-left:20px}.share li{margin:6px 0}
 .circ{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:8px}
 .circ div{border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;background:var(--card)}
@@ -89,7 +93,7 @@ footer p{margin:0}
 <header class="top"><div class="in">
  <a class="logo" href="#"><svg viewBox="0 0 60 60" width="34" height="34" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="#fff"/><path d="M12 32h36a18 13 0 0 1-36 0z" fill="#b3122e"/><rect x="10" y="28" width="40" height="5" rx="2.5" fill="#ffb703"/><path d="M24 22c0-5 5-5 5-10M33 22c0-5 5-5 5-10" stroke="#b3122e" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Komşuda Pişer</a>
  <nav aria-label="Sayfa bölümleri">
-  <a href="#nasil" class="opt">Nasıl çalışır</a><a href="#guvenli" class="opt">Güvenli teslim</a><a href="#cemberler" class="opt">Çemberler</a><a href="#haber">Haber ver</a>
+  <a href="#nasil" class="opt">Nasıl çalışır</a><a href="#guvenli" class="opt">Güvenli teslim</a><a href="#esnaf" class="opt">Esnaf</a><a href="#cemberler" class="opt">Çemberler</a><a href="#haber">Haber ver</a>
  </nav>
 </div></header>
 
@@ -169,7 +173,10 @@ footer p{margin:0}
    <ul><li>Son kullanma tarihi geçmemiş</li><li>Küf, koku, bozulma yok</li><li>Açılmış paketse ağzı kapalı</li></ul></div>
   <div class="f"><h3>Ev yemeği</h3><p style="margin:0">Fazla pişen mutancana, kuru fasulye, sarma. İçindekiler ve alerjenler ilanda yazar.</p>
    <ul><li>Aynı gün pişmiş</li><li>Kapaklı kapta teslim</li><li>Kap bir sonraki teslimde geri döner</li></ul></div>
+  <div class="e" id="esnaf"><h3>Esnaftan</h3><p style="margin:0">Fırının akşam kalan ekmeği, manavın elden çıkacak sebzesi, bakkalın ve marketin tarihi yaklaşan ürünü.</p>
+   <ul><li>Bedava verilir, satış yok</li><li>Reklam, logo, kampanya yok</li><li>Teslim dükkânın önünde</li></ul></div>
  </div>
+ <div class="esnaf"><p><b>Fırın, bakkal, manav ya da market misin?</b> Gün sonu fazlanı çöpe atmak yerine mahallene ücretsiz ver. Aynı kurallar senin için de geçerli.</p><a class="btn" href="#haber">Esnaf olarak katıl</a></div>
  <p class="small" style="font-size:15px;color:var(--soft)">Her şey ücretsizdir. Para alışverişi yapılmaz.</p>
 </div></section>
 
@@ -189,6 +196,7 @@ footer p{margin:0}
   <div id="fields">
    <label for="ad">Adın</label><input id="ad" name="ad" autocomplete="given-name" required>
    <label for="ilet">E-posta ya da telefon</label><input id="ilet" name="iletisim" autocomplete="email" required>
+   <label for="kim">Nasıl katılıyorsun?</label><select id="kim" name="kim"><option value="">Komşu olarak</option><option>Fırın</option><option>Bakkal</option><option>Manav</option><option>Market</option><option>Başka bir esnaf</option></select>
    <label for="cem">En yakın park</label><select id="cem" name="cember"></select>
    <div id="digerW" hidden><label for="diger">Park ya da mahalle adı</label><input id="diger" name="diger" placeholder="Örn. Ihlamur, Fulya, Arnavutköy"></div>
    <label class="chk"><input type="checkbox" id="kvkk" required><span>Çemberim açılınca bu bilgilerle bana ulaşılmasını kabul ediyorum. Bilgilerim başka amaçla kullanılmaz ve istediğimde silinir.</span></label>
@@ -205,6 +213,7 @@ footer p{margin:0}
  <details><summary>Neden parkta buluşmuyoruz?</summary><p>Park yalnızca mahalleyi tanımlar. Kalabalıkta kimin kim olduğu bilinmez; bire bir, bina girişinde teslim daha güvenli.</p></details>
  <details><summary>Adresimi herkes görecek mi?</summary><p>Hayır. İlanda yalnızca “apartman kapısı önü” gibi bir bilgi görünür. Tam adres yalnızca ürününü ayıran tek kişiye açılır.</p></details>
  <details><summary>Yemeğin içinde ne olduğunu nasıl bileceğim?</summary><p>Paylaşan kişi malzemeleri işaretler, alerjen içerenler (kuruyemiş, süt, gluten, yumurta, susam) ilanda ayrıca yazar.</p></details>
+ <details><summary>Esnaf nasıl katılır?</summary><p>Fırın, bakkal, manav ya da market, gün sonunda kalan ve hâlâ yenebilir ürünlerini ücretsiz ilan eder; komşu dükkânın önünden alır. Satış, reklam ve kampanya yapılmaz; bozuk ürün kuralı esnaf için de aynıdır.</p></details>
  <details><summary>Bozuk ürün gelirse?</summary><p>Uygulamadan bildirirsin. Farklı üç komşudan bildirim alan hesap kapatılır.</p></details>
 </div></section>
 
@@ -231,7 +240,7 @@ $('cem').onchange=e=>{$('digerW').hidden=e.target.value!=='diger'};
 
 $('f').addEventListener('submit',async e=>{
  e.preventDefault();
- const ad=$('ad').value.trim(),il=$('ilet').value.trim(),cs=$('cem').value,cem=cs==='diger'?($('diger').value.trim()||'Başka bir yer'):cs;
+ const ad=$('ad').value.trim(),il=$('ilet').value.trim(),cs=$('cem').value,kim=$('kim').value,park=cs==='diger'?($('diger').value.trim()||'Başka bir yer'):cs,cem=park+(kim?' · Esnaf: '+kim:'');
  if(!ad||!il){$('err').textContent='Adını ve sana nasıl ulaşacağımızı yaz.';return}
  if(!/@|\d{7,}/.test(il.replace(/\s/g,''))){$('err').textContent='Geçerli bir e-posta ya da telefon yaz.';return}
  if(!$('kvkk').checked){$('err').textContent='Devam etmek için onay kutusunu işaretle.';return}
@@ -243,7 +252,7 @@ $('f').addEventListener('submit',async e=>{
   if(!sent){const u=FORM.yedek+'?usp=pp_url&'+[[FORM.alan.ad,ad],[FORM.alan.iletisim,il],[FORM.alan.cember,cem]].map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');$('err').innerHTML='Buradan gönderilemedi. <a href="'+u+'">Kaydını Google Formlar’da tamamla</a>';return}
  }
  $('fields').style.display='none';$('ok').style.display='block';
- $('okT').textContent=`${ad}, ${cem} çemberi açıldığında sana haber vereceğiz.`;
+ $('okT').textContent=`${ad}, ${park} çemberi açıldığında sana haber vereceğiz.`;
 });
 }
 </script>

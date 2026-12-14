@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Komşu · Komşuda pişer, bize de düşer</title>
-<meta name="claude:search" content="Mahalle içinde ev erzakı ve ev yemeği paylaşma girişiminin tanıtım ve ön kayıt sitesi. Ziyaretçi nasıl çalıştığını ve güvenli teslim kurallarını okur, park çemberini seçip mahallesine gelince haber almak için kaydolur. Esnafın her gün askıya koyduğu ürün için de bir bölüm içerir. Lacivert, mavi ve buz mavisi renkli, bina girişi çizimli bir açılış sayfası. Bekleme listesi, ön kayıt sayfası, komşuluk ağı.">
+<meta name="claude:search" content="Mahalle içinde ev erzakı ve ev yemeği paylaşma girişiminin tanıtım ve ön kayıt sitesi. Ziyaretçi nasıl çalıştığını ve güvenli teslim kurallarını okur, park çemberini seçip mahallesine gelince haber almak için kaydolur. Esnafın, kendi seçtiği sıklıkta ve ürünle mahalleye ücretsiz paylaşımı için de bir bölüm içerir. Lacivert, mavi ve buz mavisi renkli, bina girişi çizimli bir açılış sayfası. Bekleme listesi, ön kayıt sayfası, komşuluk ağı.">
 <meta name="description" content="Evde fazla kalan erzakı, ev yemeğini ve iyi durumdaki eşyayı mahallendeki komşuyla paylaş. Bire bir, bina girişinde, ücretsiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
@@ -177,10 +177,10 @@ footer p{margin:0}
    <ul><li>Aynı gün pişmiş</li><li>Kapaklı kapta teslim</li><li>Kap bir sonraki teslimde geri döner</li></ul></div>
   <div class="g"><h3>Eşya</h3><p style="margin:0">İyi durumdaki mont, tabak seti, kitap, oyuncak. Atmaya kıyamadığın ama kullanmadığın ne varsa.</p>
    <ul><li>Temiz ve sağlam</li><li>Yırtık, kırık, eksik parçalı olmaz</li><li>Fotoğrafı gerçek hâlini gösterir</li></ul></div>
-  <div class="e" id="esnaf"><h3>Esnaftan: günün askısı</h3><p style="margin:0">Askıda ekmek geleneğinin devamı: fırın, manav, bakkal, makarnacı, tatlıcı her gün satıştaki taze ürünlerinden birini askıya koyar. Kısmetine kim çıkarsa o alır.</p>
-   <ul><li>Günde bir ürün, taze ve sağlam</li><li>Kalan ya da tarihi yaklaşan ürün konmaz</li><li>Bedava; reklam, kampanya yok</li><li>Teslim dükkânın önünde</li></ul></div>
+  <div class="e" id="esnaf"><h3>Esnaftan paylaşım</h3><p style="margin:0">Fırın, manav, kahveci, tuhafiye, beyaz eşyacı… Her dükkân ne paylaşacağına ve ne sıklıkla paylaşacağına kendisi karar verir: günde, haftada ya da ayda bir. Kimse kimseye muhtaç değil; herkes herkesle paylaşır.</p>
+   <ul><li>Satışta olan, yeni ve sağlam ürün</li><li>Kalan ya da tarihi yaklaşan ürün konmaz</li><li>Bedava; reklam, kampanya yok</li><li>İlk ayıran alır, teslim dükkânın önünde</li></ul></div>
  </div>
- <div class="esnaf"><p><b>Esnaf mısın?</b> Her gün satıştaki ürünlerinden birini mahallene askıya koy: bir ekmek, bir paket makarna, bir tatlı. Ücretsiz, reklamsız, kuryesiz.</p><a class="btn" href="#haber">Esnaf olarak katıl</a></div>
+ <div class="esnaf"><p><b>Esnaf mısın?</b> Dükkânından mahallene bir şey paylaş: bir ekmek, bir kahve, bir makara iplik. Ne zaman ve ne sıklıkla, sen karar verirsin. Vitrinine “Komşu’ya üyedir” etiketi gelir. Ücretsiz, reklamsız, kuryesiz.</p><a class="btn" href="#haber">Esnaf olarak katıl</a></div>
  <p class="small" style="font-size:15px;color:var(--soft)">Her şey ücretsizdir. Para alışverişi yapılmaz.</p>
 </div></section>
 
@@ -200,7 +200,7 @@ footer p{margin:0}
   <div id="fields">
    <label for="ad">Adın</label><input id="ad" name="ad" autocomplete="given-name" required>
    <label for="ilet">E-posta ya da telefon</label><input id="ilet" name="iletisim" autocomplete="email" required>
-   <label for="kim">Nasıl katılıyorsun?</label><select id="kim" name="kim"><option value="">Komşu olarak</option><option>Fırın</option><option>Bakkal</option><option>Manav</option><option>Market</option><option>Makarnacı</option><option>Tatlıcı / çikolatacı</option><option>Başka bir esnaf</option></select>
+   <label for="kim">Nasıl katılıyorsun?</label><select id="kim" name="kim"><option value="">Komşu olarak</option><option>Fırın</option><option>Bakkal</option><option>Manav</option><option>Market</option><option>Makarnacı</option><option>Tatlıcı / çikolatacı</option><option>Kahveci</option><option>Tuhafiye</option><option>Beyaz eşyacı</option><option>Firma / marka</option><option>Başka bir esnaf</option></select>
    <label for="cem">En yakın park</label><select id="cem" name="cember"></select>
    <div id="digerW" hidden><label for="diger">Park ya da mahalle adı</label><input id="diger" name="diger" placeholder="Örn. Ihlamur, Fulya, Arnavutköy"></div>
    <label class="chk"><input type="checkbox" id="kvkk" required><span>Çemberim açılınca bu bilgilerle bana ulaşılmasını kabul ediyorum. Bilgilerim başka amaçla kullanılmaz ve istediğimde silinir.</span></label>
@@ -218,8 +218,9 @@ footer p{margin:0}
  <details><summary>Adresimi herkes görecek mi?</summary><p>Hayır. İlanda yalnızca “apartman kapısı önü” gibi bir bilgi görünür. Tam adres yalnızca ürününü ayıran tek kişiye açılır.</p></details>
  <details><summary>Yemeğin içinde ne olduğunu nasıl bileceğim?</summary><p>Paylaşan kişi malzemeleri işaretler, alerjen içerenler (kuruyemiş, süt, gluten, yumurta, susam) ilanda ayrıca yazar.</p></details>
  <details><summary>Neden kurye yok?</summary><p>Kurye işin içine girince ücret, kâr ve kapıya gelen yabancılar da girer. Alan kişi kendisi gider: veren komşunun bina girişine ya da dükkânın önüne. Böylece paylaşım ücretsiz, güvenli ve yüz yüze kalır.</p></details>
- <details><summary>Neden satış yok?</summary><p>Burada her şey ücretsiz. Para girince paylaşım ticarete döner; güven, komşuluk ve “bugün benden, yarın senden” duygusu kaybolur. Esnaf da ürününü satmaz, askıda ekmek gibi mahalleye bırakır.</p></details>
- <details><summary>Esnaf nasıl katılır?</summary><p>Esnaf her gün satıştaki taze ürünlerinden birini “günün askısı” olarak ücretsiz ilan eder; ilk ayıran komşu dükkânın önünden alır. Kalan, tarihi yaklaşmış ya da açılmış ürün konmaz. Satış, reklam ve kampanya yapılmaz; bozuk ürün kuralı esnaf için de aynıdır.</p></details>
+ <details><summary>Neden satış yok?</summary><p>Burada her şey ücretsiz. Para girince paylaşım ticarete döner; güven, komşuluk ve “bugün benden, yarın senden” duygusu kaybolur. Esnaf da ürününü satmaz, mahalleyle paylaşır.</p></details>
+ <details><summary>Esnaf nasıl katılır?</summary><p>Esnaf, satıştaki ürünlerinden birini ücretsiz paylaşım olarak ilan eder; ne paylaşacağına ve ne sıklıkla paylaşacağına kendisi karar verir. İlk ayıran komşu dükkânın önünden alır. Kalan, tarihi yaklaşmış ya da açılmış ürün konmaz. Satış, reklam ve kampanya yapılmaz; bozuk ürün kuralı esnaf için de aynıdır. Katılan dükkânın vitrinine “Komşu’ya üyedir” etiketi verilir.</p></details>
+ <details><summary>Büyük firmalar da katılabilir mi?</summary><p>Evet, aynı kurallarla: paylaşım bedavadır, reklam, logo ya da kampanya yapılmaz. Firma ne kadar büyük olursa olsun, ilan mahalledeki dükkânının önünde teslim edilen sıradan bir komşu paylaşımıdır.</p></details>
  <details><summary>Eşya da paylaşılır mı?</summary><p>Evet. İyi durumdaki giysi, mutfak eşyası, kitap ya da oyuncak paylaşılabilir. Kırık, yırtık, lekeli ya da eksik parçalı eşya konmaz; kötü durumda eşya veren hesap da bozuk ürün kuralıyla aynı şekilde kapatılır.</p></details>
  <details><summary>Bozuk ürün gelirse?</summary><p>Uygulamadan bildirirsin. Farklı üç komşudan bildirim alan hesap kapatılır.</p></details>
 </div></section>

@@ -423,7 +423,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--esp);box-shadow:0 0 0
 .sofra .masa .cz{fill:none}
 .sofra .masa path.cz:first-child{fill:var(--esp)}
 .sofra .tabela{fill:var(--esp);stroke:var(--krem);stroke-width:.9;transition:fill .25s}
-.sofra .ad{font:400 10.5px 'Jost',system-ui,sans-serif;fill:var(--krem);letter-spacing:.03em}
+.sofra .ad{font:400 9.6px 'Jost',system-ui,sans-serif;fill:var(--krem);letter-spacing:.03em}
 .sofra .sayi{font:300 10px 'Jost',sans-serif;fill:var(--krem);opacity:.8}
 .sofra .kab{cursor:pointer}
 .sofra .kab:hover .tabela,.sofra .kab:focus-visible .tabela{fill:var(--esp2)}

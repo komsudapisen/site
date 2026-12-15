@@ -321,7 +321,7 @@ function davetBagla() {
 }
 
 /* ---------- vitrin: kapı açılır, içeride uzun ince sofra, çanaklar ve eşya çuvalı ---------- */
-const CANAK = [['sicak', 72], ['atistirmalik', 152], ['icecek', 232], ['erzak', 308]];
+const CANAK = [['sicak', 72], ['atistirmalik', 140], ['icecek', 208], ['erzak', 276]];
 function sofraSvg(say) {
   // Sade çizgi: koyu kahve zemin üstünde kırık beyaz çizgiler
   const sec = t => S.filtre === t ? 'secili' : '';
@@ -336,28 +336,30 @@ function sofraSvg(say) {
     const ust = t === 'atistirmalik' ? `<path class="ince" d="M${x - 15} 111q4-7 9-1q5-7 10 0q5-6 9 1"/>` : '';
     return g(t, `${t === 'sicak' || t === 'icecek' ? buhar(x) : ''}${govde}${ust}
       <path class="ince" d="M${x} 48v10"/>
-      <rect class="tabela" x="${x - 33}" y="58" width="66" height="18" rx="2"/>
+      <rect class="tabela" x="${x - 31}" y="58" width="62" height="18" rx="2"/>
       <text class="ad" x="${x}" y="70.5" text-anchor="middle">${TUR[t].kisa}</text>
 `, !say[t]);
   };
   return `<svg class="sofra" viewBox="0 0 400 250" role="group" aria-label="Sofra">
     <defs><pattern id="jut" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(8)"><path d="M0 1.2h5M0 3.7h5" stroke="#f2f1ee" stroke-width=".55" opacity=".5"/><path d="M1.2 0v5M3.7 0v5" stroke="#f2f1ee" stroke-width=".5" opacity=".3"/></pattern><radialGradient id="isik"><stop offset="0" stop-color="#e8964f" stop-opacity=".62"/><stop offset=".35" stop-color="#d9773a" stop-opacity=".28"/><stop offset="1" stop-color="#d9773a" stop-opacity="0"/></radialGradient></defs>
     <rect class="zemin" x="0" y="0" width="400" height="250"/>
-    <circle cx="19" cy="64" r="78" fill="url(#isik)"/>
-    <path class="cz" d="M14 84h10M19 84v-8M12 76h14l-2-6h-10Z"/><path d="M19 69c-4-4-3-9 0-14c3 5 4 10 0 14Z" fill="#f0a35e" stroke="#f6c58c" stroke-width=".6"/>
-    <path d="M19 67c-1.5-2-1-4 0-6c1 2 1.5 4 0 6Z" fill="#fbe3bd"/>
-    <circle cx="381" cy="64" r="78" fill="url(#isik)"/>
-    <path class="cz" d="M376 84h10M381 84v-8M374 76h14l-2-6h-10Z"/><path d="M381 69c-4-4-3-9 0-14c3 5 4 10 0 14Z" fill="#f0a35e" stroke="#f6c58c" stroke-width=".6"/>
-    <path d="M381 67c-1.5-2-1-4 0-6c1 2 1.5 4 0 6Z" fill="#fbe3bd"/>
+    <circle cx="24" cy="64" r="78" fill="url(#isik)"/>
+    <g transform="translate(5 0)"><path class="cz" d="M14 84h10M19 84v-8M12 76h14l-2-6h-10Z"/><path d="M19 69c-4-4-3-9 0-14c3 5 4 10 0 14Z" fill="#f0a35e" stroke="#f6c58c" stroke-width=".6"/>
+    <path d="M19 67c-1.5-2-1-4 0-6c1 2 1.5 4 0 6Z" fill="#fbe3bd"/></g>
+    <circle cx="376" cy="64" r="78" fill="url(#isik)"/>
+    <g transform="translate(-5 0)"><path class="cz" d="M376 84h10M381 84v-8M374 76h14l-2-6h-10Z"/><path d="M381 69c-4-4-3-9 0-14c3 5 4 10 0 14Z" fill="#f0a35e" stroke="#f6c58c" stroke-width=".6"/>
+    <path d="M381 67c-1.5-2-1-4 0-6c1 2 1.5 4 0 6Z" fill="#fbe3bd"/></g>
     <path class="ince" d="M0 14H400M0 19H400"/>
-        <path class="cz" d="M0 200H400"/><path class="ince soluk" d="M0 218H400M0 236H400M70 200v18M190 218v18M300 200v18M120 236v14M250 236v14"/>
+    <!-- oda: hafif tek kaçış noktalı perspektif (KN 200,100) -->
+    <path class="ince" d="M10 19V196H390V19M10 196L0 201M390 196L400 201M10 19L0 15M390 19L400 15"/>
     <g class="masa">
-      <path class="cz" d="M26 131H374M26 131v13H374v-13"/>
-      <path class="ince soluk" d="M120 131v13M220 131v13M300 131v13"/>
-      <path class="cz" d="M42 144v60M50 144v60M350 144v60M358 144v60M146 144v54M152 144v54M248 144v54M254 144v54"/>
+      <path class="cz" d="M36 132L77 124H259L300 132V214H36Z"/>
+      <path class="ince" d="M36 132H300M36 138H300M40 208H296"/>
+      <path class="ince soluk" d="M106 144v58M174 144v58M242 144v58"/>
+      <path class="ince soluk" d="M98 173v6M114 173v6M166 173v6M182 173v6M234 173v6M250 173v6"/>
     </g>
     ${CANAK.map(([t, x]) => kap(t, x)).join('')}
-    ${g('esya', `<g transform="translate(0 -10)">
+    ${g('esya', `<g transform="translate(352 214) scale(.88) translate(-345 -247)">
       <path class="cuval-dolgu" d="M322 182C296 198 292 244 330 247H360C398 244 392 198 372 182Z"/>
       <path class="cuval-doku" fill="url(#jut)" d="M322 182C296 198 292 244 330 247H360C398 244 392 198 372 182Z"/>
       <path class="cz" style="fill:none" d="M322 182C296 198 292 244 330 247H360C398 244 392 198 372 182Z"/>

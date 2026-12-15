@@ -1,5 +1,5 @@
 // Komşu · basit çevrimdışı kabuk. Veriler (Supabase) her zaman ağdan gelir.
-const SURUM = 'komsu-v23';
+const SURUM = 'komsu-v24';
 const KABUK = ['./', 'index.html', 'app.css', 'app.js', 'vendor/supabase.js', 'manifest.json', 'ikon-192.png', '../logo/ev-sol-krem.png', '../logo/ev-sag-krem.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(SURUM).then(c => c.addAll(KABUK)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

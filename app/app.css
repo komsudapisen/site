@@ -143,3 +143,36 @@ input:focus,select:focus,textarea:focus{border-color:var(--navy);box-shadow:0 0 
 .sekmeler button[aria-current=page]{color:var(--navy);font-weight:500}
 .sekmeler button[aria-current=page] .i{background:var(--navy);color:var(--sari)}
 .mesaj{background:var(--navy);color:#fff;font-family:'Jost',sans-serif;font-weight:400}
+
+/* ---- tasarım 3b: dumanın paraleli şerit, daha küçük yazılar ---- */
+:root{--kirik-beyaz:#fffeee}
+body{font-size:15px}
+.ust{border-radius:0;box-shadow:none;padding-bottom:6px}
+.dalga{position:absolute;left:0;right:0;top:100%;width:100%;height:34px;display:block;pointer-events:none}
+.dalga .dolgu{fill:var(--navy)}
+.dalga .serit{fill:none;stroke:var(--kirik-beyaz);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+main{padding-top:44px}
+.marka .ev{height:46px}
+.marka b{font-size:24px}
+.marka small{font-size:11px}
+.buhar{height:28px}
+h1{font-size:22px}
+h2{font-size:17px}
+h3{font-size:16px}
+.alt,.not{font-size:13px}
+label{font-size:13px}
+.btn{font-size:14px;padding:10px 18px}
+.btn.kucuk{font-size:12.5px;padding:7px 13px}
+.filtre button{font-size:13px;padding:6px 13px}
+.secim button{font-size:14px;padding:10px 8px}
+.cip,button.cip{font-size:12px}
+.etiket{font-size:10px}
+.ilan{grid-template-columns:80px 1fr}
+.ilan .foto{width:80px;height:80px;font-size:30px}
+.kart{padding:14px}
+.kilit h1{font-size:21px}
+.kilit p{font-size:15px}
+.halka{width:min(200px,58vw)}
+.halka .sayi{font-size:40px}
+.sekmeler{border-top:3px solid var(--kirik-beyaz)}
+.sekmeler button{font-size:11px}

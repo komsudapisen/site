@@ -224,12 +224,12 @@ async function kayitEkrani() {
    </div>
    <div class="kart">
     <label>Çemberin</label>
-    <p class="not" style="margin-top:0">Çemberler bir parkın çevresindeki 600 metredir. 15 komşu olunca açılır.</p>
+    <p class="not" style="margin-top:0">Çemberler bir parkın çevresindeki 600 metredir. 5 komşu olunca açılır.</p>
     <button type="button" class="btn ikincil kucuk" id="konum">📍 Konumuma göre sırala</button>
     <div class="secim" id="cember" style="margin-top:10px;grid-template-columns:1fr">
       ${cemberler.map(c => `<button type="button" data-v="${esc(c.id)}" data-lat="${c.lat}" data-lon="${c.lon}">${esc(c.ad)}<small>${esc(c.yer || '')} · ${sayi[c.id] || 0}/${c.esik} komşu${c.durum === 'acik' ? ' · açık' : ''}<span class="mesafe"></span></small></button>`).join('')}
     </div>
-    <p class="not">Parkın listede yok mu? <a href="../#kayit">Ana sayfadan ön kayıt bırak</a>, 15 kişi olunca açalım.</p>
+    <p class="not">Parkın listede yok mu? <a href="../#kayit">Ana sayfadan ön kayıt bırak</a>, 5 kişi olunca açalım.</p>
    </div>
    <div class="kart">
     <label>Teslim noktası</label>
@@ -290,7 +290,7 @@ function banEkrani() {
 }
 
 function kilitKarti() {
-  const esik = S.cember?.esik || 15, n = Math.min(S.sayi || 0, esik);
+  const esik = S.cember?.esik || 5, n = Math.min(S.sayi || 0, esik);
   return `<div class="kilit">
     <h1>${esc(S.cember?.ad || 'Çemberin')} çemberi açılıyor</h1>
     <p>${n}/${esik} komşu. ${esik - n > 0 ? `${esik - n} kişi daha katılınca` : 'Çok az kaldı;'} paylaşım başlıyor.</p>
@@ -301,7 +301,7 @@ function kilitKarti() {
 function davetBagla() {
   const b = $('#davet'); if (!b) return;
   b.onclick = async () => {
-    const veri = { title: 'Komşu', text: 'Komşuda pişer, bize de düşer. Çemberimiz 15 kişi olunca açılıyor, sen de katıl:', url: location.origin + '/' };
+    const veri = { title: 'Komşu', text: 'Komşuda pişer, bize de düşer. Çemberimiz 5 kişi olunca açılıyor, sen de katıl:', url: location.origin + '/' };
     try { if (navigator.share) await navigator.share(veri); else { await navigator.clipboard.writeText(veri.text + ' ' + veri.url); mesaj('Davet metni kopyalandı'); } } catch (_) { }
   };
 }
@@ -312,7 +312,7 @@ async function vitrinEkrani() {
     ekran.innerHTML = kilitKarti() + `<div class="kart"><h2 style="margin-top:0">Açılınca neler olacak?</h2>
       <ul class="kurallar"><li>Komşular erzak, ev yemeği ve iyi durumdaki eşyalarını paylaşır.</li>
       <li>Esnaf ne paylaşacağına ve ne sıklıkla paylaşacağına kendisi karar verir.</li>
-      <li>Teslim her akşam 20:30'da, apartman girişinde ya da güvenlikte. Alan kişi gider.</li></ul></div>`;
+      <li>Teslim saatini paylaşan seçer; apartman girişinde ya da güvenlikte. Alan kişi gider.</li></ul></div>`;
     davetBagla(); return;
   }
   ekran.innerHTML = `<h1>Çemberde neler var</h1>
@@ -349,7 +349,7 @@ function ayirSor(i, btn) {
   const d = document.createElement('dialog');
   d.innerHTML = `<h2 style="margin-top:0">${esc(i.baslik)}</h2>
     <p>Teslim <b>${gunAdi(i.teslim_gunu)} ${saat(i.teslim_saati)}</b>. Sen gidip alırsın; adres ve teslim noktası ayırınca görünür.</p>
-    <p class="not">Günde en fazla 2 şey ayırabilirsin. Gelemeyeceksen ayırmayı bırak ki başka komşu alsın.</p>
+    <p class="not">Gelemeyeceksen ayırmayı bırak ki başka komşu alsın.</p>
     <div class="satir" style="margin-top:14px"><button class="btn" id="evet">Ayır</button><button class="btn cizgi" id="vazgec">Vazgeç</button></div>`;
   document.body.appendChild(d); d.showModal();
   d.addEventListener('close', () => d.remove());
@@ -367,8 +367,9 @@ function paylasEkrani() {
   if (!acikMi()) { ekran.innerHTML = kilitKarti() + `<p class="alt">Çemberin açılınca buradan paylaşabileceksin.</p>`; davetBagla(); return; }
   if (!S.adres) { ekran.innerHTML = `<div class="kart"><h1>Önce adresin</h1><p>Paylaşmadan önce teslim adresini eklemelisin.</p><button class="btn tam" id="git">Adres ekle</button></div>`; $('#git').onclick = () => git('ben'); return; }
   const esnaf = S.profil.rol === 'esnaf';
-  const gec = istSaat() >= 20;
+  const gec = istSaat() >= 22;
   const f = { tur: esnaf ? 'esnaf' : 'yemek', malzemeler: [], elle: new Set(), foto: null, gun: gec ? istGun(1) : istGun() };
+  const onerilen = gec ? '19:00' : String(Math.min(istSaat() + 2, 23)).padStart(2, '0') + ':00';
   const turler = esnaf ? ['esnaf', 'erzak', 'esya'] : ['yemek', 'erzak', 'esya'];
   ekran.innerHTML = `<h1>Paylaş</h1>
   <form id="f" novalidate>
@@ -394,7 +395,9 @@ function paylasEkrani() {
     <input id="foto" type="file" accept="image/*">
     <img id="onizle" class="foto-onizle" alt="" hidden>
     <label>Teslim</label>
-    <div class="secim" id="gun"><button type="button" data-v="${istGun()}" ${gec ? 'disabled' : ''}>Bugün 20:30</button><button type="button" data-v="${istGun(1)}">Yarın 20:30</button></div>
+    <div class="secim" id="gun"><button type="button" data-v="${istGun()}" ${gec ? 'disabled' : ''}>Bugün</button><button type="button" data-v="${istGun(1)}">Yarın</button></div>
+    <label for="saat">Saat kaçta verebilirsin?</label>
+    <input id="saat" type="time" step="900" value="${onerilen}">
     <p class="not">Adresin: ${esc(NOKTA[S.adres.teslim_noktasi])}, ${esc(S.adres.adres)}. Alan komşu gelir.</p>
     <label class="onay"><input type="checkbox" id="onay"><span id="onayMetin"></span></label>
    </div>
@@ -453,6 +456,9 @@ function paylasEkrani() {
     if (baslik.length < 2) return mesaj('Başlık yaz', true);
     if (f.tur === 'yemek' && !f.malzemeler.length) return mesaj('Ev yemeğinde malzemeleri yazmak zorunlu', true);
     if (!$('#onay').checked) return mesaj('Onay kutusunu işaretle', true);
+    const saatDeger = $('#saat').value;
+    if (!/^\d{2}:\d{2}$/.test(saatDeger)) return mesaj('Teslim saatini seç', true);
+    if (f.gun === istGun() && Number(saatDeger.slice(0, 2)) < istSaat()) return mesaj('Bugün için geçmiş bir saat seçtin', true);
     await bekle($('#gonder'), async () => {
       let foto_url = null;
       if (f.foto) {
@@ -465,7 +471,7 @@ function paylasEkrani() {
       const { error } = await sb.from('ilanlar').insert({
         cember_id: S.profil.cember_id, tur: f.tur, baslik, aciklama: $('#aciklama').value.trim() || null,
         malzemeler: yemek ? f.malzemeler : [], alerjenler: yemek ? [...new Set([...alerjenBul(f.malzemeler), ...f.elle])] : [],
-        foto_url, teslim_gunu: f.gun
+        foto_url, teslim_gunu: f.gun, teslim_saati: saatDeger
       });
       if (error) return mesaj(hataMetni(error), true);
       mesaj('Paylaşıldı! Ayıran olursa Teslimler’de görürsün.'); S.filtre = 'hepsi'; git('vitrin');
@@ -564,10 +570,9 @@ function benEkrani() {
    </form>
    <div class="kart"><h2 style="margin-top:0">Kurallarımız</h2><ul class="kurallar">
     <li>Satış yok, reklam yok, kurye yok. Her şey ücretsiz.</li>
-    <li>Teslim akşam 20:30’da, apartman girişinde ya da site güvenliğinde. Daire kapısında asla.</li>
+    <li>Teslim saatini paylaşan seçer. Teslim apartman girişinde ya da site güvenliğinde olur, daire kapısında asla.</li>
     <li>Alan kişi gider. Adres yalnızca ayırana görünür.</li>
     <li>Ev yemeğinde malzeme ve alerjenler yazılır. Eşya iyi durumda olur. Kalan, bayat ürün paylaşılmaz.</li>
-    <li>Günde en fazla 2 şey ayırabilirsin.</li>
     <li>3 farklı komşudan bildirim alan hesap kapanır.</li></ul></div>
    <div class="kart"><p>Soru, öneri: <a href="mailto:komsudapisen@komsudapisenbizedusen.com">komsudapisen@komsudapisenbizedusen.com</a></p>
     <button class="btn tam cizgi" id="cik">Çıkış yap</button></div>`;

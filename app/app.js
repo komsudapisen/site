@@ -341,7 +341,7 @@ function sofraSvg(say) {
 `, !say[t]);
   };
   return `<svg class="sofra" viewBox="0 0 400 250" role="group" aria-label="Sofra">
-    <defs><pattern id="jut" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(8)"><path d="M0 1.2h5M0 3.7h5" stroke="#efe6d2" stroke-width=".55" opacity=".5"/><path d="M1.2 0v5M3.7 0v5" stroke="#efe6d2" stroke-width=".5" opacity=".3"/></pattern><radialGradient id="isik"><stop offset="0" stop-color="#e8964f" stop-opacity=".62"/><stop offset=".35" stop-color="#d9773a" stop-opacity=".28"/><stop offset="1" stop-color="#d9773a" stop-opacity="0"/></radialGradient></defs>
+    <defs><pattern id="jut" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(8)"><path d="M0 1.2h5M0 3.7h5" stroke="#f2f1ee" stroke-width=".55" opacity=".5"/><path d="M1.2 0v5M3.7 0v5" stroke="#f2f1ee" stroke-width=".5" opacity=".3"/></pattern><radialGradient id="isik"><stop offset="0" stop-color="#e8964f" stop-opacity=".62"/><stop offset=".35" stop-color="#d9773a" stop-opacity=".28"/><stop offset="1" stop-color="#d9773a" stop-opacity="0"/></radialGradient></defs>
     <rect class="zemin" x="0" y="0" width="400" height="250"/>
     <circle cx="19" cy="64" r="78" fill="url(#isik)"/>
     <path class="cz" d="M14 84h10M19 84v-8M12 76h14l-2-6h-10Z"/><path d="M19 69c-4-4-3-9 0-14c3 5 4 10 0 14Z" fill="#f0a35e" stroke="#f6c58c" stroke-width=".6"/>

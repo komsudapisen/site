@@ -292,11 +292,25 @@ function banEkrani() {
 
 function kilitKarti() {
   const esik = S.cember?.esik || 5, n = Math.min(S.sayi || 0, esik);
+  // Çember: halka üzerinde her komşu bir nokta; katılanlar dolu
+  const R = 46, nokta = Array.from({ length: esik }, (_, k) => {
+    const a = -Math.PI / 2 + k * 2 * Math.PI / esik, x = 60 + R * Math.cos(a), y = 60 + R * Math.sin(a);
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" class="${k < n ? 'dolu' : 'bos'}"/>`;
+  }).join('');
+  const yay = 2 * Math.PI * R, dolu = yay * n / esik;
   return `<div class="kilit">
-    <h1>${esc(S.cember?.ad || 'Çemberin')} çemberi açılıyor</h1>
-    <p>${n}/${esik} komşu. ${esik - n > 0 ? `${esik - n} kişi daha katılınca` : 'Çok az kaldı;'} paylaşım başlıyor.</p>
-    <div class="cubuk"><i style="width:${Math.round(n / esik * 100)}%"></i></div>
-    <button class="btn ikincil kucuk" id="davet">Komşunu davet et</button>
+    <svg class="halka" viewBox="0 0 120 120" role="img" aria-label="${n}/${esik} komşu">
+      <circle cx="60" cy="60" r="${R}" class="iz"/>
+      <circle cx="60" cy="60" r="${R}" class="ilerleme" stroke-dasharray="${dolu.toFixed(1)} ${yay.toFixed(1)}" transform="rotate(-90 60 60)"/>
+      ${nokta}
+      <text x="60" y="58" text-anchor="middle" class="sayi">${n}/${esik}</text>
+      <text x="60" y="74" text-anchor="middle" class="etk">komşu</text>
+    </svg>
+    <div>
+      <h1>${esc(S.cember?.ad || 'Çemberin')} çemberi açılıyor</h1>
+      <p>${esik - n > 0 ? `${esik - n} kişi daha katılınca` : 'Çok az kaldı;'} paylaşım başlıyor.</p>
+      <button class="btn sicak kucuk" id="davet">Komşunu davet et</button>
+    </div>
   </div>`;
 }
 function davetBagla() {

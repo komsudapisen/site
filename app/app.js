@@ -144,7 +144,6 @@ async function cemberYukle() {
 const acikMi = () => S.cember && S.cember.durum === 'acik';
 
 function git(sekme) {
-  $('#cemberAd').hidden = sekme === 'vitrin';
   if (location.hash.slice(1) !== sekme) history.replaceState(null, '', '#' + sekme);
   document.querySelectorAll('#sekmeler button').forEach(b => { if (b.dataset.sekme === sekme) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   window.scrollTo(0, 0);
@@ -293,25 +292,23 @@ function banEkrani() {
 function kilitKarti() {
   const esik = S.cember?.esik || 5, n = Math.min(S.sayi || 0, esik);
   // Çember: halka üzerinde her komşu bir nokta; katılanlar dolu
-  const R = 46, nokta = Array.from({ length: esik }, (_, k) => {
-    const a = -Math.PI / 2 + k * 2 * Math.PI / esik, x = 60 + R * Math.cos(a), y = 60 + R * Math.sin(a);
-    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" class="${k < n ? 'dolu' : 'bos'}"/>`;
+  const R = 92, M = 110, nokta = Array.from({ length: esik }, (_, k) => {
+    const a = -Math.PI / 2 + k * 2 * Math.PI / esik, x = M + R * Math.cos(a), y = M + R * Math.sin(a);
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13" class="${k < n ? 'dolu' : 'bos'}"/>`;
   }).join('');
   const yay = 2 * Math.PI * R, dolu = yay * n / esik;
-  return `<div class="kilit">
-    <svg class="halka" viewBox="0 0 120 120" role="img" aria-label="${n}/${esik} komşu">
-      <circle cx="60" cy="60" r="${R}" class="iz"/>
-      <circle cx="60" cy="60" r="${R}" class="ilerleme" stroke-dasharray="${dolu.toFixed(1)} ${yay.toFixed(1)}" transform="rotate(-90 60 60)"/>
+  return `<section class="kilit">
+    <svg class="halka" viewBox="0 0 220 220" role="img" aria-label="${n}/${esik} komşu">
+      <circle cx="${M}" cy="${M}" r="${R}" class="iz"/>
+      <circle cx="${M}" cy="${M}" r="${R}" class="ilerleme" stroke-dasharray="${dolu.toFixed(1)} ${yay.toFixed(1)}" transform="rotate(-90 ${M} ${M})"/>
       ${nokta}
-      <text x="60" y="58" text-anchor="middle" class="sayi">${n}/${esik}</text>
-      <text x="60" y="74" text-anchor="middle" class="etk">komşu</text>
+      <text x="${M}" y="${M + 6}" text-anchor="middle" class="sayi">${n}/${esik}</text>
+      <text x="${M}" y="${M + 32}" text-anchor="middle" class="etk">komşu</text>
     </svg>
-    <div>
-      <h1>${esc(S.cember?.ad || 'Çemberin')} çemberi açılıyor</h1>
-      <p>${esik - n > 0 ? `${esik - n} kişi daha katılınca` : 'Çok az kaldı;'} paylaşım başlıyor.</p>
-      <button class="btn sicak kucuk" id="davet">Komşunu davet et</button>
-    </div>
-  </div>`;
+    <h1>${esc(S.cember?.ad || 'Çemberin')} çemberi açılıyor</h1>
+    <p>${esik - n > 0 ? `${esik - n} kişi daha katılınca` : 'Çok az kaldı;'} paylaşım başlıyor.</p>
+    <button class="btn sicak" id="davet">Komşunu davet et</button>
+  </section>`;
 }
 function davetBagla() {
   const b = $('#davet'); if (!b) return;
@@ -324,10 +321,7 @@ function davetBagla() {
 /* ---------- vitrin ---------- */
 async function vitrinEkrani() {
   if (!acikMi()) {
-    ekran.innerHTML = kilitKarti() + `<div class="kart"><h2 style="margin-top:0">Açılınca neler olacak?</h2>
-      <ul class="kurallar"><li>Komşular erzak, ev yemeği ve iyi durumdaki eşyalarını paylaşır.</li>
-      <li>Esnaf ne paylaşacağına ve ne sıklıkla paylaşacağına kendisi karar verir.</li>
-      <li>Teslim saatini paylaşan seçer; apartman girişinde ya da güvenlikte. Alan kişi gider.</li></ul></div>`;
+    ekran.innerHTML = kilitKarti();
     davetBagla(); return;
   }
   ekran.innerHTML = `<h1>Çemberde neler var</h1>

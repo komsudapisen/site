@@ -5,23 +5,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Komşu · Komşuda pişer, bize de düşer</title>
 <meta name="description" content="Komşu: mahallede erzak, ev yemeği ve eşya paylaşımı. Satış yok, reklam yok.">
-<meta name="theme-color" content="#044170">
+<meta name="theme-color" content="#043053">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="../logo/rozet-64.png" type="image/png">
 <link rel="apple-touch-icon" href="../logo/rozet-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Komşu">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
 <header class="ust">
   <a class="marka" href="../" aria-label="Komşu ana sayfa">
-    <img src="../logo/ikon-koyu.png" alt="" width="55" height="36">
-    <span><b>Komşu</b><small>Komşuda pişer, bize de düşer</small></span>
+    <img class="ev" src="../logo/ev-sol-koyu.png" alt="" width="49" height="64">
+    <span class="ad"><b>Komşu</b><small>Komşuda pişer, bize de düşer</small></span>
+    <svg class="buhar" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M2 30 C 40 6, 70 38, 110 20 S 170 8, 198 22"/></svg>
+    <img class="ev" src="../logo/ev-sag-koyu.png" alt="" width="50" height="64">
   </a>
-  <span id="cemberAd" class="cember-ad"></span>
+  <span id="cemberAd" class="cember-ad" hidden></span>
 </header>
 
 <main id="ekran" aria-live="polite">

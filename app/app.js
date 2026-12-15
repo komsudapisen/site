@@ -224,12 +224,12 @@ async function kayitEkrani() {
    </div>
    <div class="kart">
     <label>Çemberin</label>
-    <p class="not" style="margin-top:0">Çemberler bir parkın çevresindeki 600 metredir. 5 komşu olunca açılır.</p>
+    <p class="not" style="margin-top:0">Çemberler bir parkın çevresindeki 600 metredir. Yeterince komşu katılınca açılır.</p>
     <button type="button" class="btn ikincil kucuk" id="konum">📍 Konumuma göre sırala</button>
     <div class="secim" id="cember" style="margin-top:10px;grid-template-columns:1fr">
       ${cemberler.map(c => `<button type="button" data-v="${esc(c.id)}" data-lat="${c.lat}" data-lon="${c.lon}">${esc(c.ad)}<small>${esc(c.yer || '')} · ${sayi[c.id] || 0}/${c.esik} komşu${c.durum === 'acik' ? ' · açık' : ''}<span class="mesafe"></span></small></button>`).join('')}
     </div>
-    <p class="not">Parkın listede yok mu? <a href="../#kayit">Ana sayfadan ön kayıt bırak</a>, 5 kişi olunca açalım.</p>
+    <p class="not">Parkın listede yok mu? <a href="../#kayit">Ana sayfadan ön kayıt bırak</a>, komşular toplanınca açalım.</p>
    </div>
    <div class="kart">
     <label>Teslim noktası</label>
@@ -313,7 +313,7 @@ function kilitKarti() {
 function davetBagla() {
   const b = $('#davet'); if (!b) return;
   b.onclick = async () => {
-    const veri = { title: 'Komşu', text: 'Komşuda pişer, bize de düşer. Çemberimiz 5 kişi olunca açılıyor, sen de katıl:', url: location.origin + '/' };
+    const veri = { title: 'Komşu', text: 'Komşuda pişer, bize de düşer. Mahallemizde paylaşıyoruz, sen de katıl:', url: location.origin + '/' };
     try { if (navigator.share) await navigator.share(veri); else { await navigator.clipboard.writeText(veri.text + ' ' + veri.url); mesaj('Davet metni kopyalandı'); } } catch (_) { }
   };
 }

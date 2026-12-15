@@ -321,32 +321,58 @@ function davetBagla() {
 }
 
 /* ---------- vitrin: kapı açılır, içeride uzun ince sofra, çanaklar ve eşya çuvalı ---------- */
-const CANAK = [['sicak', 70], ['atistirmalik', 152], ['icecek', 234], ['erzak', 310]];
+const CANAK = [['sicak', 72], ['atistirmalik', 152], ['icecek', 232], ['erzak', 308]];
 function sofraSvg(say) {
   const sec = t => S.filtre === t ? 'secili' : '';
   const g = (t, ic) => `<g class="kab ${sec(t)}" data-tur="${t}" role="button" tabindex="0" aria-pressed="${S.filtre === t}" aria-label="${TUR[t].ad}: ${say[t] || 0}">${ic}</g>`;
+  const buhar = x => `<path class="buh" d="M${x - 6} 108c-4-6 4-9 0-15M${x + 4} 106c-4-6 4-9 0-15"/>`;
+  const kap = (t, x) => {
+    const govde = t === 'icecek'
+      ? `<path class="kap" d="M${x - 14} 104h28v14a10 10 0 0 1-10 10h-8a10 10 0 0 1-10-10Z"/><path class="kap-kulp" d="M${x + 14} 108h4a5 5 0 0 1 0 10h-4"/>`
+      : t === 'erzak'
+        ? `<path class="kap" d="M${x - 15} 128c-3-10-3-18 4-24h22c7 6 7 14 4 24Z"/><path class="kap-ag" d="M${x - 11} 104c4 3 18 3 22 0"/><path class="kap-ip" d="M${x - 12} 109h24"/>`
+        : `<path class="kap" d="M${x - 26} 110Q${x} 140 ${x + 26} 110Z"/><ellipse class="kap-ag" cx="${x}" cy="110" rx="26" ry="4.5"/>`;
+    const ust = t === 'atistirmalik' ? `<path class="ic" d="M${x - 16} 109q4-7 9-1q5-7 10 0q5-6 9 1"/>` : '';
+    return g(t, `${t === 'sicak' || t === 'icecek' ? buhar(x) : ''}${govde}${ust}
+      <rect class="tabela" x="${x - 34}" y="60" width="68" height="19" rx="3"/><path class="tabela-ip" d="M${x - 22} 60l6-8h32l6 8"/>
+      <text class="ad" x="${x}" y="73.5" text-anchor="middle">${TUR[t].kisa}</text>
+      <text class="sayi" x="${x}" y="91" text-anchor="middle">${say[t] || 0}</text>`);
+  };
   return `<svg class="sofra" viewBox="0 0 400 250" role="group" aria-label="Sofra">
+    <defs>
+      <linearGradient id="ahsapK" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6e4628"/><stop offset="1" stop-color="#4a2d18"/></linearGradient>
+      <linearGradient id="ahsapA" x1="0" x2="1"><stop offset="0" stop-color="#a87440"/><stop offset=".5" stop-color="#c08a52"/><stop offset="1" stop-color="#9c6a3a"/></linearGradient>
+      <radialGradient id="isik" cx=".5" cy=".05" r=".75"><stop offset="0" stop-color="#fff4d8" stop-opacity=".95"/><stop offset="1" stop-color="#fff4d8" stop-opacity="0"/></radialGradient>
+    </defs>
     <rect class="duvar" x="0" y="0" width="400" height="250"/>
-    <path class="taban" d="M0 196H400V250H0Z"/>
+    <rect x="0" y="0" width="400" height="250" fill="url(#isik)"/>
+    <rect class="kiris" x="0" y="0" width="400" height="16"/><path class="kiris-ip" d="M0 16H400M60 0v16M200 0v16M340 0v16"/>
+    <path class="lamba-ip" d="M200 16v14"/><path class="lamba" d="M188 40q12-14 24 0Z"/><circle class="ampul" cx="200" cy="41" r="3"/>
+    <path class="taban" d="M0 196H400V250H0Z"/><path class="taban-ip" d="M0 214H400M0 232H400M70 196v18M190 214v18M300 196v18M120 232v18M250 232v18M360 232v18"/>
     <g class="masa">
-      <path class="ayak" d="M52 152 46 222M348 152 354 222M120 160 118 214M280 160 282 214"/>
-      <path class="onyuz" d="M30 140Q200 172 370 140V152Q200 184 30 152Z"/>
-      <ellipse class="ust" cx="200" cy="140" rx="170" ry="16"/>
+      <path class="ayak" d="M44 146v58M356 146v58M150 146v54M250 146v54"/>
+      <rect class="onyuz" x="24" y="132" width="352" height="14" rx="2"/>
+      <path class="ust" d="M34 128H366L376 132H24Z"/>
+      <path class="damar" d="M30 137c60 2 120-2 180 1s110-1 160 1M60 142c50-1 100 2 150 0"/>
     </g>
-    ${CANAK.map(([t, x]) => g(t, `
-      <path class="canak" d="M${x - 28} 118Q${x} 152 ${x + 28} 118Z"/>
-      <ellipse class="agiz" cx="${x}" cy="118" rx="28" ry="5"/>
-      <text class="ad" x="${x}" y="${t === 'atistirmalik' || t === 'icecek' ? 86 : 96}" text-anchor="middle">${TUR[t].kisa}</text>
-      <path class="gulus" d="M${x - 16} ${t === 'atistirmalik' || t === 'icecek' ? 91 : 101}Q${x} ${t === 'atistirmalik' || t === 'icecek' ? 101 : 111} ${x + 16} ${t === 'atistirmalik' || t === 'icecek' ? 91 : 101}"/>
-      <text class="sayi" x="${x}" y="137" text-anchor="middle">${say[t] || 0}</text>`)).join('')}
+    ${CANAK.map(([t, x]) => kap(t, x)).join('')}
     ${g('esya', `
-      <path class="cuval" d="M344 192C326 206 322 242 354 244H376C402 242 396 206 380 192Z"/>
-      <path class="ip" d="M342 192Q362 198 382 192M348 188 344 180l9 5 9-7 9 7 9-5-4 8"/>
-      <text class="ad" x="363" y="222" text-anchor="middle">${TUR.esya.kisa}</text>
-      <text class="sayi" x="363" y="236" text-anchor="middle">${say.esya || 0}</text>`)}
+      <path class="cuval" d="M342 196C324 208 320 244 352 246H376C402 244 396 208 380 196Z"/>
+      <path class="cuval-ip" d="M340 196Q360 202 382 196M346 192l-4-8 9 5 9-7 9 7 9-5-4 8"/>
+      <path class="cuval-dok" d="M334 222q10 4 6 18M390 220q-8 6-4 20"/>
+      <text class="ad cuval-ad" x="361" y="226" text-anchor="middle">${TUR.esya.kisa}</text>
+      <text class="sayi" x="361" y="239" text-anchor="middle">${say.esya || 0}</text>`)}
   </svg>`;
 }
-const KAPI = `<svg viewBox="0 0 100 250" preserveAspectRatio="none" aria-hidden="true"><rect class="kanat" x="1" y="1" width="98" height="248"/><rect class="pano" x="14" y="16" width="72" height="96" rx="3"/><rect class="pano" x="14" y="130" width="72" height="104" rx="3"/><circle class="tokmak" cx="88" cy="126" r="3.5"/></svg>`;
+// Salon kapısı: yarım boy, kavisli üst, tahta, oyma yazı
+const kanat = (yazi1, yazi2, sag) => `<svg viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true">
+  <path class="kanat" d="${sag ? 'M0 22Q42 34 100 4V150H0Z' : 'M0 4Q58 34 100 22V150H0Z'}"/>
+  <path class="tahta" d="M25 ${sag ? 30 : 16}V150M50 26V150M75 ${sag ? 16 : 30}V150M0 92H100"/>
+  <rect class="cerceve-ic" x="10" y="44" width="80" height="40" rx="2"/><rect class="cerceve-ic" x="10" y="100" width="80" height="40" rx="2"/>
+  <text class="oyma" x="50" y="69" text-anchor="middle">${yazi1}</text><text class="oyma" x="50" y="125" text-anchor="middle">${yazi2}</text>
+  <path class="kol" d="${sag ? 'M8 78h22' : 'M70 78h22'}"/>
+</svg>`;
+const KAPI_SOL = kanat('KOMŞUDA', 'PİŞER', false), KAPI_SAG = kanat('BİZE DE', 'DÜŞER', true);
 async function vitrinEkrani() {
   if (!acikMi()) {
     ekran.innerHTML = kilitKarti();
@@ -356,7 +382,7 @@ async function vitrinEkrani() {
     <div class="giris" id="giris">
       <div class="kasa">
         <div id="sofraYer">${sofraSvg({})}</div>
-        <div class="kapi sol">${KAPI}</div><div class="kapi sag">${KAPI}</div>
+        <div class="kapi sol">${KAPI_SOL}</div><div class="kapi sag">${KAPI_SAG}</div>
       </div>
       <div class="esik"></div>
     </div>

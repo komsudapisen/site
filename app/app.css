@@ -263,3 +263,104 @@ body{background:var(--nane)}
 .giris.acik .kapi.sol{transform:rotateY(-100deg)}
 .giris.acik .kapi.sag{transform:rotateY(100deg)}
 @media (prefers-reduced-motion:reduce){.kapi{transition:none}}
+
+/* ---- tasarım 6: sıcak ahşap, sıva, pirinç; çocuksuluktan uzak ---- */
+:root{
+  --navy:#3a2416;      /* koyu ceviz: yazı, çizgi, koyu zemin */
+  --ceviz:#3a2416;--ahsap:#6e4628;--bal:#c08a52;--pirinc:#b48a4a;--siva:#ece0c8;--siva-acik:#f6eedc;--kagit:#fbf6ea;--yesil:#2f4a3a;
+  --nane:#f6eedc;--zemin:#ece0c8;--cerceve:#cdb58e;--kirik-beyaz:#f6eedc;--sari:#d9a85b;--sky:#e8c48a}
+body{background:var(--siva) radial-gradient(rgba(120,90,50,.06) 1px,transparent 1.2px) 0 0/7px 7px;color:#2a1d14}
+h1,h2,h3{color:var(--ceviz);font-weight:500}
+h1{letter-spacing:-.005em}
+.alt,.not{color:#6b5644}
+label{color:var(--ceviz)}
+/* başlık: ceviz tahta */
+.ust{background:#3a2416 repeating-linear-gradient(90deg,rgba(255,235,200,.035) 0 2px,transparent 2px 23px),linear-gradient(#4a2e1b,#33200f)}
+.dalga .dolgu{fill:#33200f}
+.marka b{color:var(--siva-acik);letter-spacing:.01em}
+.marka small{color:#e8c48a}
+.buhar path{stroke:#e8c48a}
+/* kartlar: kâğıt, ince ahşap kenar */
+.kart{background:var(--kagit);border:1px solid #dcc9a6;border-radius:14px}
+.kart.vurgu{background:#f4e6c8}
+input[type=text],input[type=email],input[type=tel],input:not([type]),select,textarea,input[type=time]{background:#fffcf4;border-color:#d8c4a0;border-radius:10px}
+input:focus,select:focus,textarea:focus{border-color:var(--ahsap);box-shadow:0 0 0 3px #ead9b8}
+.btn{background:var(--ceviz);color:var(--siva-acik);border-radius:10px}
+.btn.sicak{background:var(--bal);color:#2a1a0e}
+.btn.ikincil{background:#e6d5b4;color:var(--ceviz)}
+.btn.cizgi{border-color:var(--ceviz);color:var(--ceviz)}
+.secim button{background:#fffcf4;border-color:#d8c4a0;color:var(--ceviz);border-radius:10px}
+.secim button[aria-pressed=true]{background:#f1dfba;border-color:var(--ahsap);box-shadow:inset 0 0 0 1px var(--ahsap)}
+.cip,.btn.ikincil{background:#eee0c4;border-color:#d8c4a0;color:var(--ceviz)}
+.cip.secili{background:var(--ahsap);border-color:var(--ahsap);color:var(--siva-acik)}
+.ilan .foto{background:#e9dbbd;color:var(--ahsap);border-radius:10px}
+.durum{background:#eee0c4;color:var(--ceviz)}
+.adres{background:#f1e4c9}
+.etiket{border-radius:4px}
+.etiket.sicak{background:#f1dcc0;color:#7a3e12}
+.etiket.atistirmalik{background:#efe2b8;color:#5e4708}
+.etiket.icecek{background:#dbe4d6;color:var(--yesil)}
+.etiket.erzak{background:#e4e2c6;color:#4c4a12}
+.etiket.esya{background:#e7dccb;color:var(--ceviz)}
+.etiket.esnaf{background:var(--ceviz);color:var(--siva-acik)}
+.mesaj{background:var(--ceviz);color:var(--siva-acik)}
+/* alt bant: koyu ahşap, pirinç */
+.sekmeler{background:#3a2416 linear-gradient(#45291a,#2f1d10);border-top:3px solid #b48a4a}
+.sekmeler button{color:#d9c4a0}
+.sekmeler .i{color:#d9c4a0}
+.sekmeler button[aria-current=page]{color:#f6eedc}
+.sekmeler button[aria-current=page] .i{background:#b48a4a;color:#2a1a0e}
+/* çember */
+.halka .iz{stroke:#d8c4a0}
+.halka .ilerleme{stroke:var(--ahsap)}
+.halka .dolu{fill:var(--bal);stroke:var(--ceviz)}
+.halka .bos{fill:var(--siva);stroke:var(--ahsap)}
+.halka .sayi{fill:var(--ceviz)}
+.halka .etk{fill:#6b5644}
+.kilit p{color:#6b5644}
+/* sahne: sıva duvar, kiriş, lamba, tahta zemin */
+.kasa{border:9px solid #4a2d18;border-bottom:0;border-radius:4px 4px 0 0;background:#e9dcc2;box-shadow:inset 0 0 0 2px #6e4628}
+.esik{background:#4a2d18;height:10px;border-radius:0}
+.sofra .duvar{fill:#e9dcc2}
+.sofra .kiris{fill:#5a3820}.sofra .kiris-ip{stroke:#3a2416;stroke-width:1;fill:none}
+.sofra .lamba{fill:#3a2416}.sofra .lamba-ip{stroke:#3a2416;stroke-width:1.2}.sofra .ampul{fill:#ffe9b0}
+.sofra .taban{fill:#8a5a33}.sofra .taban-ip{stroke:#5e3a1f;stroke-width:1;fill:none}
+.sofra .masa .ust{fill:url(#ahsapA);stroke:#3a2416;stroke-width:1.2}
+.sofra .masa .onyuz{fill:url(#ahsapK);stroke:#2a180c;stroke-width:1.2}
+.sofra .damar{fill:none;stroke:rgba(255,220,170,.18);stroke-width:1}
+.sofra .ayak{stroke:#3a2416;stroke-width:7;stroke-linecap:butt}
+.sofra .kap{fill:#41614f;stroke:#2a180c;stroke-width:1.3;stroke-linejoin:round;transition:fill .25s}
+.sofra .kab[data-tur=atistirmalik] .kap{fill:#c9874a}
+.sofra .kab[data-tur=icecek] .kap{fill:#f0e4cc}
+.sofra .kab[data-tur=erzak] .kap{fill:#b9925a}
+.sofra .kap-ag{fill:#f4ead6;stroke:#2a180c;stroke-width:1.2}
+.sofra .kap-kulp,.sofra .kap-ip{fill:none;stroke:#2a180c;stroke-width:1.3}
+.sofra .ic{fill:none;stroke:#7a4a1e;stroke-width:3;stroke-linecap:round}
+.sofra .buh{fill:none;stroke:#fffaf0;stroke-width:1.6;stroke-linecap:round;opacity:.9}
+.sofra .tabela{fill:#f6eedc;stroke:#5a3820;stroke-width:1.2;transition:fill .25s}
+.sofra .tabela-ip{fill:none;stroke:#5a3820;stroke-width:1}
+.sofra .ad{font:500 10.5px 'Fraunces',Georgia,serif;fill:var(--ceviz);letter-spacing:.02em}
+.sofra .sayi{font:500 11px 'Jost',sans-serif;fill:var(--ceviz)}
+.sofra .kab:hover .tabela,.sofra .kab:focus-visible .tabela{fill:#f1dfba}
+.sofra .kab.secili .tabela{fill:var(--bal)}
+.sofra .kab.secili .kap{filter:drop-shadow(0 0 5px #ffe4a8)}
+.sofra .cuval{fill:#c9a66e;stroke:#3a2416;stroke-width:1.4;stroke-linejoin:round;transition:fill .25s}
+.sofra .cuval-ip,.sofra .cuval-dok{fill:none;stroke:#5a3820;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.sofra .kab.secili .cuval{fill:var(--bal)}
+.sofra .cuval-ad{font-size:10px}
+/* salon kapısı: yarım boy, iki yana savrulur */
+.kapi{top:20%;bottom:16%;width:38%;transition:transform 1.9s cubic-bezier(.45,.05,.2,1)}
+.kapi.sol{left:12%}.kapi.sag{right:12%}
+.kapi.sag svg{transform:none}
+.kapi .kanat{fill:#4a2d18;stroke:#2a180c;stroke-width:2}
+.kapi .tahta{fill:none;stroke:#2f1c0e;stroke-width:1;vector-effect:non-scaling-stroke;opacity:.7}
+.kapi .cerceve-ic{fill:#55341d;stroke:#2f1c0e;stroke-width:1;vector-effect:non-scaling-stroke}
+.kapi .oyma{font:600 11px 'Fraunces',Georgia,serif;fill:#d9b27a;letter-spacing:.08em}
+.kapi .kol{stroke:#c9955a;stroke-width:4;stroke-linecap:round}
+.kapi .kanat,.kapi .kol{vector-effect:non-scaling-stroke}
+.giris.acik .kapi.sol{transform:rotateY(-78deg)}
+.giris.acik .kapi.sag{transform:rotateY(78deg)}
+.kapi{width:45%}
+.kapi.sol{left:5%}.kapi.sag{right:5%}
+.giris.acik .kapi.sol{transform:rotateY(-88deg)}
+.giris.acik .kapi.sag{transform:rotateY(88deg)}

@@ -63,12 +63,13 @@ form .btn{width:auto}
 .me{width:18px;height:18px;border-radius:50%;background:#d69650;border:3px solid #fff;box-shadow:0 0 0 4px rgba(214,150,80,.35)}
 .pk{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
 .pk.sel{width:20px;height:20px;background:var(--blue);border-color:#fff;box-shadow:0 0 0 3px var(--blue)}
+body{text-transform:lowercase}input,.leaflet-control-attribution{text-transform:none}
 </style>
 </head>
 <body>
 <header class="top">
  <a class="logo" href="./"><img src="logo/ikon-krem.png" alt="" width="67" height="44" style="height:44px;width:auto;display:block">Komşu</a><span class="pill">Deneme</span>
- <a class="back" href="./">Ana sayfaya dön</a>
+ <a class="back" href="./">ana sayfa</a>
 </header>
 
 <main class="wrap">
@@ -91,7 +92,7 @@ form .btn{width:auto}
 
   <div class="mapcol"><div id="map" role="application" aria-label="Harita: parklar ve çemberin"></div></div>
   <div class="card res" id="sonuc" aria-live="polite">
-   <p class="msg" style="margin:0">Henüz bir yer seçmedin. Konumunu ver, semtini yaz ya da haritaya dokun.</p>
+   <p class="msg" style="margin:0">Henüz bir yer seçilmedi. Konumla, semt adıyla ya da haritaya dokunarak başlanabilir.</p>
   </div>
 
   <p class="priv">Konumun kaydedilmez ve kimseyle paylaşılmaz. Park aramak için yalnızca yaklaşık konum (yaklaşık 100 metre hassasiyetle) OpenStreetMap’e sorulur. Bu sayfa bir denemedir; kayıt almaz.</p>
@@ -106,7 +107,7 @@ const BILINEN=[
  {ad:'Abbasağa Parkı',durum:'pilot'},
  {ad:'Yıldız Parkı',durum:'kayit'},
  {ad:'Maçka Parkı',durum:'kayit'}];
-const DURUM={acik:['open','Vitrin açık'],pilot:['','Pilot · 5 kişi olunca açılıyor'],kayit:['','Ön kayıt açık · 5 kişi olunca açılır'],yeni:['','Henüz kimse yok · ilk sen ol']};
+const DURUM={acik:['open','Vitrin açık'],pilot:['','Pilot · yakında açılıyor'],kayit:['','Ön kayıt açık'],yeni:['','Henüz kimse yok']};
 const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 
 const $=id=>document.getElementById(id);
@@ -173,13 +174,13 @@ async function yerlestir(lat,lon,etiket){
  yukleniyor('Yakındaki parklar aranıyor…');
  let liste;
  try{liste=await parklar(lat,lon)}catch(e){
-  yaz('<p class="msg" style="margin:0">Parklar şu an alınamadı. Harita sunucusu yoğun olabilir; birkaç saniye sonra tekrar dene.</p><p class="priv" style="margin:8px 0 0">Ayrıntı: '+esc(hatalar.concat(e.message).join(' · '))+'</p>');return}
+  yaz('<p class="msg" style="margin:0">Parklar şu an alınamadı. Harita sunucusu yoğun olabilir; birkaç saniye sonra yeniden denenebilir.</p><p class="priv" style="margin:8px 0 0">Ayrıntı: '+esc(hatalar.concat(e.message).join(' · '))+'</p>');return}
  son={lat,lon,liste,etiket};
  if(!liste.length){
   L.circle([lat,lon],{radius:YARICAP,color:'#6e4e34',weight:2,dashArray:'6 6',fillColor:'#d69650',fillOpacity:.15}).addTo(katman);
   yaz(`<span class="tag">Yeni çember</span><h2 style="margin-top:8px">Yakınında isimli park yok</h2>
    <p class="d">2 km içinde park bulunamadı. Böyle yerlerde çember senin bulunduğun noktanın çevresinde açılır; teslim noktası olarak cami avlusu, meydan ya da bir esnaf önü seçilir.</p>
-   <a class="btn cta" href="./#haber">Bu bölge için haber ver</a>`);
+   <a class="btn cta" href="./#haber">bu bölge için kayıt</a>`);
   return}
  sec(0);
 }
@@ -201,17 +202,17 @@ function sec(i){
   <p class="d">${ic?`Parka ${m(p.uz)} uzaktasın, 600 metrelik çemberin içindesin.`:`Parka ${m(p.uz)} uzaktasın. Çemberin biraz dışında kalıyorsun ama en yakın park bu; seni buraya yazarız.`}</p>
   <div style="font-weight:800;font-size:15px">Yakındaki parklar</div>
   <ol>${diger}</ol>
-  <a class="btn cta" href="./#haber">Bu çember için haber ver</a>`);
+  <a class="btn cta" href="./#haber">bu çember için kayıt</a>`);
  $('sonuc').querySelectorAll('li button').forEach(b=>b.onclick=()=>sec(+b.dataset.i));
 }
 
 $('konum').onclick=()=>{
  if(!window.isSecureContext||!navigator.geolocation){
-  yaz('<p class="msg" style="margin:0">Tarayıcın şu an konum vermiyor. Semtini yaz ya da haritaya dokun.</p>');return}
+  yaz('<p class="msg" style="margin:0">Tarayıcı şu an konum vermiyor. Semt yazarak ya da haritaya dokunarak da olur.</p>');return}
  yukleniyor('Konumun alınıyor…');
  navigator.geolocation.getCurrentPosition(
   p=>yerlestir(p.coords.latitude,p.coords.longitude,'Konumun'),
-  ()=>yaz('<p class="msg" style="margin:0">Konum izni verilmedi. Sorun değil: semtini yaz ya da haritada evinin yakınına dokun.</p>'),
+  ()=>yaz('<p class="msg" style="margin:0">Konum izni verilmedi, sorun değil. Semt yazarak ya da haritada evinin yakınına dokunarak da olur.</p>'),
   {enableHighAccuracy:false,timeout:15000,maximumAge:60000});
 };
 
@@ -221,7 +222,7 @@ $('ara').onsubmit=async e=>{
  try{
   const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=tr&accept-language=tr&q='+encodeURIComponent(q));
   const j=await r.json();
-  if(!j.length){yaz('<p class="msg" style="margin:0">Bu adı bulamadık. Semt ve ilçeyi birlikte yazmayı dene, örneğin “Kocatepe, Giresun”.</p>');return}
+  if(!j.length){yaz('<p class="msg" style="margin:0">Bu adı bulamadık. Semt ve ilçe birlikte yazılınca daha kolay bulunur, örneğin “Kocatepe, Giresun”.</p>');return}
   yerlestir(+j[0].lat,+j[0].lon,j[0].display_name);
  }catch(_){yaz('<p class="msg" style="margin:0">Arama şu an yapılamadı. Haritaya dokunarak deneyebilirsin.</p>')}
 };

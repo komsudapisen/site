@@ -6,10 +6,10 @@ const SB_KEY = 'sb_publishable_GkjnpUQiD2m9FL-LifvP4w_BUMFd3Wu'; // herkese aç�
 const sb = supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, detectSessionInUrl: true } });
 
 const TUR = {
-  erzak: { ad: 'Erzak', ikon: '🧺', alt: 'Kuru gıda, sebze, meyve' },
-  yemek: { ad: 'Ev yemeği', ikon: '🍲', alt: 'Bugün pişen' },
-  esya:  { ad: 'Eşya', ikon: '🧥', alt: 'İyi durumda' },
-  esnaf: { ad: 'Esnaftan', ikon: '🤝', alt: 'Dükkânın paylaşımı' }
+  erzak: { ad: 'Erzak', ikon: '<svg viewBox="0 0 24 24" class="tik"><path d="M8.5 3.5h7M9.5 3.5v3C7 7.5 6 9.5 6 12v6.5A1.5 1.5 0 0 0 7.5 20h9a1.5 1.5 0 0 0 1.5-1.5V12c0-2.5-1-4.5-3.5-5.5v-3"/><path d="M6 12.5h12M6 16.5h12"/></svg>', alt: 'Kuru gıda, sebze, meyve' },
+  yemek: { ad: 'Ev yemeği', ikon: '<svg viewBox="0 0 24 24" class="tik"><path d="M4 11h16v4.5A4.5 4.5 0 0 1 15.5 20h-7A4.5 4.5 0 0 1 4 15.5Z"/><path d="M2 11h2M20 11h2M9 8c-.6-1 .9-1.6.3-2.8M12.5 8c-.6-1 .9-1.6.3-2.8"/></svg>', alt: 'Bugün pişen' },
+  esya:  { ad: 'Eşya', ikon: '<svg viewBox="0 0 24 24" class="tik"><path d="M10.2 6.2a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.2V10"/><path d="M12 10 3.3 16.2c-.8.6-.4 1.8.6 1.8h16.2c1 0 1.4-1.2.6-1.8Z"/></svg>', alt: 'İyi durumda' },
+  esnaf: { ad: 'Erzak', ikon: '<svg viewBox="0 0 24 24" class="tik"><path d="M8.5 3.5h7M9.5 3.5v3C7 7.5 6 9.5 6 12v6.5A1.5 1.5 0 0 0 7.5 20h9a1.5 1.5 0 0 0 1.5-1.5V12c0-2.5-1-4.5-3.5-5.5v-3"/><path d="M6 12.5h12M6 16.5h12"/></svg>', alt: 'Dükkândan' } // eski kayıtlar için
 };
 const NOKTA = { kapi: 'Apartman girişi', site: 'Site güvenlik noktası', diger: 'Belirttiğim nokta', dukkan: 'Dükkân' };
 const ESNAF_TURLERI = ['Fırın', 'Bakkal', 'Manav', 'Kasap', 'Kahveci', 'Lokanta', 'Pastane', 'Makarnacı', 'Çikolatacı', 'Tuhafiye', 'Beyaz eşyacı', 'Kırtasiye', 'Firma / marka', 'Diğer'];
@@ -178,7 +178,7 @@ function girisEkrani() {
 function kodEkrani(eposta) {
   ekran.innerHTML = `
   <div class="kart vurgu">
-    <h1>E-postana bak 📬</h1>
+    <h1>E-postana bak</h1>
     <p><b>${esc(eposta)}</b> adresine giriş bağlantısı gönderdik. Bağlantıya bu cihazda dokunursan giriş yaparsın.</p>
     <p class="not">Gelmediyse istenmeyen (spam) klasörüne de bak.</p>
   </div>
@@ -225,7 +225,7 @@ async function kayitEkrani() {
    <div class="kart">
     <label>Çemberin</label>
     <p class="not" style="margin-top:0">Çemberler bir parkın çevresindeki 600 metredir. Yeterince komşu katılınca açılır.</p>
-    <button type="button" class="btn ikincil kucuk" id="konum">📍 Konumuma göre sırala</button>
+    <button type="button" class="btn ikincil kucuk" id="konum">Konumuma göre sırala</button>
     <div class="secim" id="cember" style="margin-top:10px;grid-template-columns:1fr">
       ${cemberler.map(c => `<button type="button" data-v="${esc(c.id)}" data-lat="${c.lat}" data-lon="${c.lon}">${esc(c.ad)}<small>${esc(c.yer || '')} · ${sayi[c.id] || 0}/${c.esik} komşu${c.durum === 'acik' ? ' · açık' : ''}<span class="mesafe"></span></small></button>`).join('')}
     </div>
@@ -318,39 +318,78 @@ function davetBagla() {
   };
 }
 
-/* ---------- vitrin ---------- */
+/* ---------- vitrin: perde açılır, arkasında tezgâh ---------- */
+const TEZGAH = [
+  { tur: 'erzak', ust: '6,70 122,26 130,58 36,112', on: '36,112 130,58 130,92 36,146', yan: '6,70 36,112 36,146 6,104', yazi: [72, 74, -30] },
+  { tur: 'yemek', ust: '122,26 278,26 270,58 130,58', on: '130,58 270,58 270,92 130,92', yazi: [200, 46, 0] },
+  { tur: 'esya', ust: '394,70 278,26 270,58 364,112', on: '364,112 270,58 270,92 364,146', yan: '394,70 364,112 364,146 394,104', yazi: [328, 74, 30] }
+];
+function tezgahSvg(say) {
+  return `<svg class="tezgah" viewBox="0 0 400 160" role="group" aria-label="Tezgâh">
+    ${TEZGAH.map(t => {
+      const [x, y, r] = t.yazi, n = say[t.tur] || 0;
+      return `<g class="bolme ${S.filtre === t.tur ? 'secili' : ''}" data-tur="${t.tur}" role="button" tabindex="0" aria-pressed="${S.filtre === t.tur}" aria-label="${TUR[t.tur].ad}: ${n}">
+        ${t.yan ? `<polygon class="yan" points="${t.yan}"/>` : ''}
+        <polygon class="on" points="${t.on}"/>
+        <polygon class="ust" points="${t.ust}"/>
+        <g transform="translate(${x} ${y}) rotate(${r})">
+          <text class="ad" text-anchor="middle" y="0">${TUR[t.tur].ad.replace('Ev yemeği', 'Yemek')}</text>
+          <path class="gulus" d="M-22 6 Q0 20 22 6"/>
+          <text class="sayi" text-anchor="middle" y="28">${n}</text>
+        </g></g>`;
+    }).join('')}
+  </svg>`;
+}
+const PERDE = `<svg viewBox="0 0 200 220" preserveAspectRatio="none" aria-hidden="true"><path class="kumas" d="M0 0H200C192 70 206 150 188 220H0Z"/><path class="kat" d="M40 8C34 80 46 150 38 214M82 8C76 80 88 150 80 214M124 8C118 80 130 150 122 214M164 8C158 80 170 150 162 212"/></svg>`;
 async function vitrinEkrani() {
   if (!acikMi()) {
     ekran.innerHTML = kilitKarti();
     davetBagla(); return;
   }
   ekran.innerHTML = `<h1>Çemberde neler var</h1>
-    <div class="filtre" id="filtre">${[['hepsi', 'Hepsi'], ...Object.entries(TUR).map(([k, v]) => [k, v.ad])].map(([k, a]) => `<button data-v="${k}">${a}</button>`).join('')}</div>
+    <div class="sahne" id="sahne">
+      <div id="tezgahYer">${tezgahSvg({})}</div>
+      <div class="perde sol">${PERDE}</div><div class="perde sag">${PERDE}</div>
+      <svg class="sacak" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V12${Array.from({ length: 10 }, (_, k) => ` Q${400 - k * 40 - 20} 30 ${400 - (k + 1) * 40} 12`).join('')}Z"/></svg>
+    </div>
     <div id="liste"><div class="yukleniyor">Yükleniyor…</div></div>`;
-  const kutu = $('#filtre');
-  kutu.querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.v === S.filtre)); b.onclick = () => { S.filtre = b.dataset.v; vitrinEkrani(); }; });
-  let q = sb.from('ilanlar').select('id,tur,baslik,aciklama,malzemeler,alerjenler,foto_url,teslim_saati,teslim_gunu,durum,sahip,created_at,p:profiller!ilanlar_sahip_fkey(ad,rol,dukkan_adi)')
+  const { data, error } = await sb.from('ilanlar').select('id,tur,baslik,aciklama,malzemeler,alerjenler,foto_url,teslim_saati,teslim_gunu,durum,sahip,created_at,p:profiller!ilanlar_sahip_fkey(ad,rol,dukkan_adi)')
     .eq('cember_id', S.profil.cember_id).eq('durum', 'acik').gte('teslim_gunu', istGun()).order('created_at', { ascending: false }).limit(100);
-  if (S.filtre !== 'hepsi') q = q.eq('tur', S.filtre);
-  const { data, error } = await q;
   const liste = $('#liste'); if (!liste) return;
   if (error) { liste.innerHTML = `<div class="kart">${esc(hataMetni(error))}</div>`; return; }
-  if (!data.length) { liste.innerHTML = `<div class="bos"><span class="i">🫶</span>Şu an açık paylaşım yok.<br>İlk paylaşan sen ol!<br><br><button class="btn" id="ilk">Paylaş</button></div>`; $('#ilk').onclick = () => git('paylas'); return; }
-  liste.innerHTML = data.map(ilanKarti).join('');
-  liste.querySelectorAll('[data-ayir]').forEach(b => b.onclick = () => ayirSor(data.find(i => i.id == b.dataset.ayir), b));
+  const tur = i => i.tur === 'esnaf' ? 'erzak' : i.tur;
+  const say = {}; data.forEach(i => { say[tur(i)] = (say[tur(i)] || 0) + 1; });
+  const ciz = () => {
+    $('#tezgahYer').innerHTML = tezgahSvg(say);
+    $('#tezgahYer').querySelectorAll('.bolme').forEach(g => {
+      const sec = () => { S.filtre = S.filtre === g.dataset.tur ? 'hepsi' : g.dataset.tur; ciz(); };
+      g.onclick = sec; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sec(); } };
+    });
+    const gor = S.filtre === 'hepsi' ? data : data.filter(i => tur(i) === S.filtre);
+    liste.innerHTML = (S.filtre !== 'hepsi' ? `<p class="alt filtre-not">${TUR[S.filtre].ad} gösteriliyor · <button class="bag" id="hepsi">Hepsini göster</button></p>` : '')
+      + (gor.length ? gor.map(ilanKarti).join('') : `<div class="bos">Bu bölmede şu an bir şey yok.</div>`);
+    const h = $('#hepsi'); if (h) h.onclick = () => { S.filtre = 'hepsi'; ciz(); };
+    liste.querySelectorAll('[data-ayir]').forEach(b => b.onclick = () => ayirSor(data.find(i => i.id == b.dataset.ayir), b));
+  };
+  if (!data.length) {
+    liste.innerHTML = `<div class="bos">Perde kapalı: şu an açık paylaşım yok.<br>İlk paylaşan sen ol!<br><br><button class="btn" id="ilk">Paylaş</button></div>`;
+    $('#ilk').onclick = () => git('paylas'); return;
+  }
+  ciz();
+  requestAnimationFrame(() => setTimeout(() => $('#sahne')?.classList.add('acik'), 250));
 }
 function ilanKarti(i) {
-  const t = TUR[i.tur] || TUR.erzak, benim = i.sahip === S.oturum.user.id;
-  const kim = i.p ? (i.p.rol === 'esnaf' && i.p.dukkan_adi ? i.p.dukkan_adi : i.p.ad) : 'Komşu';
+  const t = TUR[i.tur] || TUR.erzak, benim = i.sahip === S.oturum.user.id, esnaf = i.p?.rol === 'esnaf';
+  const kim = i.p ? (esnaf && i.p.dukkan_adi ? i.p.dukkan_adi : i.p.ad) : 'Komşu';
   return `<article class="kart ilan">
     ${i.foto_url ? `<img class="foto" src="${esc(i.foto_url)}" alt="" loading="lazy">` : `<div class="foto" aria-hidden="true">${t.ikon}</div>`}
     <div>
-      <span class="etiket ${i.tur}">${t.ad}</span>
+      <span class="etiket ${i.tur === 'esnaf' ? 'erzak' : i.tur}">${t.ad}</span>${esnaf ? ' <span class="etiket esnaf">Esnaf</span>' : ''}
       <h3>${esc(i.baslik)}</h3>
       <p class="alt">${esc(kim)} · ${gunAdi(i.teslim_gunu)} ${saat(i.teslim_saati)}</p>
       ${i.aciklama ? `<p>${esc(i.aciklama)}</p>` : ''}
       ${i.malzemeler?.length ? `<div class="cipler">${i.malzemeler.map(m => `<span class="cip">${esc(m)}</span>`).join('')}</div>` : ''}
-      ${i.alerjenler?.length ? `<div class="cipler">${i.alerjenler.map(a => `<span class="cip alerjen">⚠ ${esc(a)}</span>`).join('')}</div>` : ''}
+      ${i.alerjenler?.length ? `<div class="cipler"><span class="alt">Alerjen:</span>${i.alerjenler.map(a => `<span class="cip alerjen">${esc(a)}</span>`).join('')}</div>` : ''}
       <div class="satir" style="margin-top:10px">${benim ? '<span class="durum">Senin paylaşımın</span>' : `<button class="btn kucuk" data-ayir="${i.id}">Ayır</button>`}</div>
     </div></article>`;
 }
@@ -377,14 +416,14 @@ function paylasEkrani() {
   if (!S.adres) { ekran.innerHTML = `<div class="kart"><h1>Önce adresin</h1><p>Paylaşmadan önce teslim adresini eklemelisin.</p><button class="btn tam" id="git">Adres ekle</button></div>`; $('#git').onclick = () => git('ben'); return; }
   const esnaf = S.profil.rol === 'esnaf';
   const gec = istSaat() >= 22;
-  const f = { tur: esnaf ? 'esnaf' : 'yemek', malzemeler: [], elle: new Set(), foto: null, gun: gec ? istGun(1) : istGun() };
+  const f = { tur: esnaf ? 'erzak' : 'yemek', malzemeler: [], elle: new Set(), foto: null, gun: gec ? istGun(1) : istGun() };
   const onerilen = gec ? '19:00' : String(Math.min(istSaat() + 2, 23)).padStart(2, '0') + ':00';
-  const turler = esnaf ? ['esnaf', 'erzak', 'esya'] : ['yemek', 'erzak', 'esya'];
+  const turler = ['erzak', 'yemek', 'esya'];
   ekran.innerHTML = `<h1>Paylaş</h1>
   <form id="f" novalidate>
    <div class="kart">
     <label>Ne paylaşıyorsun?</label>
-    <div class="secim uc" id="tur">${turler.map(k => `<button type="button" data-v="${k}">${TUR[k].ikon} ${TUR[k].ad}<small>${TUR[k].alt}</small></button>`).join('')}</div>
+    <div class="secim uc" id="tur">${turler.map(k => `<button type="button" data-v="${k}">${TUR[k].ikon}${TUR[k].ad}<small>${TUR[k].alt}</small></button>`).join('')}</div>
     <label for="baslik" id="baslikEt">Başlık</label>
     <input id="baslik" maxlength="80">
     <div id="tarifOneri"></div>
@@ -430,7 +469,7 @@ function paylasEkrani() {
     const oto = alerjenBul(f.malzemeler);
     $('#alerjenler').innerHTML = ALERJENLER.map(a => {
       const secili = oto.has(a) || f.elle.has(a);
-      return `<button type="button" class="cip ${secili ? 'secili' : ''}" data-a="${esc(a)}" ${oto.has(a) ? 'title="Malzemelerden bulundu"' : ''}>${secili ? '⚠ ' : ''}${esc(a)}</button>`;
+      return `<button type="button" class="cip ${secili ? 'secili' : ''}" data-a="${esc(a)}" ${oto.has(a) ? 'title="Malzemelerden bulundu"' : ''}>${esc(a)}</button>`;
     }).join('');
     $('#alerjenler').querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
       const a = b.dataset.a; if (oto.has(a)) return mesaj('Bu alerjen malzemelerden geliyor');
@@ -537,7 +576,7 @@ async function teslimEkrani() {
   }));
   ekran.querySelectorAll('[data-sonuc]').forEach(b => b.onclick = () => bekle(b, async () => {
     const { error } = await sb.rpc('teslim_sonucu', { p_ayirma: +b.dataset.a, p_sonuc: b.dataset.sonuc });
-    error ? mesaj(hataMetni(error), true) : mesaj(b.dataset.sonuc === 'teslim' ? 'Elinize sağlık! 💙' : 'İlan tekrar vitrine çıktı'); teslimEkrani();
+    error ? mesaj(hataMetni(error), true) : mesaj(b.dataset.sonuc === 'teslim' ? 'Elinize sağlık!' : 'İlan tekrar vitrine çıktı'); teslimEkrani();
   }));
   ekran.querySelectorAll('[data-kaldir]').forEach(b => b.onclick = () => bekle(b, async () => {
     const { error } = await sb.from('ilanlar').update({ durum: 'iptal' }).eq('id', +b.dataset.kaldir);

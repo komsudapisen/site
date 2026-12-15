@@ -176,3 +176,51 @@ label{font-size:13px}
 .halka .sayi{font-size:40px}
 .sekmeler{border-top:3px solid var(--kirik-beyaz)}
 .sekmeler button{font-size:11px}
+
+/* ---- tasarım 4: açık nane zemin, perde ve tezgâh, emoji yok ---- */
+:root{--nane:#daf5e6;--zemin:#daf5e6;--cerceve:#b9cfc3}
+body{background:var(--nane)}
+/* koyu zemin üstünde sarı yok: nane */
+.marka small{color:var(--nane)}
+.sekmeler{background:var(--cerceve)}
+.sekmeler button[aria-current=page] .i{background:var(--navy);color:var(--nane)}
+.filtre button[aria-pressed=true]{color:var(--nane)}
+.btn{color:var(--nane)}
+.btn.sicak{color:var(--navy)}
+.btn.ikincil,.cip{background:#c8e8d6;border-color:var(--cerceve)}
+.halka .iz{stroke:var(--cerceve)}
+.halka .bos{fill:var(--nane)}
+.ilan .foto{background:#c8e8d6;color:var(--navy)}
+.ilan .foto .tik{width:38px;height:38px}
+.tik{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 4px}
+.secim button .tik{color:var(--navy)}
+.etiket.esnaf{background:var(--navy);color:var(--nane)}
+.cip.alerjen{background:#fff1d6;border-color:#f3d79a;color:#7a3d0a}
+.cipler .alt{align-self:center;margin-right:2px}
+.bag{background:none;border:0;padding:0;font:inherit;color:var(--navy);text-decoration:underline;cursor:pointer}
+.filtre-not{margin:6px 0 2px}
+/* sahne: saçak, perdeler, tezgâh */
+.sahne{position:relative;margin:8px -4px 14px;padding:22px 4px 0;overflow:hidden;border-radius:0 0 18px 18px}
+.tezgah{display:block;width:100%;height:auto}
+.tezgah polygon{stroke:var(--navy);stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke;transition:fill .25s}
+.tezgah .ust{fill:#fffdf6}
+.tezgah .on{fill:#c8e8d6}
+.tezgah .yan{fill:#b2d6c2}
+.tezgah .bolme{cursor:pointer;outline:none}
+.tezgah .bolme:hover .ust,.tezgah .bolme:focus-visible .ust{fill:#fff6dc}
+.tezgah .bolme.secili .ust{fill:#ffe7a6}
+.tezgah .ad{font:400 15px 'Fraunces',Georgia,serif;fill:var(--navy)}
+.tezgah .gulus{fill:none;stroke:var(--navy);stroke-width:1.4;stroke-linecap:round}
+.tezgah .sayi{font:500 12px 'Jost',sans-serif;fill:#2c4458}
+.sacak{position:absolute;left:0;right:0;top:0;width:100%;height:30px;z-index:3}
+.sacak path{fill:var(--navy)}
+.perde{position:absolute;top:14px;bottom:0;width:51%;z-index:2;transition:transform 1.6s cubic-bezier(.6,.05,.25,1)}
+.perde svg{width:100%;height:100%;display:block}
+.perde .kumas{fill:#fffdf6;stroke:var(--navy);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.perde .kat{fill:none;stroke:var(--cerceve);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.perde.sol{left:0;transform-origin:left center}
+.perde.sag{right:0;transform-origin:right center}
+.perde.sag svg{transform:scaleX(-1)}
+.sahne.acik .perde.sol{transform:scaleX(.13)}
+.sahne.acik .perde.sag{transform:scaleX(.13)}
+@media (prefers-reduced-motion:reduce){.perde{transition:none}}

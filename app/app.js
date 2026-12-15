@@ -144,6 +144,7 @@ async function cemberYukle() {
 const acikMi = () => S.cember && S.cember.durum === 'acik';
 
 function git(sekme) {
+  $('#cemberAd').hidden = sekme === 'vitrin';
   if (location.hash.slice(1) !== sekme) history.replaceState(null, '', '#' + sekme);
   document.querySelectorAll('#sekmeler button').forEach(b => { if (b.dataset.sekme === sekme) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   window.scrollTo(0, 0);

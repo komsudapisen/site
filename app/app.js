@@ -6,11 +6,13 @@ const SB_KEY = 'sb_publishable_GkjnpUQiD2m9FL-LifvP4w_BUMFd3Wu'; // herkese aç�
 const sb = supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, detectSessionInUrl: true } });
 
 const TUR = {
-  erzak: { ad: 'Erzak', ikon: '<svg viewBox="0 0 24 24" class="tik"><path d="M8.5 3.5h7M9.5 3.5v3C7 7.5 6 9.5 6 12v6.5A1.5 1.5 0 0 0 7.5 20h9a1.5 1.5 0 0 0 1.5-1.5V12c0-2.5-1-4.5-3.5-5.5v-3"/><path d="M6 12.5h12M6 16.5h12"/></svg>', alt: 'Kuru gıda, sebze, meyve' },
-  yemek: { ad: 'Ev yemeği', ikon: '<svg viewBox="0 0 24 24" class="tik"><path d="M4 11h16v4.5A4.5 4.5 0 0 1 15.5 20h-7A4.5 4.5 0 0 1 4 15.5Z"/><path d="M2 11h2M20 11h2M9 8c-.6-1 .9-1.6.3-2.8M12.5 8c-.6-1 .9-1.6.3-2.8"/></svg>', alt: 'Bugün pişen' },
-  esya:  { ad: 'Eşya', ikon: '<svg viewBox="0 0 24 24" class="tik"><path d="M10.2 6.2a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.2V10"/><path d="M12 10 3.3 16.2c-.8.6-.4 1.8.6 1.8h16.2c1 0 1.4-1.2.6-1.8Z"/></svg>', alt: 'İyi durumda' },
-  esnaf: { ad: 'Erzak', ikon: '<svg viewBox="0 0 24 24" class="tik"><path d="M8.5 3.5h7M9.5 3.5v3C7 7.5 6 9.5 6 12v6.5A1.5 1.5 0 0 0 7.5 20h9a1.5 1.5 0 0 0 1.5-1.5V12c0-2.5-1-4.5-3.5-5.5v-3"/><path d="M6 12.5h12M6 16.5h12"/></svg>', alt: 'Dükkândan' } // eski kayıtlar için
+  sicak: { ad: 'Sıcak yemek', kisa: 'Sıcak yemek', ikon: '<svg viewBox="0 0 24 24" class="tik"><path d="M4 11h16v4.5A4.5 4.5 0 0 1 15.5 20h-7A4.5 4.5 0 0 1 4 15.5Z"/><path d="M2 11h2M20 11h2M9 8c-.6-1 .9-1.6.3-2.8M12.5 8c-.6-1 .9-1.6.3-2.8"/></svg>', alt: 'Bugün pişen' },
+  atistirmalik: { ad: 'Atıştırmalık', kisa: 'Atıştırmalık', ikon: '<svg viewBox="0 0 24 24" class="tik"><circle cx="12" cy="12" r="7.5"/><path d="M9.5 9.5h.01M14 10.5h.01M10.5 14.5h.01M14.5 14h.01"/></svg>', alt: 'Börek, kurabiye…' },
+  icecek: { ad: 'İçecek', kisa: 'İçecek', ikon: '<svg viewBox="0 0 24 24" class="tik"><path d="M6 8h10v6.5A4.5 4.5 0 0 1 11.5 19h-1A4.5 4.5 0 0 1 6 14.5Z"/><path d="M16 10h1.5a2 2 0 0 1 0 4H16M9 5c-.5-.8.7-1.3.2-2.2M12.5 5c-.5-.8.7-1.3.2-2.2"/></svg>', alt: 'Ayran, şerbet…' },
+  erzak: { ad: 'Erzak', kisa: 'Erzak', ikon: '<svg viewBox="0 0 24 24" class="tik"><path d="M8.5 3.5h7M9.5 3.5v3C7 7.5 6 9.5 6 12v6.5A1.5 1.5 0 0 0 7.5 20h9a1.5 1.5 0 0 0 1.5-1.5V12c0-2.5-1-4.5-3.5-5.5v-3"/><path d="M6 12.5h12M6 16.5h12"/></svg>', alt: 'Kuru gıda, sebze' },
+  esya: { ad: 'Eşya', kisa: 'Eşyalar', ikon: '<svg viewBox="0 0 24 24" class="tik"><path d="M8 8.5C4.5 12 4 20.5 12 20.5s7.5-8.5 4-12"/><path d="M8 8.5c1.3.7 6.7.7 8 0"/><path d="M8.5 8.3 7 4.5l2.2 1.2L12 3.5l2.8 2.2 2.2-1.2-1.5 3.8"/></svg>', alt: 'İyi durumda' }
 };
+const YIYECEK = ['sicak', 'atistirmalik', 'icecek'];
 const NOKTA = { kapi: 'Apartman girişi', site: 'Site güvenlik noktası', diger: 'Belirttiğim nokta', dukkan: 'Dükkân' };
 const ESNAF_TURLERI = ['Fırın', 'Bakkal', 'Manav', 'Kasap', 'Kahveci', 'Lokanta', 'Pastane', 'Makarnacı', 'Çikolatacı', 'Tuhafiye', 'Beyaz eşyacı', 'Kırtasiye', 'Firma / marka', 'Diğer'];
 const RECIPES = {
@@ -318,65 +320,71 @@ function davetBagla() {
   };
 }
 
-/* ---------- vitrin: perde açılır, arkasında tezgâh ---------- */
-const TEZGAH = [
-  { tur: 'erzak', ust: '6,70 122,26 130,58 36,112', on: '36,112 130,58 130,92 36,146', yan: '6,70 36,112 36,146 6,104', yazi: [72, 74, -30] },
-  { tur: 'yemek', ust: '122,26 278,26 270,58 130,58', on: '130,58 270,58 270,92 130,92', yazi: [200, 46, 0] },
-  { tur: 'esya', ust: '394,70 278,26 270,58 364,112', on: '364,112 270,58 270,92 364,146', yan: '394,70 364,112 364,146 394,104', yazi: [328, 74, 30] }
-];
-function tezgahSvg(say) {
-  return `<svg class="tezgah" viewBox="0 0 400 160" role="group" aria-label="Tezgâh">
-    ${TEZGAH.map(t => {
-      const [x, y, r] = t.yazi, n = say[t.tur] || 0;
-      return `<g class="bolme ${S.filtre === t.tur ? 'secili' : ''}" data-tur="${t.tur}" role="button" tabindex="0" aria-pressed="${S.filtre === t.tur}" aria-label="${TUR[t.tur].ad}: ${n}">
-        ${t.yan ? `<polygon class="yan" points="${t.yan}"/>` : ''}
-        <polygon class="on" points="${t.on}"/>
-        <polygon class="ust" points="${t.ust}"/>
-        <g transform="translate(${x} ${y}) rotate(${r})">
-          <text class="ad" text-anchor="middle" y="0">${TUR[t.tur].ad.replace('Ev yemeği', 'Yemek')}</text>
-          <path class="gulus" d="M-22 6 Q0 20 22 6"/>
-          <text class="sayi" text-anchor="middle" y="28">${n}</text>
-        </g></g>`;
-    }).join('')}
+/* ---------- vitrin: kapı açılır, içeride uzun ince sofra, çanaklar ve eşya çuvalı ---------- */
+const CANAK = [['sicak', 70], ['atistirmalik', 152], ['icecek', 234], ['erzak', 310]];
+function sofraSvg(say) {
+  const sec = t => S.filtre === t ? 'secili' : '';
+  const g = (t, ic) => `<g class="kab ${sec(t)}" data-tur="${t}" role="button" tabindex="0" aria-pressed="${S.filtre === t}" aria-label="${TUR[t].ad}: ${say[t] || 0}">${ic}</g>`;
+  return `<svg class="sofra" viewBox="0 0 400 250" role="group" aria-label="Sofra">
+    <rect class="duvar" x="0" y="0" width="400" height="250"/>
+    <path class="taban" d="M0 196H400V250H0Z"/>
+    <g class="masa">
+      <path class="ayak" d="M52 152 46 222M348 152 354 222M120 160 118 214M280 160 282 214"/>
+      <path class="onyuz" d="M30 140Q200 172 370 140V152Q200 184 30 152Z"/>
+      <ellipse class="ust" cx="200" cy="140" rx="170" ry="16"/>
+    </g>
+    ${CANAK.map(([t, x]) => g(t, `
+      <path class="canak" d="M${x - 28} 118Q${x} 152 ${x + 28} 118Z"/>
+      <ellipse class="agiz" cx="${x}" cy="118" rx="28" ry="5"/>
+      <text class="ad" x="${x}" y="${t === 'atistirmalik' || t === 'icecek' ? 86 : 96}" text-anchor="middle">${TUR[t].kisa}</text>
+      <path class="gulus" d="M${x - 16} ${t === 'atistirmalik' || t === 'icecek' ? 91 : 101}Q${x} ${t === 'atistirmalik' || t === 'icecek' ? 101 : 111} ${x + 16} ${t === 'atistirmalik' || t === 'icecek' ? 91 : 101}"/>
+      <text class="sayi" x="${x}" y="137" text-anchor="middle">${say[t] || 0}</text>`)).join('')}
+    ${g('esya', `
+      <path class="cuval" d="M344 192C326 206 322 242 354 244H376C402 242 396 206 380 192Z"/>
+      <path class="ip" d="M342 192Q362 198 382 192M348 188 344 180l9 5 9-7 9 7 9-5-4 8"/>
+      <text class="ad" x="363" y="222" text-anchor="middle">${TUR.esya.kisa}</text>
+      <text class="sayi" x="363" y="236" text-anchor="middle">${say.esya || 0}</text>`)}
   </svg>`;
 }
-const PERDE = `<svg viewBox="0 0 200 220" preserveAspectRatio="none" aria-hidden="true"><path class="kumas" d="M0 0H200C192 70 206 150 188 220H0Z"/><path class="kat" d="M40 8C34 80 46 150 38 214M82 8C76 80 88 150 80 214M124 8C118 80 130 150 122 214M164 8C158 80 170 150 162 212"/></svg>`;
+const KAPI = `<svg viewBox="0 0 100 250" preserveAspectRatio="none" aria-hidden="true"><rect class="kanat" x="1" y="1" width="98" height="248"/><rect class="pano" x="14" y="16" width="72" height="96" rx="3"/><rect class="pano" x="14" y="130" width="72" height="104" rx="3"/><circle class="tokmak" cx="88" cy="126" r="3.5"/></svg>`;
 async function vitrinEkrani() {
   if (!acikMi()) {
     ekran.innerHTML = kilitKarti();
     davetBagla(); return;
   }
   ekran.innerHTML = `<h1>Çemberde neler var</h1>
-    <div class="sahne" id="sahne">
-      <div id="tezgahYer">${tezgahSvg({})}</div>
-      <div class="perde sol">${PERDE}</div><div class="perde sag">${PERDE}</div>
-      <svg class="sacak" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V12${Array.from({ length: 10 }, (_, k) => ` Q${400 - k * 40 - 20} 30 ${400 - (k + 1) * 40} 12`).join('')}Z"/></svg>
+    <div class="giris" id="giris">
+      <div class="kasa">
+        <div id="sofraYer">${sofraSvg({})}</div>
+        <div class="kapi sol">${KAPI}</div><div class="kapi sag">${KAPI}</div>
+      </div>
+      <div class="esik"></div>
     </div>
     <div id="liste"><div class="yukleniyor">Yükleniyor…</div></div>`;
   const { data, error } = await sb.from('ilanlar').select('id,tur,baslik,aciklama,malzemeler,alerjenler,foto_url,teslim_saati,teslim_gunu,durum,sahip,created_at,p:profiller!ilanlar_sahip_fkey(ad,rol,dukkan_adi)')
     .eq('cember_id', S.profil.cember_id).eq('durum', 'acik').gte('teslim_gunu', istGun()).order('created_at', { ascending: false }).limit(100);
   const liste = $('#liste'); if (!liste) return;
   if (error) { liste.innerHTML = `<div class="kart">${esc(hataMetni(error))}</div>`; return; }
-  const tur = i => i.tur === 'esnaf' ? 'erzak' : i.tur;
-  const say = {}; data.forEach(i => { say[tur(i)] = (say[tur(i)] || 0) + 1; });
+  const say = {}; data.forEach(i => { say[i.tur] = (say[i.tur] || 0) + 1; });
+  if (S.filtre !== 'hepsi' && !TUR[S.filtre]) S.filtre = 'hepsi';
   const ciz = () => {
-    $('#tezgahYer').innerHTML = tezgahSvg(say);
-    $('#tezgahYer').querySelectorAll('.bolme').forEach(g => {
-      const sec = () => { S.filtre = S.filtre === g.dataset.tur ? 'hepsi' : g.dataset.tur; ciz(); };
+    $('#sofraYer').innerHTML = sofraSvg(say);
+    $('#sofraYer').querySelectorAll('.kab').forEach(g => {
+      const sec = () => { S.filtre = S.filtre === g.dataset.tur ? 'hepsi' : g.dataset.tur; ciz(); if (S.filtre !== 'hepsi') liste.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
       g.onclick = sec; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sec(); } };
     });
-    const gor = S.filtre === 'hepsi' ? data : data.filter(i => tur(i) === S.filtre);
+    const gor = S.filtre === 'hepsi' ? data : data.filter(i => i.tur === S.filtre);
     liste.innerHTML = (S.filtre !== 'hepsi' ? `<p class="alt filtre-not">${TUR[S.filtre].ad} gösteriliyor · <button class="bag" id="hepsi">Hepsini göster</button></p>` : '')
-      + (gor.length ? gor.map(ilanKarti).join('') : `<div class="bos">Bu bölmede şu an bir şey yok.</div>`);
+      + (gor.length ? gor.map(ilanKarti).join('') : `<div class="bos">Bu ${S.filtre === 'esya' ? 'çuvalda' : 'çanakta'} şu an bir şey yok.</div>`);
     const h = $('#hepsi'); if (h) h.onclick = () => { S.filtre = 'hepsi'; ciz(); };
     liste.querySelectorAll('[data-ayir]').forEach(b => b.onclick = () => ayirSor(data.find(i => i.id == b.dataset.ayir), b));
   };
   if (!data.length) {
-    liste.innerHTML = `<div class="bos">Perde kapalı: şu an açık paylaşım yok.<br>İlk paylaşan sen ol!<br><br><button class="btn" id="ilk">Paylaş</button></div>`;
+    liste.innerHTML = `<div class="bos">Kapı kapalı: şu an açık paylaşım yok.<br>İlk paylaşan sen ol!<br><br><button class="btn" id="ilk">Paylaş</button></div>`;
     $('#ilk').onclick = () => git('paylas'); return;
   }
   ciz();
-  requestAnimationFrame(() => setTimeout(() => $('#sahne')?.classList.add('acik'), 250));
+  requestAnimationFrame(() => setTimeout(() => $('#giris')?.classList.add('acik'), 250));
 }
 function ilanKarti(i) {
   const t = TUR[i.tur] || TUR.erzak, benim = i.sahip === S.oturum.user.id, esnaf = i.p?.rol === 'esnaf';
@@ -384,7 +392,7 @@ function ilanKarti(i) {
   return `<article class="kart ilan">
     ${i.foto_url ? `<img class="foto" src="${esc(i.foto_url)}" alt="" loading="lazy">` : `<div class="foto" aria-hidden="true">${t.ikon}</div>`}
     <div>
-      <span class="etiket ${i.tur === 'esnaf' ? 'erzak' : i.tur}">${t.ad}</span>${esnaf ? ' <span class="etiket esnaf">Esnaf</span>' : ''}
+      <span class="etiket ${i.tur}">${t.ad}</span>${esnaf ? ' <span class="etiket esnaf">Esnaf</span>' : ''}
       <h3>${esc(i.baslik)}</h3>
       <p class="alt">${esc(kim)} · ${gunAdi(i.teslim_gunu)} ${saat(i.teslim_saati)}</p>
       ${i.aciklama ? `<p>${esc(i.aciklama)}</p>` : ''}
@@ -416,14 +424,14 @@ function paylasEkrani() {
   if (!S.adres) { ekran.innerHTML = `<div class="kart"><h1>Önce adresin</h1><p>Paylaşmadan önce teslim adresini eklemelisin.</p><button class="btn tam" id="git">Adres ekle</button></div>`; $('#git').onclick = () => git('ben'); return; }
   const esnaf = S.profil.rol === 'esnaf';
   const gec = istSaat() >= 22;
-  const f = { tur: esnaf ? 'erzak' : 'yemek', malzemeler: [], elle: new Set(), foto: null, gun: gec ? istGun(1) : istGun() };
+  const f = { tur: esnaf ? 'erzak' : 'sicak', malzemeler: [], elle: new Set(), foto: null, gun: gec ? istGun(1) : istGun() };
   const onerilen = gec ? '19:00' : String(Math.min(istSaat() + 2, 23)).padStart(2, '0') + ':00';
-  const turler = ['erzak', 'yemek', 'esya'];
+  const turler = ['sicak', 'atistirmalik', 'icecek', 'erzak', 'esya'];
   ekran.innerHTML = `<h1>Paylaş</h1>
   <form id="f" novalidate>
    <div class="kart">
     <label>Ne paylaşıyorsun?</label>
-    <div class="secim uc" id="tur">${turler.map(k => `<button type="button" data-v="${k}">${TUR[k].ikon}${TUR[k].ad}<small>${TUR[k].alt}</small></button>`).join('')}</div>
+    <div class="secim bes" id="tur">${turler.map(k => `<button type="button" data-v="${k}">${TUR[k].ikon}${TUR[k].ad}<small>${TUR[k].alt}</small></button>`).join('')}</div>
     <label for="baslik" id="baslikEt">Başlık</label>
     <input id="baslik" maxlength="80">
     <div id="tarifOneri"></div>
@@ -452,15 +460,17 @@ function paylasEkrani() {
    <button class="btn tam" id="gonder">Paylaş</button>
   </form>`;
   const ONAY = {
-    yemek: 'Bugün temiz bir mutfakta pişti; malzemeleri ve alerjenleri doğru yazdım.',
+    sicak: 'Bugün temiz bir mutfakta pişti; malzemeleri ve alerjenleri doğru yazdım.',
+    atistirmalik: 'Taze ve temiz hazırlandı; malzemeleri ve alerjenleri doğru yazdım.',
+    icecek: 'Taze ve temiz kapta; içindekileri doğru yazdım.',
     erzak: 'Taze; son kullanma tarihi yakın değil, kalan ya da bayat değil.',
     esya: 'Temiz, sağlam ve çalışır durumda. Kötü durumdaki eşyayı paylaşmıyorum.',
     esnaf: 'Dükkânımda sattığım kalitede; kalan, bayat ya da tarihi yakın ürün değil.'
   };
-  const YER = { yemek: 'Ör. Mutancana, 2 porsiyon', erzak: 'Ör. 3 elma, 2 demet maydanoz', esya: 'Ör. Çocuk montu, 6 yaş', esnaf: 'Ör. Günün ekmeğinden 5 adet' };
+  const YER = { sicak: 'Ör. Mutancana, 2 porsiyon', atistirmalik: 'Ör. Peynirli börek, 6 dilim', icecek: 'Ör. Ev yapımı limonata, 1 sürahi', erzak: 'Ör. 3 elma, 2 demet maydanoz', esya: 'Ör. Çocuk montu, 6 yaş', esnaf: 'Ör. Günün ekmeğinden 5 adet' };
   const turDegis = v => {
-    f.tur = v; $('#yemekAlan').hidden = v !== 'yemek'; $('#baslik').placeholder = YER[v]; $('#onayMetin').textContent = ONAY[v];
-    $('#baslikEt').textContent = v === 'yemek' ? 'Yemeğin adı' : 'Başlık';
+    f.tur = v; $('#yemekAlan').hidden = !YIYECEK.includes(v); $('#baslik').placeholder = YER[v]; $('#onayMetin').textContent = ONAY[v];
+    $('#baslikEt').textContent = YIYECEK.includes(v) ? 'Adı' : 'Başlık';
     tarifBak();
   };
   const ciz = () => {
@@ -478,7 +488,7 @@ function paylasEkrani() {
   };
   const tarifBak = () => {
     const k = kucuk($('#baslik').value), kutu = $('#tarifOneri');
-    const anahtar = f.tur === 'yemek' && Object.keys(RECIPES).find(r => k && (k === r || k.startsWith(r + ' ') || k.startsWith(r + ',')));
+    const anahtar = YIYECEK.includes(f.tur) && Object.keys(RECIPES).find(r => k && (k === r || k.startsWith(r + ' ') || k.startsWith(r + ',')));
     if (!anahtar) { kutu.innerHTML = ''; return; }
     if (!f.malzemeler.length) { f.malzemeler = [...RECIPES[anahtar]]; ciz(); kutu.innerHTML = `<p class="not">“${esc(anahtar)}” için malzeme listesini doldurdum; kendi tarifine göre düzelt.</p>`; }
   };
@@ -502,7 +512,7 @@ function paylasEkrani() {
     ev.preventDefault();
     const baslik = $('#baslik').value.trim();
     if (baslik.length < 2) return mesaj('Başlık yaz', true);
-    if (f.tur === 'yemek' && !f.malzemeler.length) return mesaj('Ev yemeğinde malzemeleri yazmak zorunlu', true);
+    if ((f.tur === 'sicak' || f.tur === 'atistirmalik') && !f.malzemeler.length) return mesaj('Yiyeceklerde malzemeleri yazmak zorunlu', true);
     if (!$('#onay').checked) return mesaj('Onay kutusunu işaretle', true);
     const saatDeger = $('#saat').value;
     if (!/^\d{2}:\d{2}$/.test(saatDeger)) return mesaj('Teslim saatini seç', true);
@@ -515,7 +525,7 @@ function paylasEkrani() {
         if (error) return mesaj('Fotoğraf yüklenemedi: ' + hataMetni(error), true);
         foto_url = sb.storage.from('fotolar').getPublicUrl(yol).data.publicUrl;
       }
-      const yemek = f.tur === 'yemek';
+      const yemek = YIYECEK.includes(f.tur);
       const { error } = await sb.from('ilanlar').insert({
         cember_id: S.profil.cember_id, tur: f.tur, baslik, aciklama: $('#aciklama').value.trim() || null,
         malzemeler: yemek ? f.malzemeler : [], alerjenler: yemek ? [...new Set([...alerjenBul(f.malzemeler), ...f.elle])] : [],

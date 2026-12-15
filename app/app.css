@@ -224,3 +224,42 @@ body{background:var(--nane)}
 .sahne.acik .perde.sol{transform:scaleX(.13)}
 .sahne.acik .perde.sag{transform:scaleX(.13)}
 @media (prefers-reduced-motion:reduce){.perde{transition:none}}
+
+/* ---- tasarım 5: kapı açılır, içeride sofra ---- */
+.secim.bes{grid-template-columns:repeat(3,1fr)}
+.secim.bes button{padding:10px 4px;font-size:13px}
+.etiket.sicak{background:#ffe9cf;color:#8a3d0c}
+.etiket.atistirmalik{background:#fff0c4;color:#6b4c00}
+.etiket.icecek{background:#d9eef2;color:#0a5b66}
+.etiket.erzak{background:#e6eccd;color:#4f5900}
+.etiket.esya{background:#e4e9f3;color:var(--navy)}
+.giris{margin:8px 0 16px}
+.kasa{position:relative;border:6px solid var(--navy);border-bottom:0;border-radius:14px 14px 0 0;overflow:hidden;perspective:900px;background:#fffdf6}
+.esik{height:8px;background:var(--navy);border-radius:0 0 6px 6px;margin:0 -6px}
+.sofra{display:block;width:100%;height:auto}
+.sofra .duvar{fill:#fffdf6}
+.sofra .taban{fill:#c8e8d6}
+.sofra .masa .ust{fill:#fff3d6;stroke:var(--navy);stroke-width:1.6}
+.sofra .masa .onyuz{fill:#e8c99a;stroke:var(--navy);stroke-width:1.6;stroke-linejoin:round}
+.sofra .ayak{fill:none;stroke:var(--navy);stroke-width:3;stroke-linecap:round}
+.sofra .kab{cursor:pointer;outline:none}
+.sofra .canak{fill:#daf5e6;stroke:var(--navy);stroke-width:1.6;stroke-linejoin:round;transition:fill .25s}
+.sofra .agiz{fill:#fffdf6;stroke:var(--navy);stroke-width:1.4}
+.sofra .cuval{fill:#e6cfa6;stroke:var(--navy);stroke-width:1.6;stroke-linejoin:round;transition:fill .25s}
+.sofra .ip{fill:none;stroke:var(--navy);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.sofra .kab:hover .canak,.sofra .kab:focus-visible .canak{fill:#fff3d1}
+.sofra .kab.secili .canak,.sofra .kab.secili .cuval{fill:#ffda81}
+.sofra .ad{font:400 11.5px 'Fraunces',Georgia,serif;fill:var(--navy)}
+.sofra .gulus{fill:none;stroke:var(--navy);stroke-width:1.2;stroke-linecap:round}
+.sofra .sayi{font:500 11px 'Jost',sans-serif;fill:var(--navy)}
+.kapi{position:absolute;top:0;bottom:0;width:50%;z-index:2;transition:transform 1.8s cubic-bezier(.55,.05,.25,1);backface-visibility:hidden}
+.kapi svg{width:100%;height:100%;display:block}
+.kapi .kanat{fill:#2f6b8f;stroke:var(--navy);stroke-width:2;vector-effect:non-scaling-stroke}
+.kapi .pano{fill:none;stroke:#daf5e6;stroke-width:1.5;opacity:.75;vector-effect:non-scaling-stroke}
+.kapi .tokmak{fill:#ffda81;stroke:var(--navy);stroke-width:1}
+.kapi.sol{left:0;transform-origin:left center}
+.kapi.sag{right:0;transform-origin:right center}
+.kapi.sag svg{transform:scaleX(-1)}
+.giris.acik .kapi.sol{transform:rotateY(-100deg)}
+.giris.acik .kapi.sag{transform:rotateY(100deg)}
+@media (prefers-reduced-motion:reduce){.kapi{transition:none}}

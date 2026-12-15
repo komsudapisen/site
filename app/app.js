@@ -341,7 +341,7 @@ function sofraSvg(say) {
 `, !say[t]);
   };
   return `<svg class="sofra" viewBox="0 0 400 250" role="group" aria-label="Sofra">
-    <defs><pattern id="jut" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(8)"><path d="M0 1.2h5M0 3.7h5" stroke="#f2f1ee" stroke-width=".55" opacity=".5"/><path d="M1.2 0v5M3.7 0v5" stroke="#f2f1ee" stroke-width=".5" opacity=".3"/></pattern><radialGradient id="isik"><stop offset="0" stop-color="#e8964f" stop-opacity=".62"/><stop offset=".35" stop-color="#d9773a" stop-opacity=".28"/><stop offset="1" stop-color="#d9773a" stop-opacity="0"/></radialGradient></defs>
+    <defs><pattern id="siva" patternUnits="userSpaceOnUse" width="256" height="256"><image href="../doku/sivakoyu.jpg" width="256" height="256"/></pattern><pattern id="cevizP" patternUnits="userSpaceOnUse" width="512" height="256"><image href="../doku/ceviz.jpg" width="512" height="256"/></pattern><radialGradient id="isik"><stop offset="0" stop-color="#e8964f" stop-opacity=".62"/><stop offset=".35" stop-color="#d9773a" stop-opacity=".28"/><stop offset="1" stop-color="#d9773a" stop-opacity="0"/></radialGradient></defs>
     <rect class="zemin" x="0" y="0" width="400" height="250"/>
     <circle cx="24" cy="64" r="78" fill="url(#isik)"/>
     <g transform="translate(5 0)"><path class="cz" d="M14 84h10M19 84v-8M12 76h14l-2-6h-10Z"/><path d="M19 69c-4-4-3-9 0-14c3 5 4 10 0 14Z" fill="#f0a35e" stroke="#f6c58c" stroke-width=".6"/>
@@ -361,7 +361,6 @@ function sofraSvg(say) {
     ${CANAK.map(([t, x]) => kap(t, x)).join('')}
     ${g('esya', `<g transform="translate(352 214) scale(.88) translate(-345 -247)">
       <path class="cuval-dolgu" d="M322 182C296 198 292 244 330 247H360C398 244 392 198 372 182Z"/>
-      <path class="cuval-doku" fill="url(#jut)" d="M322 182C296 198 292 244 330 247H360C398 244 392 198 372 182Z"/>
       <path class="cz" style="fill:none" d="M322 182C296 198 292 244 330 247H360C398 244 392 198 372 182Z"/>
       <path class="cz" d="M320 182Q347 190 374 182M327 178l-5-10 11 6 13-9 13 9 11-6-5 10"/>
       <path class="ince" d="M312 212q8 6 4 24M382 210q-7 8-3 26"/>

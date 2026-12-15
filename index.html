@@ -4,139 +4,134 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Komşu · Komşuda pişer, bize de düşer</title>
-<meta name="claude:search" content="Mahalle içinde ev erzakı ve ev yemeği paylaşma girişiminin tanıtım ve ön kayıt sitesi. Ziyaretçi nasıl çalıştığını ve güvenli teslim kurallarını okur, park çemberini seçip mahallesine gelince haber almak için kaydolur. Esnafın, kendi seçtiği sıklıkta ve ürünle mahalleye ücretsiz paylaşımı için de bir bölüm içerir. Lacivert, mavi ve buz mavisi renkli, bina girişi çizimli bir açılış sayfası. Bekleme listesi, ön kayıt sayfası, komşuluk ağı.">
+<meta name="claude:search" content="Mahalle içinde ev erzakı ve ev yemeği paylaşma girişiminin tanıtım ve ön kayıt sitesi. Ziyaretçi nasıl çalıştığını ve güvenli teslim kurallarını okur, park çemberini seçip mahallesine gelince haber almak için kaydolur. Esnafın, kendi seçtiği sıklıkta ve ürünle mahalleye ücretsiz paylaşımı için de bir bölüm içerir. Koyu kahve zemin ve kırık beyaz ince çizgili, sıcak ışıklı bina girişi çizimli bir açılış sayfası. Bekleme listesi, ön kayıt sayfası, komşuluk ağı.">
 <meta name="description" content="Evde fazla kalan erzakı, ev yemeğini ve iyi durumdaki eşyayı mahallendeki komşuyla paylaş. Bire bir, bina girişinde, ücretsiz.">
 <link rel="icon" href="logo/rozet-64.png" type="image/png">
 <link rel="apple-touch-icon" href="logo/rozet-180.png">
 <meta property="og:image" content="https://komsudapisenbizedusen.com/logo/rozet-512.png">
+<meta name="theme-color" content="#1f140c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#08121f);--ink:light-dark(#0b1d33,#eaf2fa);--soft:light-dark(#46607e,#a9bdd3);
---nar:#0b2545;--nar2:light-dark(#e6f2fc,#12253d);--park:light-dark(#1d5fa8,#7cc0f2);--park2:light-dark(#eef6fd,#0f2238);
---saf:#9fd3f7;--card:light-dark(#fff,#0f1c2e);--line:light-dark(#d6e6f5,#22344c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--esp:#1f140c;--esp2:#2b1c12;--krem:#efe6d2;--krem2:#f7f1e4;--ink:#1f140c;--soft:#6e5d4c;--line:rgba(31,20,12,.16);--ates:#d69650;--bg:var(--krem)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.05;margin:0}
-h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+body{margin:0;background:var(--krem);color:var(--ink);font:300 17px/1.6 "Jost",system-ui,sans-serif;overflow-x:clip}
+b,strong{font-weight:500}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:400;line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:16px}
 h3{font-size:21px;margin-bottom:4px}
 a{color:inherit}
-.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.in{max-width:1240px;margin:0 auto}
-.top{background:var(--nar);color:#fff;position:sticky;top:0;z-index:5;padding:10px max(5vw,16px)}
+.band{padding-block:clamp(40px,6vw,84px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.top{background:var(--esp);color:var(--krem);position:sticky;top:0;z-index:5;padding:10px max(5vw,16px);border-bottom:1px solid rgba(239,230,210,.35)}
 .top .in{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:20px;text-decoration:none;margin-right:auto}
-.top nav{display:flex;gap:4px;overflow-x:auto}
-.top nav a{text-decoration:none;font-weight:800;padding:10px 12px;border-radius:10px;white-space:nowrap;font-size:15px}
-.top nav a:hover{background:rgba(255,255,255,.15)}
-@media(max-width:700px){.top nav a.opt{display:none}}
-.hero{background:var(--nar);color:#fff;padding-top:clamp(20px,3vw,40px)}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.logo{display:flex;align-items:center;gap:12px;font-family:"Fraunces",serif;font-size:24px;text-decoration:none;margin-right:auto}
+.logo small{display:block;font:300 12px/1.2 "Jost",sans-serif;letter-spacing:.06em;opacity:.8}
+.top nav{display:flex;gap:2px;overflow-x:auto}
+.top nav a{text-decoration:none;padding:9px 12px;white-space:nowrap;font-size:15px;font-weight:400;letter-spacing:.02em;border-bottom:1px solid transparent}
+.top nav a:hover{border-bottom-color:var(--krem)}
+.top nav a.app{border:1px solid var(--krem);border-radius:4px;margin-left:6px}
+@media(max-width:760px){.top nav a.opt{display:none}}
+.hero{background:var(--esp);color:var(--krem);padding-bottom:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 @media(max-width:880px){.hgrid{grid-template-columns:minmax(0,1fr)}}
-.hero h1{font-size:clamp(38px,5.4vw,60px)}
-.hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:52ch;margin:16px 0 22px}
+.hero h1{font-size:clamp(40px,5.6vw,66px);font-weight:300}
+.hero h1 em{font-style:italic}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:50ch;margin:18px 0 26px;opacity:.88}
 .hero svg{width:100%;height:auto;display:block}
+.dalga{display:block;width:100%;height:46px;background:var(--esp)}
+.dalga path.d{fill:var(--krem)}.dalga path.s{fill:none;stroke:var(--krem);stroke-width:1.4}
 .cta{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:14px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:16px}
-.btn.y{background:var(--saf);color:#0b1d33}.btn.w{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
-.btn.r{background:var(--nar);color:#fff;width:100%}
-.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:10px}
-.steps>div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px}
-.steps b{width:48px;height:48px;border-radius:50%;background:var(--park);color:var(--bg);display:grid;place-items:center;font-size:20px;font-family:"Plus Jakarta Sans",sans-serif}
-.steps p,.rules p{margin:0;color:var(--soft)}
-.safe{background:var(--park);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:4px;text-decoration:none;border:1px solid transparent;cursor:pointer;font:400 16px "Jost",sans-serif;letter-spacing:.02em}
+.btn.y{background:var(--krem);color:var(--esp)}.btn.w{background:transparent;color:var(--krem);border-color:rgba(239,230,210,.6)}
+.btn.y:hover{background:#fff}.btn.w:hover{border-color:var(--krem)}
+.btn.r{background:var(--esp);color:var(--krem);width:100%}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--ates);outline-offset:2px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-top:10px}
+.steps>div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px}
+.steps b{width:52px;height:52px;border-radius:50%;border:1px solid var(--esp);display:grid;place-items:center;font:300 24px "Fraunces",serif}
+.steps p{margin:0;color:var(--soft)}
+.safe{background:var(--esp);color:var(--krem)}
 .safe .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
 @media(max-width:880px){.safe .grid{grid-template-columns:minmax(0,1fr)}}
 .safe svg{width:100%;height:auto;display:block}
 .rules{display:grid;gap:14px;margin-top:8px}
-.rules div{border-top:1px solid rgba(255,255,255,.25);padding-top:12px}
-.rules p{color:rgba(255,255,255,.85)}
-.rules h3{color:var(--saf)}
-.share{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.rules div{border-top:1px solid rgba(239,230,210,.3);padding-top:12px}
+.rules p{margin:0;opacity:.8}
+.share{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 @media(max-width:700px){.share{grid-template-columns:minmax(0,1fr)}}
-.share>div{border-radius:20px;padding:22px;background:var(--park2)}
-.share>div.f{background:var(--nar2)}
-.share>div.g{background:light-dark(#eef6fd,#10223a)}
-.share>div.e{background:light-dark(#e6f2fc,#12253d)}
-.esnaf{background:var(--park2);border-radius:22px;padding:24px;margin-top:24px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.share>div{border-radius:6px;padding:24px;background:var(--krem2);border:1px solid var(--line)}
+.share ul{margin:10px 0 0;padding-left:18px;color:var(--soft)}.share li{margin:5px 0}
+.share h3 svg{width:30px;height:30px;vertical-align:-6px;margin-right:8px;fill:none;stroke:var(--esp);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.esnaf{background:var(--esp);color:var(--krem);border-radius:6px;padding:24px;margin-top:18px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 .esnaf p{margin:0;max-width:62ch}
-.esnaf .btn{background:var(--park);color:var(--bg)}
-.share ul{margin:8px 0 0;padding-left:20px}.share li{margin:6px 0}
+.esnaf .btn{background:var(--krem);color:var(--esp)}
 .circ{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:8px}
-.circ div{border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;background:var(--card)}
-.circ i{width:52px;height:52px;border-radius:50%;border:3px dashed var(--park);display:grid;place-items:center;background:var(--park2)}
-.circ i::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--park)}
-.circ span{display:inline-block;font-size:13px;font-weight:800;border-radius:99px;padding:1px 10px;margin-top:4px;background:#e6f2fc;color:#13457a}
-.circ span.open{background:var(--park);color:var(--bg)}
-.join{background:var(--saf);color:#0b1d33}
+.circ>div{border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;background:var(--krem2)}
+.circ i{width:52px;height:52px;border-radius:50%;border:1.5px dashed var(--esp);display:grid;place-items:center}
+.circ i::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--esp)}
+.circ span{display:inline-block;font-size:13px;letter-spacing:.04em;border:1px solid var(--esp);border-radius:3px;padding:0 8px;margin-top:6px}
+.circ span.open{background:var(--esp);color:var(--krem)}
+.circ .open-i::after{background:var(--ates);box-shadow:0 0 10px 3px rgba(214,150,80,.5)}
+.join{background:var(--esp2);color:var(--krem)}
 .jgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
 @media(max-width:880px){.jgrid{grid-template-columns:minmax(0,1fr)}}
-form{background:#fff;color:#0b1d33;border-radius:22px;padding:22px;box-shadow:0 16px 40px rgba(80,50,0,.2)}
-label{display:block;font-weight:800;font-size:14px;margin:14px 0 4px}
+.join p{opacity:.88}
+form{background:var(--krem2);color:var(--ink);border-radius:6px;padding:24px}
+label{display:block;font-weight:400;font-size:14px;letter-spacing:.03em;margin:14px 0 4px}
 label:first-child{margin-top:0}
-input,select{font:inherit;font-size:16px;width:100%;min-height:48px;border:1px solid #c9dcee;border-radius:12px;padding:10px 12px;background:#fff;color:#0b1d33}
-.chk{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;font-weight:600;font-size:14px;margin:16px 0}
-.chk input{width:22px;height:22px;min-height:0;margin:2px 0 0}
-.small{font-size:13px;color:#46607e;margin:10px 0 0}
+input,select{font:300 16px "Jost",sans-serif;width:100%;min-height:48px;border:1px solid var(--line);border-radius:4px;padding:10px 12px;background:#fff;color:var(--ink)}
+.chk{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;font-size:14px;margin:16px 0}
+.chk input{width:20px;height:20px;min-height:0;margin:3px 0 0;accent-color:var(--esp)}
+.small{font-size:14px;color:var(--soft);margin:12px 0 0}
 .ok{display:none;text-align:center;padding:12px 0}
-.ok h3{font-size:28px;color:var(--nar)}
-.err{color:var(--nar);font-weight:800;font-size:14px;min-height:1em;margin:8px 0 0}
+.ok h3{font-size:30px}
+.err{color:#8a4a1c;font-size:14px;min-height:1em;margin:8px 0 0}
 details{border-bottom:1px solid var(--line);padding:14px 0}
-summary{font-weight:800;cursor:pointer;font-size:17px;min-height:32px}
+summary{cursor:pointer;font:400 19px "Fraunces",serif;min-height:32px}
 details p{margin:8px 0 0;color:var(--soft);max-width:70ch}
-footer{background:var(--nar);color:#fff}
+footer{background:var(--esp);color:var(--krem);border-top:1px solid rgba(239,230,210,.35)}
 footer .in{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
-footer p{margin:0}
+footer p{margin:0;opacity:.85}
+footer img{height:54px;width:auto;display:block;margin-bottom:8px}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
- <a class="logo" href="#"><img src="logo/ikon-koyu.png" alt="" width="67" height="44" style="height:44px;width:auto;display:block">Komşu</a>
+ <a class="logo" href="#"><img src="logo/ikon-krem.png" alt="" width="67" height="44" style="height:44px;width:auto;display:block"><span>Komşu<small>Komşuda pişer, bize de düşer</small></span></a>
  <nav aria-label="Sayfa bölümleri">
-  <a href="#nasil" class="opt">Nasıl çalışır</a><a href="#guvenli" class="opt">Güvenli teslim</a><a href="#esnaf" class="opt">Esnaf</a><a href="#cemberler" class="opt">Çemberler</a><a href="#haber">Haber ver</a>
+  <a href="#nasil" class="opt">Nasıl çalışır</a><a href="#guvenli" class="opt">Güvenli teslim</a><a href="#esnaf" class="opt">Esnaf</a><a href="#cemberler" class="opt">Çemberler</a><a href="#haber">Haber ver</a><a href="app/" class="app">Uygulama</a>
  </nav>
 </div></header>
 
 <section class="hero band"><div class="in hgrid">
  <div>
-  <h1>Komşuda pişer, bize de düşer</h1>
+  <h1>Komşuda pişer,<br><em>bize de düşer</em></h1>
   <p class="lead">Evde fazla kalan elmayı, maydanozu, bir tencere kuru fasulyeyi aynı mahalledeki komşuyla paylaş. Ücretsiz, bire bir, bina girişinde.</p>
   <div class="cta"><a class="btn y" href="#haber">Mahalleme gelince haber ver</a><a class="btn w" href="#nasil">Nasıl çalışır?</a></div>
  </div>
- <svg viewBox="0 0 520 400" role="img" aria-label="Apartman girişinde bir komşu diğerine kap uzatıyor">
-  <rect x="60" y="10" width="300" height="340" fill="#eaf3fc"/>
-  <g fill="#13457a"><rect x="90" y="40" width="60" height="70" rx="4"/><rect x="270" y="40" width="60" height="70" rx="4"/><rect x="90" y="140" width="60" height="70" rx="4"/><rect x="270" y="140" width="60" height="70" rx="4"/></g>
-  <g fill="#cfe8fb"><rect x="96" y="46" width="22" height="58"/><rect x="276" y="146" width="22" height="58"/></g>
-  <rect x="160" y="200" width="100" height="150" rx="6" fill="#0b2545"/>
-  <rect x="170" y="212" width="36" height="128" rx="3" fill="#1d5fa8"/><rect x="214" y="212" width="36" height="128" rx="3" fill="#1a529a"/>
-  <rect x="178" y="220" width="20" height="50" fill="#cfe8fb" opacity=".8"/><rect x="222" y="220" width="20" height="50" fill="#cfe8fb" opacity=".7"/>
-  <rect x="150" y="188" width="120" height="12" rx="3" fill="#071a33"/>
-  <text x="210" y="198" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="10" fill="#cfe8fb">NO 12</text>
-  <circle cx="290" cy="215" r="9" fill="#e6f4ff"/><circle cx="290" cy="215" r="22" fill="#e6f4ff" opacity=".25"/>
-  <rect x="140" y="350" width="140" height="14" fill="#b9cde3"/><rect x="128" y="364" width="164" height="14" fill="#a3bad4"/>
-  <rect x="0" y="378" width="520" height="22" fill="#071a33"/>
-  <g>
-   <ellipse cx="225" cy="380" rx="30" ry="5" fill="#000" opacity=".2"/>
-   <rect x="210" y="300" width="30" height="78" rx="12" fill="#e6f2fc"/>
-   <circle cx="225" cy="285" r="16" fill="#e8b48f"/><path d="M209 282a16 16 0 0 1 32 0c-6-6-26-6-32 0z" fill="#3d2418"/>
-   <path d="M238 318l34 8" stroke="#e6f2fc" stroke-width="10" stroke-linecap="round"/>
+ <svg viewBox="0 0 520 400" role="img" aria-label="Apartman girişinde, sıcak bir aplik ışığında bir komşu diğerine kap uzatıyor">
+  <defs><radialGradient id="hisik"><stop offset="0" stop-color="#e8964f" stop-opacity=".6"/><stop offset=".4" stop-color="#d9773a" stop-opacity=".22"/><stop offset="1" stop-color="#d9773a" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="292" cy="196" r="130" fill="url(#hisik)"/>
+  <g fill="none" stroke="#efe6d2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M70 352V30h300v322"/>
+   <path d="M100 58h56v66h-56zM128 58v66M100 91h56M284 58h56v66h-56zM312 58v66M284 91h56M100 150h56v66h-56zM128 150v66M100 183h56"/>
+   <path d="M284 150h56v40" opacity=".5"/>
+   <path d="M164 352V214q46-36 92 0v138"/><path d="M210 222v130M178 262h22M220 262h22" stroke-width="1.1"/>
+   <path d="M150 352h120M140 366h140M128 380h164"/>
+   <path d="M286 210h12M292 210v-8M285 202h14l-2-6h-10z"/>
+   <path d="M0 380h128M292 380h228" opacity=".6"/>
+   <circle cx="232" cy="282" r="13"/><path d="M216 352v-38q0-18 16-18t16 18v38M246 318l30 6"/>
+   <circle cx="380" cy="276" r="13"/><path d="M364 380v-60q0-22 16-22t16 22v60M366 320l-28 4"/>
+   <path d="M282 322h52q-4 18-26 18t-26-18zM294 312c-4-5 4-8 0-14M306 312c-4-5 4-8 0-14M318 312c-4-5 4-8 0-14" stroke-width="1.3"/>
+   <path d="M424 380l-6-40h40l-6 40zM418 340q20 8 40 0" stroke-width="1.3"/><path d="M430 336q2-12 10-14M446 336q-2-10 6-14" stroke-width="1.1"/>
   </g>
-  <g>
-   <ellipse cx="370" cy="380" rx="32" ry="5" fill="#000" opacity=".2"/>
-   <rect x="355" y="296" width="32" height="82" rx="12" fill="#0b2545"/>
-   <circle cx="371" cy="280" r="16" fill="#c98b62"/><path d="M355 276a16 16 0 0 1 32 2c-8-2-24-10-32-2z" fill="#0b1d33"/>
-   <path d="M358 316l-30 8" stroke="#0b2545" stroke-width="10" stroke-linecap="round"/>
-  </g>
-  <path d="M276 322h44a22 14 0 0 1-44 0z" fill="#fff"/><rect x="274" y="318" width="48" height="6" rx="3" fill="#0b2545"/>
-  <path d="M290 312c0-6 5-6 5-12M302 312c0-6 5-6 5-12" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8"/>
-  <g transform="translate(410 330)"><path d="M0 0h40l-4 44H4z" fill="#d79a4e"/><path d="M4 0c4-14 28-14 32 0" stroke="#9c5e22" stroke-width="3" fill="none"/><circle cx="12" cy="-2" r="9" fill="#8cc63f"/><circle cx="26" cy="-4" r="9" fill="#8cc63f"/><circle cx="20" cy="-12" r="7" fill="#3aa35c"/></g>
+  <path d="M292 195c-4-4-3-9 0-14c3 5 4 10 0 14Z" fill="#f0a35e" stroke="#f6c58c" stroke-width=".6"/><path d="M292 193c-1.5-2-1-4 0-6c1 2 1.5 4 0 6Z" fill="#fbe3bd"/>
  </svg>
 </div></section>
+<svg class="dalga" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path class="d" d="M0 46L0 26.0 L8 27.0 L16 27.8 L24 28.4 L32 28.8 L40 29.0 L48 28.9 L56 28.6 L64 28.0 L72 27.2 L80 26.3 L88 25.2 L96 23.9 L104 22.6 L112 21.3 L120 20.0 L128 18.8 L136 17.7 L144 16.7 L152 16.0 L160 15.4 L168 15.1 L176 15.0 L184 15.2 L192 15.6 L200 16.2 L208 17.1 L216 18.1 L224 19.2 L232 20.5 L240 21.8 L248 23.1 L256 24.4 L264 25.6 L272 26.6 L280 27.5 L288 28.2 L296 28.7 L304 29.0 L312 29.0 L320 28.7 L328 28.2 L336 27.5 L344 26.6 L352 25.5 L360 24.4 L368 23.1 L376 21.8 L384 20.5 L392 19.2 L400 18.0 L400 46Z"/><path class="s" d="M0 17.0 L8 18.0 L16 18.8 L24 19.4 L32 19.8 L40 20.0 L48 19.9 L56 19.6 L64 19.0 L72 18.2 L80 17.3 L88 16.2 L96 14.9 L104 13.6 L112 12.3 L120 11.0 L128 9.8 L136 8.7 L144 7.7 L152 7.0 L160 6.4 L168 6.1 L176 6.0 L184 6.2 L192 6.6 L200 7.2 L208 8.1 L216 9.1 L224 10.2 L232 11.5 L240 12.8 L248 14.1 L256 15.4 L264 16.6 L272 17.6 L280 18.5 L288 19.2 L296 19.7 L304 20.0 L312 20.0 L320 19.7 L328 19.2 L336 18.5 L344 17.6 L352 16.5 L360 15.4 L368 14.1 L376 12.8 L384 11.5 L392 10.2 L400 9.0" vector-effect="non-scaling-stroke"/></svg>
 
 <section class="band" id="nasil"><div class="in">
  <h2>Dört adımda paylaşım</h2>
@@ -149,16 +144,17 @@ footer p{margin:0}
 </div></section>
 
 <section class="band safe" id="guvenli"><div class="in grid">
- <svg viewBox="0 0 400 300" role="img" aria-label="Teslim noktaları: daire kapısı kapalı, bina girişi ve site güvenliği uygun">
-  <rect x="40" y="20" width="200" height="260" rx="6" fill="#2b6fbf"/>
-  <rect x="40" y="20" width="200" height="260" rx="6" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
-  <rect x="110" y="60" width="60" height="70" rx="4" fill="#123d6e"/><text x="140" y="50" text-anchor="middle" fill="#fff" font-family="Nunito Sans,sans-serif" font-size="13" font-weight="800">Daire kapısı</text>
-  <path d="M120 70l40 50M160 70l-40 50" stroke="#9fd3f7" stroke-width="7" stroke-linecap="round"/>
-  <rect x="105" y="200" width="70" height="80" rx="4" fill="#9fd3f7"/><text x="140" y="190" text-anchor="middle" fill="#fff" font-family="Nunito Sans,sans-serif" font-size="13" font-weight="800">Bina girişi</text>
-  <circle cx="140" cy="244" r="20" fill="#fff"/><path d="M130 244l7 7 14-15" stroke="#1d5fa8" stroke-width="5" fill="none" stroke-linecap="round"/>
-  <rect x="280" y="190" width="90" height="90" rx="8" fill="#9fd3f7"/><text x="325" y="180" text-anchor="middle" fill="#fff" font-family="Nunito Sans,sans-serif" font-size="13" font-weight="800">Site güvenliği</text>
-  <circle cx="325" cy="235" r="20" fill="#fff"/><path d="M315 235l7 7 14-15" stroke="#1d5fa8" stroke-width="5" fill="none" stroke-linecap="round"/>
-  <rect x="0" y="280" width="400" height="20" fill="#123d6e"/>
+ <svg viewBox="0 0 400 300" role="img" aria-label="Teslim noktaları: daire kapısına gidilmez, bina girişi ve site güvenliği uygun">
+  <g fill="none" stroke="#efe6d2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" font-family="Jost,sans-serif">
+   <path d="M40 280V24h200v256"/>
+   <path d="M112 62h56v72h-56z" opacity=".6"/><path d="M122 74l36 48M158 74l-36 48" stroke="#d69650" stroke-width="2"/>
+   <path d="M106 280v-76h68v76M140 204v76"/><circle cx="140" cy="242" r="17"/><path d="M132 242l6 6 11-12"/>
+   <path d="M282 280v-84h86v84M282 222h86"/><circle cx="325" cy="250" r="17"/><path d="M317 250l6 6 11-12"/>
+   <path d="M0 280h400" opacity=".7"/>
+  </g>
+  <g fill="#efe6d2" font-family="Jost,sans-serif" font-size="13" font-weight="300" letter-spacing=".5" text-anchor="middle">
+   <text x="140" y="52">Daire kapısı</text><text x="140" y="194">Bina girişi</text><text x="325" y="186">Site güvenliği</text>
+  </g>
  </svg>
  <div>
   <h2>Güvenli teslim kuralları</h2>
@@ -174,13 +170,13 @@ footer p{margin:0}
 <section class="band"><div class="in">
  <h2>Neler paylaşılır?</h2>
  <div class="share">
-  <div><h3>Erzak</h3><p style="margin:0">Fazla gelen meyve, sebze, un, bakliyat, bal, kaymak. Şart yok, yeter ki taze ve temiz olsun.</p>
+  <div><h3><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 26c-2-7-2-13 3-18h12c5 5 5 11 3 18Z"/><path d="M10 8c4 2 8 2 12 0M8 15h16M8 21h16"/></svg>Erzak</h3><p style="margin:0">Fazla gelen meyve, sebze, un, bakliyat, bal, kaymak. Şart yok, yeter ki taze ve temiz olsun.</p>
    <ul><li>Son kullanma tarihi geçmemiş</li><li>Küf, koku, bozulma yok</li><li>Açılmış paketse ağzı kapalı</li></ul></div>
-  <div class="f"><h3>Ev yemeği</h3><p style="margin:0">Fazla pişen mutancana, kuru fasulye, sarma. İçindekiler ve alerjenler ilanda yazar.</p>
+  <div class="f"><h3><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 14Q16 30 28 14Z"/><path d="M4 14h24M12 10c-3-3 3-5 0-8M20 10c-3-3 3-5 0-8"/></svg>Ev yemeği</h3><p style="margin:0">Fazla pişen mutancana, kuru fasulye, sarma. İçindekiler ve alerjenler ilanda yazar.</p>
    <ul><li>Aynı gün pişmiş</li><li>Kapaklı kapta teslim</li><li>Kap bir sonraki teslimde geri döner</li></ul></div>
-  <div class="g"><h3>Eşya</h3><p style="margin:0">İyi durumdaki mont, tabak seti, kitap, oyuncak. Atmaya kıyamadığın ama kullanmadığın ne varsa.</p>
+  <div class="g"><h3><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 9C4 13 3 26 11 28h10c8-2 7-15 1-19Z"/><path d="M9 9q7 3 14 0M11 7l-2-4 4 2 3-3 3 3 4-2-2 4"/></svg>Eşya</h3><p style="margin:0">İyi durumdaki mont, tabak seti, kitap, oyuncak. Atmaya kıyamadığın ama kullanmadığın ne varsa.</p>
    <ul><li>Temiz ve sağlam</li><li>Yırtık, kırık, eksik parçalı olmaz</li><li>Fotoğrafı gerçek hâlini gösterir</li></ul></div>
-  <div class="e" id="esnaf"><h3>Esnaftan paylaşım</h3><p style="margin:0">Fırın, manav, kahveci, tuhafiye, beyaz eşyacı… Her dükkân ne paylaşacağına ve ne sıklıkla paylaşacağına kendisi karar verir: günde, haftada ya da ayda bir. Kimse kimseye muhtaç değil; herkes herkesle paylaşır.</p>
+  <div class="e" id="esnaf"><h3><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12h24v16H4zM2 12l4-8h20l4 8M13 28v-9h6v9"/></svg>Esnaftan paylaşım</h3><p style="margin:0">Fırın, manav, kahveci, tuhafiye, beyaz eşyacı… Her dükkân ne paylaşacağına ve ne sıklıkla paylaşacağına kendisi karar verir: günde, haftada ya da ayda bir. Kimse kimseye muhtaç değil; herkes herkesle paylaşır.</p>
    <ul><li>Satışta olan, yeni ve sağlam ürün</li><li>Kalan ya da tarihi yaklaşan ürün konmaz</li><li>Bedava; reklam, kampanya yok</li><li>İlk ayıran alır, teslim dükkânın önünde</li></ul></div>
  </div>
  <div class="esnaf"><p><b>Esnaf mısın?</b> Dükkânından mahallene bir şey paylaş: bir ekmek, bir kahve, bir makara iplik. Ne zaman ve ne sıklıkla, sen karar verirsin. Vitrinine “Komşu’ya üyedir” etiketi gelir. Ücretsiz, reklamsız, kuryesiz.</p><a class="btn" href="#haber">Esnaf olarak katıl</a></div>
@@ -189,7 +185,7 @@ footer p{margin:0}
 
 <section class="band" id="cemberler" style="padding-top:0"><div class="in">
  <h2>Park çemberleri</h2>
- <p style="margin:0 0 12px;color:var(--soft);max-width:65ch">Bir çember 5 komşu toplayınca açılır ve vitrin paylaşıma başlar. İlk çember Beşiktaş’ta. <a href="deneme.html" style="font-weight:800;color:var(--park)">Haritada çemberini bul (deneme) →</a></p>
+ <p style="margin:0 0 12px;color:var(--soft);max-width:65ch">Bir çember 5 komşu toplayınca açılır ve vitrin paylaşıma başlar. İlk çember Beşiktaş’ta. <a href="deneme.html" style="font-weight:400;text-decoration-thickness:1px;text-underline-offset:3px">Haritada çemberini bul (deneme) →</a></p>
  <div class="circ" id="circ"></div>
 </div></section>
 
@@ -229,7 +225,7 @@ footer p{margin:0}
 </div></section>
 
 <footer class="band"><div class="in">
- <p><b>Komşu</b><br>Komşuda pişer, bize de düşer<br>Beşiktaş, İstanbul · pilot</p>
+ <p><img src="logo/ikon-krem.png" alt="" width="82" height="54"><b>Komşu</b><br>Komşuda pişer, bize de düşer<br>Beşiktaş, İstanbul · pilot</p>
  <p><a href="https://www.instagram.com/komsudapisenbizedusen/">instagram.com/komsudapisenbizedusen</a></p>
 </div></footer>
 
@@ -237,7 +233,7 @@ footer p{margin:0}
 {
 // Çember durumu: bir çember açılınca durum:'acik' yap.
 const CEMBERLER=[
- {id:'abbasaga',ad:'Abbasağa Parkı',yer:'Beşiktaş',durum:'pilot'},
+ {id:'abbasaga',ad:'Abbasağa Parkı',yer:'Beşiktaş',durum:'acik'},
  {id:'yildiz',ad:'Yıldız Parkı',yer:'Beşiktaş',durum:'kayit'},
  {id:'macka',ad:'Maçka Parkı',yer:'Şişli / Beşiktaş',durum:'kayit'}];
 const DURUM={acik:['open','Vitrin açık'],pilot:['','Pilot · yakında açılıyor'],kayit:['','Ön kayıt açık']};
@@ -245,7 +241,7 @@ const DURUM={acik:['open','Vitrin açık'],pilot:['','Pilot · yakında açılı
 const FORM={action:'https://docs.google.com/forms/d/e/1FAIpQLSciPmx0Ddat8AZFm7SlOYAoOGhGlgd58AcDVBUgcxnrZM8EWg/formResponse',yedek:'https://docs.google.com/forms/d/e/1FAIpQLSciPmx0Ddat8AZFm7SlOYAoOGhGlgd58AcDVBUgcxnrZM8EWg/viewform',alan:{ad:'entry.315364279',iletisim:'entry.859618867',cember:'entry.377949354'}};
 
 const $=id=>document.getElementById(id);
-$('circ').innerHTML=CEMBERLER.map(c=>{const [k,t]=DURUM[c.durum];return `<div><i></i><div><h3>${c.ad}</h3><div style="color:var(--soft);font-size:14px">${c.yer}</div><span class="${k}">${t}</span></div></div>`}).join('');
+$('circ').innerHTML=CEMBERLER.map(c=>{const [k,t]=DURUM[c.durum];return `<div><i class="${k?'open-i':''}"></i><div><h3>${c.ad}</h3><div style="color:var(--soft);font-size:14px">${c.yer}</div><span class="${k}">${t}</span></div></div>`}).join('');
 $('cem').innerHTML=CEMBERLER.map(c=>`<option value="${c.ad}">${c.ad}</option>`).join('')+'<option value="diger">Başka bir yer</option>';
 $('cem').onchange=e=>{$('digerW').hidden=e.target.value!=='diger'};
 

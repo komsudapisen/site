@@ -323,56 +323,54 @@ function davetBagla() {
 /* ---------- vitrin: kapı açılır, içeride uzun ince sofra, çanaklar ve eşya çuvalı ---------- */
 const CANAK = [['sicak', 72], ['atistirmalik', 152], ['icecek', 232], ['erzak', 308]];
 function sofraSvg(say) {
+  // Sade çizgi: koyu kahve zemin üstünde kırık beyaz çizgiler
   const sec = t => S.filtre === t ? 'secili' : '';
-  const g = (t, ic) => `<g class="kab ${sec(t)}" data-tur="${t}" role="button" tabindex="0" aria-pressed="${S.filtre === t}" aria-label="${TUR[t].ad}: ${say[t] || 0}">${ic}</g>`;
-  const buhar = x => `<path class="buh" d="M${x - 6} 108c-4-6 4-9 0-15M${x + 4} 106c-4-6 4-9 0-15"/>`;
+  const g = (t, ic, bos) => `<g class="kab ${sec(t)} ${bos ? 'bos' : ''}" data-tur="${t}" role="button" tabindex="0" aria-pressed="${S.filtre === t}" aria-label="${TUR[t].ad}: ${say[t] || 0}">${ic}</g>`;
+  const buhar = x => `<path class="ince" d="M${x - 5} 100c-4-6 4-9 0-15M${x + 5} 98c-4-6 4-9 0-15"/>`;
   const kap = (t, x) => {
     const govde = t === 'icecek'
-      ? `<path class="kap" d="M${x - 14} 104h28v14a10 10 0 0 1-10 10h-8a10 10 0 0 1-10-10Z"/><path class="kap-kulp" d="M${x + 14} 108h4a5 5 0 0 1 0 10h-4"/>`
+      ? `<path class="cz" d="M${x - 13} 106h26v12a10 10 0 0 1-10 10h-6a10 10 0 0 1-10-10Z"/><path class="cz" d="M${x + 13} 110h3a5 5 0 0 1 0 10h-3"/>`
       : t === 'erzak'
-        ? `<path class="kap" d="M${x - 15} 128c-3-10-3-18 4-24h22c7 6 7 14 4 24Z"/><path class="kap-ag" d="M${x - 11} 104c4 3 18 3 22 0"/><path class="kap-ip" d="M${x - 12} 109h24"/>`
-        : `<path class="kap" d="M${x - 26} 110Q${x} 140 ${x + 26} 110Z"/><ellipse class="kap-ag" cx="${x}" cy="110" rx="26" ry="4.5"/>`;
-    const ust = t === 'atistirmalik' ? `<path class="ic" d="M${x - 16} 109q4-7 9-1q5-7 10 0q5-6 9 1"/>` : '';
+        ? `<path class="cz" d="M${x - 14} 128c-3-9-3-17 3-23h22c6 6 6 14 3 23Z"/><path class="cz" d="M${x - 10} 105c4 3 16 3 20 0"/><path class="ince" d="M${x - 13} 114h26M${x - 14} 121h28"/>`
+        : `<path class="cz" d="M${x - 25} 112Q${x} 141 ${x + 25} 112"/><path class="cz" d="M${x - 25} 112h50"/><path class="ince" d="M${x - 17} 120Q${x} 131 ${x + 17} 120"/>`;
+    const ust = t === 'atistirmalik' ? `<path class="ince" d="M${x - 15} 111q4-7 9-1q5-7 10 0q5-6 9 1"/>` : '';
     return g(t, `${t === 'sicak' || t === 'icecek' ? buhar(x) : ''}${govde}${ust}
-      <rect class="tabela" x="${x - 34}" y="60" width="68" height="19" rx="3"/><path class="tabela-ip" d="M${x - 22} 60l6-8h32l6 8"/>
-      <text class="ad" x="${x}" y="73.5" text-anchor="middle">${TUR[t].kisa}</text>
-      <text class="sayi" x="${x}" y="91" text-anchor="middle">${say[t] || 0}</text>`);
+      <path class="ince" d="M${x} 48v10"/>
+      <rect class="tabela" x="${x - 33}" y="58" width="66" height="18" rx="2"/>
+      <text class="ad" x="${x}" y="70.5" text-anchor="middle">${TUR[t].kisa}</text>
+`, !say[t]);
   };
   return `<svg class="sofra" viewBox="0 0 400 250" role="group" aria-label="Sofra">
-    <defs>
-      <linearGradient id="ahsapK" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6e4628"/><stop offset="1" stop-color="#4a2d18"/></linearGradient>
-      <linearGradient id="ahsapA" x1="0" x2="1"><stop offset="0" stop-color="#a87440"/><stop offset=".5" stop-color="#c08a52"/><stop offset="1" stop-color="#9c6a3a"/></linearGradient>
-      <radialGradient id="isik" cx=".5" cy=".05" r=".75"><stop offset="0" stop-color="#fff4d8" stop-opacity=".95"/><stop offset="1" stop-color="#fff4d8" stop-opacity="0"/></radialGradient>
-    </defs>
-    <rect class="duvar" x="0" y="0" width="400" height="250"/>
-    <rect x="0" y="0" width="400" height="250" fill="url(#isik)"/>
-    <rect class="kiris" x="0" y="0" width="400" height="16"/><path class="kiris-ip" d="M0 16H400M60 0v16M200 0v16M340 0v16"/>
-    <path class="lamba-ip" d="M200 16v14"/><path class="lamba" d="M188 40q12-14 24 0Z"/><circle class="ampul" cx="200" cy="41" r="3"/>
-    <path class="taban" d="M0 196H400V250H0Z"/><path class="taban-ip" d="M0 214H400M0 232H400M70 196v18M190 214v18M300 196v18M120 232v18M250 232v18M360 232v18"/>
+    <defs><pattern id="jut" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(8)"><path d="M0 1.2h5M0 3.7h5" stroke="#efe6d2" stroke-width=".55" opacity=".5"/><path d="M1.2 0v5M3.7 0v5" stroke="#efe6d2" stroke-width=".5" opacity=".3"/></pattern></defs>
+    <rect class="zemin" x="0" y="0" width="400" height="250"/>
+    <path class="ince" d="M0 14H400M0 19H400"/>
+    <path class="ince" d="M200 19v18"/><path class="cz" d="M189 46q11-14 22 0Z"/>
+    <path class="cz" d="M0 200H400"/><path class="ince soluk" d="M0 218H400M0 236H400M70 200v18M190 218v18M300 200v18M120 236v14M250 236v14"/>
     <g class="masa">
-      <path class="ayak" d="M44 146v58M356 146v58M150 146v54M250 146v54"/>
-      <rect class="onyuz" x="24" y="132" width="352" height="14" rx="2"/>
-      <path class="ust" d="M34 128H366L376 132H24Z"/>
-      <path class="damar" d="M30 137c60 2 120-2 180 1s110-1 160 1M60 142c50-1 100 2 150 0"/>
+      <path class="cz" d="M26 131H374M26 131v13H374v-13"/>
+      <path class="ince soluk" d="M120 131v13M220 131v13M300 131v13"/>
+      <path class="cz" d="M42 144v60M50 144v60M350 144v60M358 144v60M146 144v54M152 144v54M248 144v54M254 144v54"/>
     </g>
     ${CANAK.map(([t, x]) => kap(t, x)).join('')}
-    ${g('esya', `
-      <path class="cuval" d="M342 196C324 208 320 244 352 246H376C402 244 396 208 380 196Z"/>
-      <path class="cuval-ip" d="M340 196Q360 202 382 196M346 192l-4-8 9 5 9-7 9 7 9-5-4 8"/>
-      <path class="cuval-dok" d="M334 222q10 4 6 18M390 220q-8 6-4 20"/>
-      <text class="ad cuval-ad" x="361" y="226" text-anchor="middle">${TUR.esya.kisa}</text>
-      <text class="sayi" x="361" y="239" text-anchor="middle">${say.esya || 0}</text>`)}
+    ${g('esya', `<g transform="translate(0 -10)">
+      <path class="cuval-dolgu" d="M322 182C296 198 292 244 330 247H360C398 244 392 198 372 182Z"/>
+      <path class="cuval-doku" fill="url(#jut)" d="M322 182C296 198 292 244 330 247H360C398 244 392 198 372 182Z"/>
+      <path class="cz" style="fill:none" d="M322 182C296 198 292 244 330 247H360C398 244 392 198 372 182Z"/>
+      <path class="cz" d="M320 182Q347 190 374 182M327 178l-5-10 11 6 13-9 13 9 11-6-5 10"/>
+      <path class="ince" d="M312 212q8 6 4 24M382 210q-7 8-3 26"/>
+      <rect class="tabela" x="317" y="207" width="60" height="18" rx="2"/>
+      <text class="ad" x="347" y="219.5" text-anchor="middle">${TUR.esya.kisa}</text>
+      </g>`, !say.esya)}
   </svg>`;
 }
-// Salon kapısı: yarım boy, kavisli üst, tahta, oyma yazı
-const kanat = (yazi1, yazi2, sag) => `<svg viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true">
+// Salon kapısı: yarım boy, kavisli üst, yazısız
+const kanat = sag => `<svg viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true">
   <path class="kanat" d="${sag ? 'M0 22Q42 34 100 4V150H0Z' : 'M0 4Q58 34 100 22V150H0Z'}"/>
-  <path class="tahta" d="M25 ${sag ? 30 : 16}V150M50 26V150M75 ${sag ? 16 : 30}V150M0 92H100"/>
-  <rect class="cerceve-ic" x="10" y="44" width="80" height="40" rx="2"/><rect class="cerceve-ic" x="10" y="100" width="80" height="40" rx="2"/>
-  <text class="oyma" x="50" y="69" text-anchor="middle">${yazi1}</text><text class="oyma" x="50" y="125" text-anchor="middle">${yazi2}</text>
-  <path class="kol" d="${sag ? 'M8 78h22' : 'M70 78h22'}"/>
+  <path class="tahta" d="M25 ${sag ? 30 : 16}V150M50 26V150M75 ${sag ? 16 : 30}V150"/>
+  <rect class="pano" x="12" y="50" width="76" height="38"/><rect class="pano" x="12" y="100" width="76" height="38"/>
+  <circle class="tokmak" cx="${sag ? 8 : 92}" cy="94" r="2.6"/>
 </svg>`;
-const KAPI_SOL = kanat('KOMŞUDA', 'PİŞER', false), KAPI_SAG = kanat('BİZE DE', 'DÜŞER', true);
+const KAPI_SOL = kanat(false), KAPI_SAG = kanat(true);
 async function vitrinEkrani() {
   if (!acikMi()) {
     ekran.innerHTML = kilitKarti();

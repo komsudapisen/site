@@ -364,3 +364,81 @@ input:focus,select:focus,textarea:focus{border-color:var(--ahsap);box-shadow:0 0
 .kapi.sol{left:5%}.kapi.sag{right:5%}
 .giris.acik .kapi.sol{transform:rotateY(-88deg)}
 .giris.acik .kapi.sag{transform:rotateY(88deg)}
+
+/* ---- tasarım 7: koyu kahve ve kırık beyaz çizgi; sade, şık ---- */
+:root{--esp:#1f140c;--esp2:#2b1c12;--krem:#efe6d2;--krem2:#f7f1e4;--soluk:#8c7a66;
+  --navy:#1f140c;--ceviz:#1f140c;--nane:#efe6d2;--siva:#efe6d2;--siva-acik:#efe6d2;--kirik-beyaz:#efe6d2}
+body{background:var(--krem);color:var(--esp)}
+h1,h2,h3{color:var(--esp);font-variation-settings:'SOFT' 30,'WONK' 0;font-weight:400}
+h1{font-size:23px;letter-spacing:-.01em}
+.alt,.not{color:#6e5d4c}
+/* başlık */
+.ust{background:var(--esp);padding-bottom:0}
+.dalga{height:40px}
+.dalga .dolgu{fill:var(--esp)}
+.dalga .serit{stroke:var(--krem);stroke-width:1.6}
+.marka b{color:var(--krem);font-weight:400}
+.marka small{color:var(--krem);opacity:.72;font-weight:300}
+.buhar path{stroke:var(--krem);opacity:.75;stroke-width:1.5}
+main{padding-top:52px}
+/* yüzeyler: düz, ince çizgili */
+.kart{background:var(--krem2);border:1px solid rgba(31,20,12,.16);border-radius:6px;box-shadow:none}
+.kart.vurgu{background:var(--krem2)}
+input[type=text],input[type=email],input[type=tel],input:not([type]),select,textarea,input[type=time]{background:#fbf8f0;border:1px solid rgba(31,20,12,.25);border-radius:4px}
+input:focus,select:focus,textarea:focus{border-color:var(--esp);box-shadow:0 0 0 2px rgba(31,20,12,.12)}
+.btn{background:var(--esp);color:var(--krem);border-radius:4px;font-weight:400;letter-spacing:.06em}
+.btn.sicak{background:var(--esp);color:var(--krem)}
+.btn.ikincil,.btn.cizgi{background:transparent;border:1px solid var(--esp);color:var(--esp)}
+.secim button{background:#fbf8f0;border:1px solid rgba(31,20,12,.22);border-radius:4px;color:var(--esp);font-weight:400}
+.secim button small{color:#6e5d4c}
+.secim button[aria-pressed=true]{background:var(--esp);color:var(--krem);border-color:var(--esp);box-shadow:none}
+.secim button[aria-pressed=true] small,.secim button[aria-pressed=true] .tik{color:var(--krem)}
+.cip,button.cip{background:transparent;border:1px solid rgba(31,20,12,.3);color:var(--esp);border-radius:3px}
+.cip.secili{background:var(--esp);color:var(--krem);border-color:var(--esp)}
+.cip.alerjen{background:transparent;border:1px dashed var(--esp);color:var(--esp)}
+.etiket,.etiket.sicak,.etiket.atistirmalik,.etiket.icecek,.etiket.erzak,.etiket.esya{background:transparent;color:#6e5d4c;border:0;padding:0;letter-spacing:.16em;font-weight:500}
+.etiket.esnaf{background:var(--esp);color:var(--krem);padding:2px 6px;border-radius:2px}
+.ilan .foto{background:var(--esp);color:var(--krem);border-radius:4px}
+.durum{background:transparent;border:1px solid rgba(31,20,12,.25);border-radius:3px;color:var(--esp)}
+.adres{background:transparent;border-left:2px solid var(--esp);border-radius:0;padding:6px 12px}
+.mesaj{background:var(--esp);color:var(--krem);border-radius:4px}
+/* alt bant */
+.sekmeler{background:var(--esp);border-top:1px solid var(--krem);box-shadow:0 -3px 0 var(--esp)}
+.sekmeler button,.sekmeler .i{color:var(--krem);opacity:.62}
+.sekmeler button[aria-current=page],.sekmeler button[aria-current=page] .i{opacity:1}
+.sekmeler button[aria-current=page] .i{background:var(--krem);color:var(--esp)}
+/* çember */
+.halka .iz{stroke:rgba(31,20,12,.15);stroke-width:8}
+.halka .ilerleme{stroke:var(--esp);stroke-width:8}
+.halka .dolu{fill:var(--esp);stroke:var(--esp)}
+.halka .bos{fill:var(--krem);stroke:var(--esp)}
+.halka .sayi{fill:var(--esp)}
+/* sahne: koyu kahve üstünde kırık beyaz çizgi */
+.kasa{border:1px solid var(--esp);outline:6px solid var(--esp);outline-offset:-7px;border-radius:2px;background:var(--esp);box-shadow:none}
+.esik{background:var(--esp);height:6px;margin:0}
+.sofra .zemin{fill:var(--esp)}
+.sofra .cz{fill:var(--esp);stroke:var(--krem);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+.sofra .ince{fill:none;stroke:var(--krem);stroke-width:.9;stroke-linecap:round;opacity:.85}
+.sofra .soluk{opacity:.35}
+.sofra .masa .cz{fill:none}
+.sofra .masa path.cz:first-child{fill:var(--esp)}
+.sofra .tabela{fill:var(--esp);stroke:var(--krem);stroke-width:.9;transition:fill .25s}
+.sofra .ad{font:400 10.5px 'Fraunces',Georgia,serif;fill:var(--krem);letter-spacing:.03em}
+.sofra .sayi{font:300 10px 'Jost',sans-serif;fill:var(--krem);opacity:.8}
+.sofra .kab{cursor:pointer}
+.sofra .kab:hover .tabela,.sofra .kab:focus-visible .tabela{fill:var(--esp2)}
+.sofra .kab.secili .tabela{fill:var(--krem)}
+.sofra .kab.secili .ad{fill:var(--esp)}
+.sofra .kab.secili .kap,.sofra .kab.secili .cuval{filter:none}
+.sofra .cuval-dolgu{fill:var(--esp)}
+
+.sofra .jut-y{stroke:var(--krem);stroke-width:.5;opacity:.32}
+.sofra .jut-d{stroke:var(--krem);stroke-width:.5;opacity:.18}
+.sofra .kab[data-tur=esya] .ad{font-size:10.5px}
+/* kapı: çizgi, yazısız */
+.kapi .kanat{fill:var(--esp);stroke:var(--krem);stroke-width:1.3}
+.kapi .tahta{stroke:var(--krem);stroke-width:.8;opacity:.4}
+.kapi .pano{fill:none;stroke:var(--krem);stroke-width:.9;opacity:.7;vector-effect:non-scaling-stroke}
+.kapi .tokmak{fill:none;stroke:var(--krem);stroke-width:1.2}
+.sofra .kab.bos{opacity:.38}
+.sofra .jut-y{opacity:.5}.sofra .jut-d{opacity:.32}

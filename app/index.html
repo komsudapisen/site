@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Komşu · Komşuda pişer, bize de düşer</title>
+<meta name="description" content="Komşu: mahallede erzak, ev yemeği ve eşya paylaşımı. Satış yok, reklam yok.">
+<meta name="theme-color" content="#0b2545">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="../logo/rozet-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../logo/rozet-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Komşu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="../" aria-label="Komşu ana sayfa">
+    <img src="../logo/ikon-koyu.png" alt="" width="55" height="36">
+    <span><b>Komşu</b><small>Komşuda pişer, bize de düşer</small></span>
+  </a>
+  <span id="cemberAd" class="cember-ad"></span>
+</header>
+
+<main id="ekran" aria-live="polite">
+  <div class="yukleniyor">Yükleniyor…</div>
+</main>
+
+<nav id="sekmeler" class="sekmeler" hidden>
+  <button data-sekme="vitrin"><span class="i">◎</span>Vitrin</button>
+  <button data-sekme="paylas"><span class="i">＋</span>Paylaş</button>
+  <button data-sekme="teslim"><span class="i">⇄</span>Teslimler</button>
+  <button data-sekme="ben"><span class="i">☺</span>Ben</button>
+</nav>
+
+<div id="mesaj" class="mesaj" role="status" hidden></div>
+
+<script src="vendor/supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

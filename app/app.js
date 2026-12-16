@@ -126,7 +126,7 @@ async function yonlen() {
     const { data: a } = await sb.from('adresler').select('*').eq('profil_id', uid).maybeSingle();
     S.adres = a;
     $('#sekmeler').hidden = false;
-    mesajDinle();
+    mesajDinle(); bildirimEsitle();
     const h = location.hash.slice(1);
     git(['vitrin', 'paylas', 'teslim', 'ben'].includes(h) ? h : (S.adres ? 'vitrin' : 'ben'));
     if (!S.adres) mesaj('Önce teslim adresini ekle; yalnızca ayıran komşu görür.');
@@ -147,6 +147,42 @@ async function cemberYukle() {
   $('#cemberAd').textContent = c ? c.ad + ' çemberi' : '';
 }
 const acikMi = () => S.cember && S.cember.durum === 'acik';
+
+/* ---------- telefona bildirim (hatırlatma ve hazır mesajlar) ---------- */
+const VAPID = 'BIZD0yOrie4pW6Xc7aOK6eUm-KbLPJRdIP5Vu0gEvdoMiLu01w0d-ZdDN64VMXpEoo2LhE7hB68JtbQvSGM8Jpo';
+const bildirimVar = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const anahtar = b64 => { const s = atob((b64 + '='.repeat((4 - b64.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(s, c => c.charCodeAt(0)); };
+async function abonelikKaydet(abone) {
+  const j = abone.toJSON();
+  return sb.from('push_abonelik').upsert({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, profil_id: S.oturum.user.id });
+}
+// izin daha önce verildiyse aboneliği sessizce tazeler
+async function bildirimEsitle() {
+  try {
+    if (!bildirimVar() || Notification.permission !== 'granted') return;
+    const kayit = await navigator.serviceWorker.ready;
+    const abone = await kayit.pushManager.getSubscription() || await kayit.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: anahtar(VAPID) });
+    await abonelikKaydet(abone);
+  } catch (e) { /* sessiz */ }
+}
+async function bildirimAc() {
+  if (!bildirimVar()) return mesaj(/iPhone|iPad/.test(navigator.userAgent) ? 'iPhone’da bildirim için uygulamayı önce ana ekrana ekle' : 'Bu tarayıcı bildirim desteklemiyor', true);
+  const izin = await Notification.requestPermission();
+  if (izin !== 'granted') return mesaj('Bildirim izni verilmedi; istersen telefon ayarlarından açabilirsin', true);
+  try {
+    const kayit = await navigator.serviceWorker.ready;
+    const abone = await kayit.pushManager.getSubscription() || await kayit.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: anahtar(VAPID) });
+    const { error } = await abonelikKaydet(abone);
+    error ? mesaj(hataMetni(error), true) : mesaj('Bildirimler açık. Buluşmadan önce hatırlatırız.');
+  } catch (e) { mesaj('Bildirim açılamadı: ' + (e.message || e), true); }
+}
+async function bildirimKapat() {
+  try { const kayit = await navigator.serviceWorker.ready, abone = await kayit.pushManager.getSubscription();
+    if (abone) { await sb.from('push_abonelik').delete().eq('endpoint', abone.endpoint); await abone.unsubscribe(); } } catch (e) { }
+}
+const bildirimSorulsun = () => bildirimVar() && Notification.permission === 'default';
+const bildirimKarti = () => `<div class="kart vurgu bildirim-sor"><p style="margin:0 0 10px">Buluşmadan yarım saat önce hatırlatalım, komşunun kısa mesajları da telefonuna gelsin mi?</p><button class="btn kucuk" data-bildirim-ac>Bildirimleri aç</button></div>`;
+function bildirimBagla() { ekran.querySelectorAll('[data-bildirim-ac]').forEach(b => b.onclick = () => bekle(b, async () => { await bildirimAc(); if (b.closest('.bildirim-sor')) b.closest('.bildirim-sor').remove(); else benEkrani(); })); }
 
 /* ---------- hazır mesajlar (numarasız) ---------- */
 const MESAJ = { yoldayim: 'Yoldayım', gecikecegim: '10 dakika gecikeceğim', kapidayim: 'Kapıdayım', gelemiyorum: 'Bugün gelemiyorum',
@@ -755,6 +791,9 @@ async function teslimEkrani() {
         ${son && son.durum !== 'iptal' ? `<button class="btn cizgi kucuk" data-bildir="${esc(son.alan)}" data-ilan="${i.id}">Sorun bildir</button>` : ''}
       </div></div>`;
   }).join('') : `<div class="bos">Henüz paylaşmadın.</div>`;
+  if (bildirimSorulsun() && (al.data.some(a => a.durum === 'bekliyor') || ver.data.some(i => (i.a || []).some(x => x.durum === 'bekliyor'))))
+    $('#aldim').insertAdjacentHTML('beforebegin', bildirimKarti());
+  bildirimBagla();
   ekran.querySelectorAll('[data-msj]').forEach(b => b.onclick = async () => {
     if (b.dataset.msj === 'gelemiyorum' && !confirm('Bugün gelemeyeceğini komşuna bildirelim mi? Ayırman bırakılır, paylaşım vitrine döner.')) return;
     bekle(b, async () => {
@@ -823,10 +862,16 @@ function benEkrani() {
     <label for="tarif">Kısa tarif</label><input id="tarif" maxlength="200" value="${esc(a.tarif || '')}" placeholder="Ör. Mavi kapı, zile bas">
     <button class="btn tam" id="kaydet">Kaydet</button>
    </form>
+   <div class="kart"><h2 style="margin-top:0">Bildirimler</h2>
+    ${!bildirimVar() ? `<p class="not" style="margin:0">${/iPhone|iPad/.test(navigator.userAgent) ? 'iPhone’da bildirim almak için uygulamayı Safari’den ana ekrana ekleyip oradan açmalısın.' : 'Bu tarayıcı bildirim desteklemiyor.'}</p>`
+      : Notification.permission === 'granted' ? `<p class="not" style="margin:0 0 10px">Açık. Buluşmadan yarım saat önce hatırlatırız; komşunun kısa mesajları da gelir.</p><button class="btn cizgi kucuk" id="bildirimKapat">Bu telefonda kapat</button>`
+      : Notification.permission === 'denied' ? `<p class="not" style="margin:0">Bildirim izni kapalı. Açmak için telefonunun ayarlarından bu uygulamaya izin ver.</p>`
+      : `<p class="not" style="margin:0 0 10px">Buluşmadan yarım saat önce hatırlatma ve komşunun kısa mesajları telefonuna gelsin.</p><button class="btn kucuk" data-bildirim-ac>Bildirimleri aç</button>`}</div>
    <div class="kart"><h2 style="margin-top:0">Kurallarımız</h2><ul class="kurallar">
     <li>Satış yok, reklam yok, kurye yok. Her şey ücretsiz.</li>
     <li>Teslim saatini paylaşan seçer. Teslim apartman girişinde ya da site güvenliğinde olur, daire kapısında asla.</li>
     <li>Alan kişi gider. Adres yalnızca ayırana görünür.</li>
+    <li>Saatinden iki saat sonra hâlâ bekleyen buluşma kendiliğinden kapanır; teslim edilmiş sayılmaz.</li>
     <li>Ev yemeğinde malzeme ve alerjenler yazılır. Eşya iyi durumda olur. Kalan, bayat ürün paylaşılmaz.</li>
     <li>Bildirimler bize gelir; inceleriz. Gerçek bir sorunda hesap askıya alınır, itiraz hakkı vardır.</li></ul></div>
    <div class="kart"><p>Soru, öneri: <a href="mailto:komsudapisen@komsudapisenbizedusen.com">komsudapisen@komsudapisenbizedusen.com</a></p>
@@ -834,7 +879,9 @@ function benEkrani() {
     <button class="btn tam cizgi" id="cik">Çıkış yap</button>
     <button class="btn tam cizgi" id="sil" style="margin-top:10px">Hesabımı sil</button></div>`;
   secimBagla($('#nokta'), nokta, v => nokta = v);
-  $('#cik').onclick = () => sb.auth.signOut();
+  bildirimBagla();
+  if ($('#bildirimKapat')) $('#bildirimKapat').onclick = () => bekle($('#bildirimKapat'), async () => { await bildirimKapat(); mesaj('Bu telefonda bildirimler kapandı'); benEkrani(); });
+  $('#cik').onclick = async () => { await bildirimKapat(); sb.auth.signOut(); };
   $('#sil').onclick = async () => {
     if (!confirm('Hesabın, adresin, paylaşımların ve ayırmaların kalıcı olarak silinecek. Emin misin?')) return;
     await bekle($('#sil'), async () => {

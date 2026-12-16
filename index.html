@@ -212,7 +212,7 @@ form{background:#dedad3 url(doku/kirec.jpg) 0 0/512px}
 
 <section class="band" id="cemberler" style="padding-top:0"><div class="in">
  <h2>park çemberleri</h2>
- <p style="margin:0 0 12px;color:var(--soft);max-width:65ch">bir çember iki komşuyla açılır; paylaşım zaten iki kişi arasında başlar. ilk çember beşiktaş’ta, abbasağa parkı çevresinde açıldı. <a href="deneme.html" style="font-weight:400;text-decoration-thickness:1px;text-underline-offset:3px">haritada en yakın çember (deneme) →</a></p>
+ <p style="margin:0 0 12px;color:var(--soft);max-width:65ch">bir çember iki komşuyla açılır; paylaşım zaten iki kişi arasında başlar. ilk çember beşiktaş’ta, abbasağa parkı çevresinde. <a href="deneme.html" style="font-weight:400;text-decoration-thickness:1px;text-underline-offset:3px">haritada en yakın çember (deneme) →</a></p>
  <div class="circ" id="circ"></div>
 </div></section>
 
@@ -260,10 +260,10 @@ form{background:#dedad3 url(doku/kirec.jpg) 0 0/512px}
 {
 // Çember durumu: bir çember açılınca durum:'acik' yap.
 const CEMBERLER=[
- {id:'abbasaga',ad:'Abbasağa Parkı',yer:'Beşiktaş',durum:'acik'},
+ {id:'abbasaga',ad:'Abbasağa Parkı',yer:'Beşiktaş',durum:'pilot'},
  {id:'yildiz',ad:'Yıldız Parkı',yer:'Beşiktaş',durum:'kayit'},
  {id:'macka',ad:'Maçka Parkı',yer:'Şişli / Beşiktaş',durum:'kayit'}];
-const DURUM={acik:['open','vitrin açık'],pilot:['','pilot · yakında açılıyor'],kayit:['','ön kayıt açık']};
+const DURUM={acik:['open','vitrin açık'],pilot:['','pilot · iki komşuyla açılır'],kayit:['','ön kayıt açık']};
 // Ön kayıt formu: Google Form bağlanınca doldurulacak.
 const FORM={action:'https://docs.google.com/forms/d/e/1FAIpQLSciPmx0Ddat8AZFm7SlOYAoOGhGlgd58AcDVBUgcxnrZM8EWg/formResponse',yedek:'https://docs.google.com/forms/d/e/1FAIpQLSciPmx0Ddat8AZFm7SlOYAoOGhGlgd58AcDVBUgcxnrZM8EWg/viewform',alan:{ad:'entry.315364279',iletisim:'entry.859618867',cember:'entry.377949354'}};
 

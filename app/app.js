@@ -205,31 +205,45 @@ function kodEkrani(eposta) {
 }
 
 /* ---------- çember bulma (OpenStreetMap) ---------- */
-const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 async function getirJson(u, ms) {
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms);
   try { const r = await fetch(u, { signal: ctl.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
   finally { clearTimeout(t); }
 }
 const mesafeYaz = m => m < 1000 ? Math.round(m / 10) * 10 + ' m' : (m / 1000).toFixed(1).replace('.', ',') + ' km';
-async function yakinParklar(lat, lon) {
-  const R = 2000, q = `[out:json][timeout:20];(way["leisure"="park"]["name"](around:${R},${lat},${lon});relation["leisure"="park"]["name"](around:${R},${lat},${lon});node["leisure"="park"]["name"](around:${R},${lat},${lon}););out center tags;`;
-  let ham = null;
+// Nominatim: verilen kutunun içindeki parklar (hızlı ve güvenilir)
+async function nominatimParklar(lat, lon, r) {
+  const d = r / 111000, dl = d / Math.cos(lat * Math.PI / 180);
+  const j = await getirJson(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=40&bounded=1&accept-language=tr&viewbox=${lon - dl},${lat + d},${lon + dl},${lat - d}&q=${encodeURIComponent('[park]')}`, 12000);
+  return j.filter(x => x.type === 'park' && x.osm_type && x.osm_id)
+    .map(x => ({ id: 'osm-' + x.osm_type[0] + x.osm_id, ad: x.name, lat: +x.lat, lon: +x.lon }));
+}
+async function overpassParklar(lat, lon, R) {
+  const q = `[out:json][timeout:15];(way["leisure"="park"]["name"](around:${R},${lat},${lon});relation["leisure"="park"]["name"](around:${R},${lat},${lon});node["leisure"="park"]["name"](around:${R},${lat},${lon}););out center tags;`;
   for (const u of OVERPASS) {
     try {
-      const j = await getirJson(u + '?data=' + encodeURIComponent(q), 15000);
-      ham = (j.elements || []).map(e => { const c = e.center || e, t = e.tags || {}; return { id: 'osm-' + e.type[0] + e.id, ad: t['name:tr'] || t.name, lat: c.lat, lon: c.lon }; });
-      break;
+      const j = await getirJson(u + '?data=' + encodeURIComponent(q), 12000);
+      return (j.elements || []).map(e => { const c = e.center || e, t = e.tags || {}; return { id: 'osm-' + e.type[0] + e.id, ad: t['name:tr'] || t.name, lat: c.lat, lon: c.lon }; });
     } catch (e) { /* sıradaki sunucu */ }
   }
-  if (!ham) {
-    const j = await getirJson(`https://photon.komoot.io/api/?q=park&lat=${lat}&lon=${lon}&limit=40&osm_tag=leisure:park&location_bias_scale=0.1&zoom=16`, 12000);
-    ham = (j.features || []).map(f => ({ id: 'osm-' + String(f.properties.osm_type || '').toLowerCase() + f.properties.osm_id, ad: f.properties.name, lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0] }));
+  throw new Error('overpass yanıt vermedi');
+}
+async function yakinParklar(lat, lon) {
+  const R = 2000;
+  const temizle = ham => { const gor = new Set();
+    return ham.filter(x => x.ad && x.lat != null && /^osm-[nwr]\d+$/.test(x.id))
+      .map(x => ({ ...x, uz: uzaklik(lat, lon, x.lat, x.lon) })).filter(x => x.uz <= R * 1.25)
+      .sort((a, b) => a.uz - b.uz).filter(x => { const k = x.ad.toLocaleLowerCase('tr'); if (gor.has(k)) return false; gor.add(k); return true; }); };
+  let liste = [], hata = 0;
+  // önce yakın çevre, az çıkarsa daha geniş bir kutu
+  for (const r of [900, R]) {
+    try { liste = temizle(liste.concat(await nominatimParklar(lat, lon, r))); if (liste.length >= 3) return liste; }
+    catch (e) { hata++; break; }
   }
-  const gor = new Set();
-  return ham.filter(x => x.ad && x.lat != null && /^osm-[nwr]\d+$/.test(x.id))
-    .map(x => ({ ...x, uz: uzaklik(lat, lon, x.lat, x.lon) })).filter(x => x.uz <= R * 1.25)
-    .sort((a, b) => a.uz - b.uz).filter(x => { const k = x.ad.toLocaleLowerCase('tr'); if (gor.has(k)) return false; gor.add(k); return true; });
+  try { liste = temizle(liste.concat(await overpassParklar(lat, lon, R))); }
+  catch (e) { if (hata) throw e; }
+  return liste;
 }
 async function yerAdi(lat, lon) {
   try {
@@ -241,10 +255,12 @@ async function yerAdi(lat, lon) {
 async function cemberSecenekleri(lat0, lon0) {
   // gizlilik: konum yaklaşık 100 metreye yuvarlanır
   const lat = Math.round(lat0 * 1000) / 1000, lon = Math.round(lon0 * 1000) / 1000;
-  const [{ data: mevcut }, parklar, yer] = await Promise.all([sb.rpc('yakin_cemberler', { p_lat: lat, p_lon: lon }), yakinParklar(lat, lon).catch(() => []), yerAdi(lat, lon)]);
+  let [{ data: mevcut }, parklar, yer] = await Promise.all([sb.rpc('yakin_cemberler', { p_lat: lat, p_lon: lon }), yakinParklar(lat, lon).catch(() => null), yerAdi(lat, lon)]);
   const liste = (mevcut || []).map(c => ({ id: c.id, ad: c.ad, lat: c.lat, lon: c.lon, uz: c.uzaklik,
     alt: `${c.yer ? c.yer + ' · ' : ''}${mesafeYaz(c.uzaklik)} · ${c.uye} komşu${c.durum === 'acik' ? ' · açık' : ''}` }));
   const var_ = new Set(liste.map(c => c.id));
+  if (parklar === null && !liste.length) throw new Error('harita yanıt vermedi');
+  parklar = parklar || [];
   parklar.filter(p => !var_.has(p.id)).slice(0, 5).forEach(p => liste.push({ ...p, yeni: true, yer: yer.yer,
     alt: `${mesafeYaz(p.uz)} · yeni çember, ilk komşu sen olursun` }));
   if (!parklar.length) {
@@ -309,7 +325,7 @@ async function kayitEkrani() {
   const goster = async (lat, lon) => {
     sonuc.innerHTML = '<p class="not">Yakındaki parklar aranıyor…</p>'; f.cember = null;
     try { secenekler = await cemberSecenekleri(lat, lon); }
-    catch (e) { sonuc.innerHTML = '<p class="not">Parklar şu an alınamadı; birkaç saniye sonra yeniden denenebilir.</p>'; return; }
+    catch (e) { sonuc.innerHTML = '<p class="not">Harita şu an yanıt vermedi. Birkaç saniye sonra yeniden dene.</p><button type="button" class="btn ikincil kucuk" id="yeniden">Yeniden dene</button>'; $('#yeniden').onclick = () => goster(lat, lon); return; }
     sonuc.innerHTML = `<div class="secim" id="cember" style="margin-top:10px;grid-template-columns:1fr">${secenekler.map((c, i) =>
       `<button type="button" data-v="${i}">${esc(c.ad)}<small>${esc(c.alt)}</small></button>`).join('')}</div>`;
     secimBagla($('#cember'), '0', v => f.cember = +v); f.cember = 0;

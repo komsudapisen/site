@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Komşu · Komşuda pişer, bize de düşer</title>
 <meta name="claude:search" content="Mahalle içinde ev erzakı ve ev yemeği paylaşma girişiminin tanıtım ve ön kayıt sitesi. Ziyaretçi nasıl çalıştığını ve güvenli teslim kurallarını okur, park çemberini seçip mahallesine gelince haber almak için kaydolur. Esnafın, kendi seçtiği sıklıkta ve ürünle mahalleye ücretsiz paylaşımı için de bir bölüm içerir. Koyu kahve zemin ve kırık beyaz ince çizgili, sıcak ışıklı bina girişi çizimli bir açılış sayfası. Bekleme listesi, ön kayıt sayfası, komşuluk ağı.">
-<meta name="description" content="Ev yemeğini, erzakını ve iyi durumdaki eşyanı mahallendeki komşunla paylaş. Bire bir, bina girişinde, ücretsiz.">
+<meta name="description" content="Ev yemeğini, erzakını ve iyi durumdaki eşyanı mahallendeki komşunla paylaş. ">
 <link rel="icon" href="logo/rozet-64.png" type="image/png">
 <link rel="apple-touch-icon" href="logo/rozet-180.png">
 <meta property="og:image" content="https://komsudapisenbizedusen.com/logo/rozet-512.png">
@@ -56,6 +56,9 @@ a{color:inherit}
 .safe .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
 @media(max-width:880px){.safe .grid{grid-template-columns:minmax(0,1fr)}}
 .safe svg{width:100%;height:auto;display:block}
+.guven{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:clamp(24px,4vw,48px);margin-top:18px}
+.guven svg{width:150px;height:auto;display:block;margin-bottom:14px}
+.guven p{margin:0;opacity:.8}
 .rules{display:grid;gap:14px;margin-top:8px}
 .rules div{border-top:1px solid rgba(242,241,238,.3);padding-top:12px}
 .rules p{margin:0;opacity:.8}
@@ -123,15 +126,15 @@ form{background:#dedad3 url(doku/kirec.jpg) 0 0/512px}
 <header class="top"><div class="in">
  <a class="logo" href="#"><img src="logo/ikon-krem.png" alt="" width="67" height="44" style="height:44px;width:auto;display:block"><span>komşu<small>komşuda pişer, bize de düşer</small></span></a>
  <nav aria-label="Sayfa bölümleri">
-  <a href="#nasil" class="opt">nasıl işler</a><a href="#guvenli" class="opt">teslim</a><a href="#esnaf" class="opt">esnaf</a><a href="#cemberler" class="opt">çemberler</a><a href="#haber">kayıt</a><a href="app/" class="app">uygulama</a>
+  <a href="#nasil" class="opt">nasıl işler</a><a href="#guvenli" class="opt">teslim</a><a href="#esnaf" class="opt">esnaf</a><a href="#cemberler" class="opt">çemberler</a><a href="#haber">kayıt</a><a href="app/" class="app">katıl</a>
  </nav>
 </div></header>
 
 <section class="hero band"><div class="in hgrid">
  <div>
   <h1>paylaşmak için gönüllü bir kuruluş</h1>
-  <p class="lead">aynı mahallede oturan komşular ev yemeğini, erzakını ve eşyasını birbiriyle paylaşıyor. ücretsiz, bire bir, bina girişinde.</p>
-  <div class="cta"><a class="btn y" href="app/">uygulamaya katıl</a><a class="btn w" href="#nasil">nasıl işler</a></div>
+  <p class="lead">aynı mahallede oturan komşular ev yemeğini, erzakını ve eşyasını birbiriyle paylaşıyor.</p>
+  <div class="cta"><a class="btn y" href="app/">sen de katıl</a><a class="btn w" href="#nasil">nasıl işler</a></div>
  </div>
  <svg viewBox="0 0 520 400" role="img" aria-label="Duvar parçaları arasında salon kapısı; aplik ışığında bir komşu diğerine kap uzatıyor">
   <defs>
@@ -170,30 +173,37 @@ form{background:#dedad3 url(doku/kirec.jpg) 0 0/512px}
   <div><b>1</b><div><h3>çember</h3><p>evine en yakın parkın etrafındaki yaklaşık 600 metrelik çember, senin mahallen olur.</p></div></div>
   <div><b>2</b><div><h3>paylaşım</h3><p>ev yemeği, erzak ya da eşya; paylaşmak istediğini yazarsın. yemekte malzemeler kendiliğinden gelir, istediğini çıkarır, eklersin.</p></div></div>
   <div><b>3</b><div><h3>ayırma</h3><p>bir komşun paylaşılanı kendine ayırır. adres yalnızca ona görünür.</p></div></div>
-  <div><b>4</b><div><h3>buluşma</h3><p>ayıran komşu, paylaşanın seçtiği saatte bina girişine gelir. kısa bir merhaba, bir teşekkür; paylaşım tamamlanır.</p></div></div>
+  <div><b>4</b><div><h3>buluşma</h3><p>ayıran komşu, paylaşan komşuyla seçilen saat ve yerde buluşur. paylaşım tamamlanır.</p></div></div>
  </div>
 </div></section>
 
-<section class="band safe" id="guvenli"><div class="in grid">
- <svg viewBox="0 0 400 300" role="img" aria-label="Teslim noktaları: daire kapısına gidilmez, bina girişi ve site güvenliği uygun">
-  <g fill="none" stroke="#f2f1ee" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" font-family="Jost,sans-serif">
-   <path d="M40 280V24h200v256"/>
-   <path d="M112 62h56v72h-56z" opacity=".6"/><path d="M122 74l36 48M158 74l-36 48" stroke="#d69650" stroke-width="2"/>
-   <path d="M106 280v-76h68v76M140 204v76"/><circle cx="140" cy="242" r="17"/><path d="M132 242l6 6 11-12"/>
-   <path d="M282 280v-84h86v84M282 222h86"/><circle cx="325" cy="250" r="17"/><path d="M317 250l6 6 11-12"/>
-   <path d="M0 280h400" opacity=".7"/>
-  </g>
-  <g fill="#f2f1ee" font-family="Jost,sans-serif" font-size="13" font-weight="300" letter-spacing=".5" text-anchor="middle">
-   <text x="140" y="52">daire kapısı</text><text x="140" y="194">bina girişi</text><text x="325" y="186">site güvenliği</text>
-  </g>
- </svg>
- <div>
-  <h2>güvenli teslim</h2>
-  <div class="rules">
-   <div><h3>sokağa açılan ilk nokta</h3><p>teslim apartman kapısının ya da site güvenliğinin önünde olur. kimse kimsenin evine çıkmaz.</p></div>
-   <div><h3>bire bir</h3><p>her paylaşım iki komşu arasında. ayıran gelir, paylaşan kapının önüne iner.</p></div>
-   <div><h3>ıssız sokakta başka bir nokta</h3><p>istenirse yakındaki aydınlık bir yer, örneğin bir eczane ya da market önü, teslim noktası olabilir.</p></div>
-   <div><h3>bozuk ürün</h3><p>bozuk ürün ya da art niyet uygulamadan bildirilir; bildirim doğrudan bize gelir. inceleriz, gerçekten bir sorun varsa hesap askıya alınır. yanlışlık olduğunu düşünen itiraz edebilir.</p></div>
+<section class="band safe" id="guvenli"><div class="in">
+ <h2>güvenli teslim</h2>
+ <div class="guven">
+  <div>
+   <svg viewBox="0 0 160 110" aria-hidden="true"><g fill="none" stroke="#f2f1ee" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 104V10h82v94"/><path d="M45 22h28v30H45z" opacity=".6"/><path d="M50 28l18 18M68 28L50 46" stroke="#d69650" stroke-width="2"/>
+    <path d="M45 104V68h28v36M59 68v36"/>
+    <path d="M110 104v-16q0-10 8-10t8 10v16M134 104v-16q0-10 8-10t8 10v16"/><circle cx="118" cy="70" r="5.5"/><circle cx="142" cy="70" r="5.5"/>
+    <path d="M0 104h160" opacity=".6"/></g></svg>
+   <h3>sokağa açılan ilk nokta, bire bir</h3><p>teslim apartman kapısının ya da site güvenliğinin önünde, iki komşu arasında olur. kimse kimsenin evine çıkmaz.</p>
+  </div>
+  <div>
+   <svg viewBox="0 0 160 110" aria-hidden="true"><defs><radialGradient id="gisik"><stop offset="0" stop-color="#e8964f" stop-opacity=".5"/><stop offset="1" stop-color="#d9773a" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="44" cy="34" r="30" fill="url(#gisik)"/>
+    <g fill="none" stroke="#f2f1ee" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 104V22h16M38 22l2 8h8l2-8"/>
+    <path d="M74 104V58h76v46"/><path d="M70 50h84l-4 10H74z"/><path d="M84 104V76h20v28M114 72h26v16h-26z"/>
+    <path d="M0 104h160" opacity=".6"/></g></svg>
+   <h3>ıssız sokakta başka bir nokta</h3><p>istenirse yakındaki aydınlık bir yer, örneğin bir eczane ya da market önü, teslim noktası olabilir.</p>
+  </div>
+  <div>
+   <svg viewBox="0 0 160 110" aria-hidden="true"><g fill="none" stroke="#f2f1ee" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 70h76q-6 28-38 28t-38-28z"/><path d="M38 60c-4-5 4-8 0-14M52 60c-4-5 4-8 0-14M66 60c-4-5 4-8 0-14" stroke-width="1.3"/>
+    <path d="M98 12h48q6 0 6 6v26q0 6-6 6h-30l-10 10v-10h-8q-6 0-6-6V18q0-6 6-6z"/>
+    <path d="M122 21v15" stroke="#d69650" stroke-width="2"/><circle cx="122" cy="42" r="1.2" fill="#d69650" stroke="#d69650"/>
+    <path d="M0 104h160" opacity=".6"/></g></svg>
+   <h3>bozuk ürün</h3><p>bozuk ürün ya da art niyet uygulamadan bildirilir; bildirim doğrudan bize gelir. inceleriz, gerçekten bir sorun varsa hesap askıya alınır. yanlışlık olduğunu düşünen itiraz edebilir.</p>
   </div>
  </div>
 </div></section>
@@ -201,13 +211,13 @@ form{background:#dedad3 url(doku/kirec.jpg) 0 0/512px}
 <section class="band"><div class="in">
  <h2>neler paylaşılır</h2>
  <div class="share">
-  <div><h3><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 26c-2-7-2-13 3-18h12c5 5 5 11 3 18Z"/><path d="M10 8c4 2 8 2 12 0M8 15h16M8 21h16"/></svg>erzak</h3><p style="margin:0">meyve, sebze, un, bakliyat, bal, kaymak. taze ve temiz olması yeterli.</p>
+  <div><h3><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 26c-2-7-2-13 3-18h12c5 5 5 11 3 18Z"/><path d="M10 8c4 2 8 2 12 0M8 15h16M8 21h16"/></svg>erzak</h3><p style="margin:0">meyve, sebze, un, bakliyat, bal, kaymak gibi ürünler. taze ve temiz olması yeterli.</p>
    <ul><li>son kullanma tarihi geçmemiş</li><li>küf, koku ve bozulma yok</li><li>açılmış paketin ağzı kapalı</li></ul></div>
-  <div class="f"><h3><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 14Q16 30 28 14Z"/><path d="M4 14h24M12 10c-3-3 3-5 0-8M20 10c-3-3 3-5 0-8"/></svg>ev yemeği</h3><p style="margin:0">bir kişilik daha pişen mutancana, kuru fasulye, sarma. içindekiler ve alerjenler ilanda yazar.</p>
+  <div class="f"><h3><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 14Q16 30 28 14Z"/><path d="M4 14h24M12 10c-3-3 3-5 0-8M20 10c-3-3 3-5 0-8"/></svg>ev yemeği</h3><p style="margin:0">bir kişilik daha pişen mutancana, kuru fasulye, sarma gibi yemekler. içindekiler ve alerjenler ilanda yazar.</p>
    <ul><li>aynı gün pişmiş</li><li>kapaklı kapta</li><li>kap bir sonraki buluşmada geri döner</li></ul></div>
-  <div class="g"><h3><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 9C4 13 3 26 11 28h10c8-2 7-15 1-19Z"/><path d="M9 9q7 3 14 0M11 7l-2-4 4 2 3-3 3 3 4-2-2 4"/></svg>eşya</h3><p style="margin:0">iyi durumdaki mont, tabak seti, kitap, oyuncak. kullanılmayan ama hâlâ işe yarayan ne varsa.</p>
+  <div class="g"><h3><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 9C4 13 3 26 11 28h10c8-2 7-15 1-19Z"/><path d="M9 9q7 3 14 0M11 7l-2-4 4 2 3-3 3 3 4-2-2 4"/></svg>eşya</h3><p style="margin:0">iyi durumdaki mont, tabak seti, kitap, oyuncak gibi eşyalar. kullanılmayan ama hâlâ işe yarayan ne varsa.</p>
    <ul><li>temiz ve sağlam</li><li>kırık, yırtık ya da eksik parçalı değil</li><li>fotoğraf gerçek hâlini gösterir</li></ul></div>
-  <div class="e" id="esnaf"><h3><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12h24v16H4zM2 12l4-8h20l4 8M13 28v-9h6v9"/></svg>esnaftan paylaşım</h3><p style="margin:0">fırın, manav, kahveci, tuhafiye, beyaz eşyacı… her dükkân ne paylaşacağına ve ne sıklıkla paylaşacağına kendisi karar verir. kimse kimseye muhtaç değil; herkes herkesle paylaşır.</p>
+  <div class="e" id="esnaf"><h3><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12h24v16H4zM2 12l4-8h20l4 8M13 28v-9h6v9"/></svg>esnaftan paylaşım</h3><p style="margin:0">fırın, manav, kahveci, tuhafiye, beyaz eşyacı gibi her dükkân ne paylaşacağına ve ne sıklıkla paylaşacağına kendisi karar verir. kimse kimseye muhtaç değil; herkes herkesle paylaşır.</p>
    <ul><li>rafta satılan, yeni ve sağlam ürün</li><li>kalan ya da tarihi yaklaşan ürün yer almaz</li><li>ücretsiz; reklam ve kampanya yok</li><li>ilk ayıran alır, teslim dükkânın önünde</li></ul></div>
  </div>
  <div class="esnaf"><p><b>esnaf da komşu.</b> dükkânından mahalleye bir ekmek, bir kahve, bir makara iplik paylaşmak isteyen esnaf, ne zaman ve ne sıklıkla olacağına kendisi karar verir. vitrinine “komşu’ya üyedir” etiketi gelir. ücretsiz, reklamsız, kuryesiz.</p><a class="btn" href="#haber">esnaf kaydı</a></div>
@@ -219,7 +229,7 @@ form{background:#dedad3 url(doku/kirec.jpg) 0 0/512px}
  <div class="cember-anlat">
   <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#1f140c" stroke-width=".6" stroke-dasharray="2 2.4"/><circle cx="50" cy="50" r="6" fill="none" stroke="#1f140c" stroke-width=".7"/><g fill="none" stroke="#1f140c" stroke-width=".55"><path d="M24 34l4-3.5 4 3.5v5h-8zM68 28l4-3.5 4 3.5v5h-8zM70 64l4-3.5 4 3.5v5h-8zM22 62l4-3.5 4 3.5v5h-8zM45 76l4-3.5 4 3.5v5h-8z"/></g></svg>
   <div>
-   <p>her mahalle, evlere en yakın parkın çevresindeki yaklaşık 600 metrelik bir çember. uygulamaya katılırken konumunu ya da semtini verirsin; en yakın park bulunur, orada çember yoksa kendiliğinden kurulur. yakında park yoksa çember bulunduğun yerin çevresinde kurulur.</p>
+   <p>her mahalle, evlere en yakın parkın çevresindeki yaklaşık 600 metrelik bir çember. katılırken konumunu ya da semtini verirsin; en yakın park bulunur, orada çember yoksa kendiliğinden kurulur. yakında park yoksa çember bulunduğun yerin çevresinde kurulur.</p>
    <p>paylaşım iki kişi arasında başladığı için çember ikinci komşuyla açılır. örneğin beşiktaş’ta abbasağa parkı’nın çevresi bir çember olur; o çevrede oturan iki komşu katıldığında kapı açılır.</p>
    <p><a href="deneme.html" style="text-underline-offset:3px">haritada en yakın çember (deneme) →</a></p>
   </div>
@@ -229,7 +239,7 @@ form{background:#dedad3 url(doku/kirec.jpg) 0 0/512px}
 <section class="band join" id="haber"><div class="in jgrid">
  <div>
   <h2>önce haber almak istersen</h2>
-  <p style="font-size:18px;max-width:46ch;margin:0 0 16px">uygulamaya hemen katılmak yerine önce haber almak istersen, çemberin açıldığında sana yazarız.</p>
+  <p style="font-size:18px;max-width:46ch;margin:0 0 16px">hemen katılmak yerine önce haber almak istersen, çemberin açıldığında sana yazarız.</p>
   <p style="max-width:46ch;margin:0">adresini sormuyoruz. adın, sana nasıl ulaşacağımız ve en yakın park yeterli.</p>
  </div>
  <form id="f" novalidate>

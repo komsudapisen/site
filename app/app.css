@@ -473,3 +473,17 @@ body{background:#dedad3 url(../doku/kirec.jpg) 0 0/512px}
 @media (prefers-reduced-motion:reduce){.halka .bos{animation:none}}
 .halka .sayi{font-weight:300}
 .kilit .not{max-width:34ch;margin-left:auto;margin-right:auto}
+/* yemek kütüphanesi önerileri */
+.oneri{display:grid;gap:6px;margin-top:8px}
+.oneri button{text-align:left;padding:10px 12px;border:1px solid rgba(31,20,12,.18);border-radius:10px;background:#fbfaf7;font:inherit;font-size:15px;color:#1f140c;cursor:pointer}
+.oneri small{display:block;opacity:.6;font-size:12px;margin-top:1px}
+.oneri .elle{background:none;border-style:dashed;font-size:13px;opacity:.8}
+.cip.olasi{background:transparent;border-style:dashed}
+/* hazır mesajlar */
+.hazir-mesaj{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(31,20,12,.2)}
+.hazir-mesaj ul{list-style:none;margin:0 0 6px;padding:0;font-size:14px}
+.hazir-mesaj li{padding:2px 0}
+.hazir-mesaj li .alt{font-size:12px;margin-left:4px}
+.hazir-mesaj .cip{cursor:pointer}
+.sekmeler button.yeni .i{position:relative}
+.sekmeler button.yeni .i::after{content:"";position:absolute;top:-2px;right:-4px;width:8px;height:8px;border-radius:50%;background:#d69650}

@@ -15,24 +15,10 @@ const TUR = {
 const YIYECEK = ['sicak', 'atistirmalik', 'icecek'];
 const NOKTA = { kapi: 'Apartman girişi', site: 'Site güvenlik noktası', diger: 'Belirttiğim nokta', dukkan: 'Dükkân' };
 const ESNAF_TURLERI = ['Fırın', 'Bakkal', 'Manav', 'Kasap', 'Kahveci', 'Lokanta', 'Pastane', 'Makarnacı', 'Çikolatacı', 'Tuhafiye', 'Beyaz eşyacı', 'Kırtasiye', 'Firma / marka', 'Diğer'];
-const RECIPES = {
-  'mutancana': ['Kuzu eti', 'Kuru kayısı', 'Kuru üzüm', 'Badem', 'Kuru soğan', 'Bal', 'Tarçın', 'Tereyağı', 'Tuz', 'Karabiber'],
-  'kuru fasulye': ['Kuru fasulye', 'Kuru soğan', 'Domates salçası', 'Tereyağı', 'Pul biber', 'Tuz'],
-  'mercimek çorbası': ['Kırmızı mercimek', 'Kuru soğan', 'Havuç', 'Patates', 'Tereyağı', 'Kimyon', 'Tuz'],
-  'karnıyarık': ['Patlıcan', 'Kıyma', 'Kuru soğan', 'Domates', 'Sivri biber', 'Sıvı yağ', 'Tuz'],
-  'zeytinyağlı sarma': ['Asma yaprağı', 'Pirinç', 'Kuru soğan', 'Zeytinyağı', 'Kuş üzümü', 'Dolmalık fıstık', 'Nane', 'Limon'],
-  'sütlaç': ['Süt', 'Pirinç', 'Şeker', 'Nişasta', 'Tarçın'],
-  'mısır ekmeği': ['Mısır unu', 'Buğday unu', 'Yumurta', 'Yoğurt', 'Sıvı yağ', 'Tuz'],
-  'menemen': ['Yumurta', 'Domates', 'Sivri biber', 'Tereyağı', 'Tuz'],
-  'pilav': ['Pirinç', 'Tereyağı', 'Şehriye', 'Tuz'],
-  'börek': ['Yufka', 'Beyaz peynir', 'Maydanoz', 'Yumurta', 'Süt', 'Sıvı yağ'],
-  'yayla çorbası': ['Yoğurt', 'Pirinç', 'Yumurta', 'Un', 'Tereyağı', 'Nane', 'Tuz'],
-  'imam bayıldı': ['Patlıcan', 'Kuru soğan', 'Domates', 'Sarımsak', 'Zeytinyağı', 'Maydanoz', 'Tuz']
-};
 // Malzeme adından alerjen bulur (küçük harfe çevrilmiş metin üzerinde)
 const ALERJEN_KURAL = [
-  ['gluten', /(^|\s)(un|unu|buğday|bulgur|irmik|makarna|şehriye|ekmek|yufka|galeta|arpa|çavdar|kadayıf|erişte|mantı)/],
-  ['süt', /(süt|tereyağ|kaymak|yoğurt|peynir|krema|lor|labne|ayran)/],
+  ['gluten', /(^|\s)(un|unu|buğday|bulgur|irmik|makarna|şehriye|ekmek|yufka|galeta|arpa|çavdar|kadayıf|erişte|mantı|tarhana|güllaç|pide|lavaş|simit|kuskus|maya)/],
+  ['süt', /(süt|tereyağ|kaymak|yoğurt|peynir|krema|lor|labne|ayran|tarhana)/],
   ['yumurta', /yumurta/],
   ['kuruyemiş', /(badem|ceviz|fındık|antep fıstığı|dolmalık fıstık|kaju|çam fıstığı)/],
   ['yer fıstığı', /yer fıstığı/],
@@ -41,6 +27,17 @@ const ALERJEN_KURAL = [
   ['soya', /soya/]
 ];
 const ALERJENLER = ALERJEN_KURAL.map(k => k[0]);
+// yemek kütüphanesinde arar (yemekler.js): ad ya da yöresel adı yazılanla başlayan / içeren
+function yemekAra(metin) {
+  const k = sade(metin).replace(/[,(].*$/, '').replace(/\s+\d.*$/, '').trim();
+  if (k.length < 2 || typeof YEMEKLER === 'undefined') return [];
+  const puan = y => { let en = 0, hangi = null;
+    for (const ad of [y.ad, ...y.diger]) { const a = sade(ad);
+      const p = a === k ? 4 : a.startsWith(k) ? 3 : a.split(' ').some(w => w.startsWith(k)) ? 2 : k.startsWith(a + ' ') ? 2 : a.includes(k) ? 1 : 0;
+      if (p > en) { en = p; hangi = ad; } }
+    return { y, p: en, hangi }; };
+  return YEMEKLER.map(puan).filter(x => x.p).sort((a, b) => b.p - a.p || a.y.ad.length - b.y.ad.length).slice(0, 6);
+}
 
 const S = { oturum: null, profil: null, adres: null, cember: null, sayi: null, filtre: 'hepsi' };
 const $ = s => document.querySelector(s);
@@ -49,6 +46,7 @@ const ekran = $('#ekran');
 /* ---------- yardımcılar ---------- */
 function esc(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function kucuk(s) { return String(s || '').toLocaleLowerCase('tr').trim(); }
+const sade = s => kucuk(s).replace(/â/g, 'a').replace(/î/g, 'i').replace(/û/g, 'u');
 function istGun(ekle = 0) {
   const d = new Date(Date.now() + ekle * 864e5);
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(d);
@@ -65,7 +63,11 @@ function gunAdi(g) {
 function saat(t) { return String(t || '20:30').slice(0, 5); }
 function alerjenBul(malzemeler) {
   const bulunan = new Set();
-  for (const m of malzemeler) { const k = kucuk(m); for (const [ad, re] of ALERJEN_KURAL) if (re.test(k)) bulunan.add(ad); }
+  for (const m of malzemeler) {
+    // mısır, pirinç, nohut ve badem unu glutensizdir
+    const k = kucuk(m).replace(/(mısır|pirinç|nohut|badem|karabuğday) unu/g, '$1');
+    for (const [ad, re] of ALERJEN_KURAL) if (re.test(k)) bulunan.add(ad);
+  }
   return bulunan;
 }
 let mesajZaman;
@@ -124,6 +126,7 @@ async function yonlen() {
     const { data: a } = await sb.from('adresler').select('*').eq('profil_id', uid).maybeSingle();
     S.adres = a;
     $('#sekmeler').hidden = false;
+    mesajDinle();
     const h = location.hash.slice(1);
     git(['vitrin', 'paylas', 'teslim', 'ben'].includes(h) ? h : (S.adres ? 'vitrin' : 'ben'));
     if (!S.adres) mesaj('Önce teslim adresini ekle; yalnızca ayıran komşu görür.');
@@ -145,10 +148,31 @@ async function cemberYukle() {
 }
 const acikMi = () => S.cember && S.cember.durum === 'acik';
 
+/* ---------- hazır mesajlar (numarasız) ---------- */
+const MESAJ = { yoldayim: 'Yoldayım', gecikecegim: '10 dakika gecikeceğim', kapidayim: 'Kapıdayım', gelemiyorum: 'Bugün gelemiyorum',
+  iniyorum: 'Aşağı iniyorum', hazirim: 'Hazır, bekliyorum', olmuyor: 'Bugün olmuyor, kusura bakma' };
+const MESAJ_ALAN = ['yoldayim', 'gecikecegim', 'kapidayim', 'gelemiyorum'], MESAJ_VEREN = ['iniyorum', 'gecikecegim', 'hazirim', 'olmuyor'];
+let mesajKanal = null;
+function mesajDinle() {
+  if (mesajKanal) return;
+  mesajKanal = sb.channel('mesajlar').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'mesajlar' }, ({ new: m }) => {
+    if (!m || m.gonderen === S.oturum?.user?.id) return;
+    mesaj('Komşundan: ' + (MESAJ[m.kod] || 'yeni mesaj'));
+    if (location.hash === '#teslim') teslimEkrani();
+    else document.querySelector('#sekmeler button[data-sekme="teslim"]')?.classList.add('yeni');
+  }).subscribe();
+}
+function mesajKutusu(ayirmaId, liste, kodlar, ben, karsi) {
+  const gecmis = liste.filter(m => m.ayirma_id === ayirmaId).slice(-4).map(m =>
+    `<li><b>${m.gonderen === ben ? 'Sen' : esc(karsi)}</b> ${esc(MESAJ[m.kod])} <span class="alt">${new Date(m.created_at).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' })}</span></li>`).join('');
+  return `<div class="hazir-mesaj">${gecmis ? `<ul>${gecmis}</ul>` : ''}${kodlar ? `<div class="cipler">${kodlar.map(k => `<button type="button" class="cip" data-msj="${k}" data-ay="${ayirmaId}">${esc(MESAJ[k])}</button>`).join('')}</div>` : ''}</div>`;
+}
+
 function git(sekme) {
   if (location.hash.slice(1) !== sekme) history.replaceState(null, '', '#' + sekme);
   document.querySelectorAll('#sekmeler button').forEach(b => { if (b.dataset.sekme === sekme) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   window.scrollTo(0, 0);
+  if (sekme === 'teslim') document.querySelector('#sekmeler button[data-sekme="teslim"]')?.classList.remove('yeni');
   ({ vitrin: vitrinEkrani, paylas: paylasEkrani, teslim: teslimEkrani, ben: benEkrani })[sekme]();
 }
 document.querySelectorAll('#sekmeler button').forEach(b => b.onclick = () => git(b.dataset.sekme));
@@ -546,7 +570,7 @@ function paylasEkrani() {
   if (!S.adres) { ekran.innerHTML = `<div class="kart"><h1>Önce adresin</h1><p>Paylaşmadan önce teslim adresini eklemelisin.</p><button class="btn tam" id="git">Adres ekle</button></div>`; $('#git').onclick = () => git('ben'); return; }
   const esnaf = S.profil.rol === 'esnaf';
   const gec = istSaat() >= 22;
-  const f = { tur: esnaf ? 'erzak' : 'sicak', malzemeler: [], elle: new Set(), foto: null, gun: gec ? istGun(1) : istGun() };
+  const f = { tur: esnaf ? 'erzak' : 'sicak', malzemeler: [], elle: new Set(), foto: null, gun: gec ? istGun(1) : istGun(), yemek: null };
   const onerilen = gec ? '19:00' : String(Math.min(istSaat() + 2, 23)).padStart(2, '0') + ':00';
   const turler = ['sicak', 'atistirmalik', 'icecek', 'erzak', 'esya'];
   ekran.innerHTML = `<h1>Paylaş</h1>
@@ -564,6 +588,7 @@ function paylasEkrani() {
     <label for="malzeme">Malzemeler</label>
     <div class="satir"><input id="malzeme" style="flex:1" placeholder="Malzeme yaz, Ekle’ye bas"><button type="button" class="btn ikincil kucuk" id="ekle">Ekle</button></div>
     <div class="cipler" id="malzemeler"></div>
+    <div id="olasiAlan" hidden><p class="not" style="margin:10px 0 0">Tarifinde bunlar da varsa dokun:</p><div class="cipler" id="olasi"></div></div>
     <label>Alerjenler</label>
     <p class="not" style="margin-top:0">Malzemelerden otomatik bulunur; eksik varsa dokunarak ekle.</p>
     <div class="cipler" id="alerjenler"></div>
@@ -590,14 +615,18 @@ function paylasEkrani() {
     esnaf: 'Dükkânımda sattığım kalitede; kalan, bayat ya da tarihi yakın ürün değil.'
   };
   const YER = { sicak: 'Ör. Mutancana, 2 porsiyon', atistirmalik: 'Ör. Peynirli börek, 6 dilim', icecek: 'Ör. Ev yapımı limonata, 1 sürahi', erzak: 'Ör. 3 elma, 2 demet maydanoz', esya: 'Ör. Çocuk montu, 6 yaş', esnaf: 'Ör. Günün ekmeğinden 5 adet' };
-  const turDegis = v => {
+  const turDegis = (v, sessiz) => {
     f.tur = v; $('#yemekAlan').hidden = !YIYECEK.includes(v); $('#baslik').placeholder = YER[v]; $('#onayMetin').textContent = ONAY[v];
     $('#baslikEt').textContent = YIYECEK.includes(v) ? 'Adı' : 'Başlık';
-    tarifBak();
+    if (!sessiz) tarifBak();
   };
   const ciz = () => {
     $('#malzemeler').innerHTML = f.malzemeler.map((m, k) => `<span class="cip">${esc(m)}<button type="button" data-sil="${k}" aria-label="${esc(m)} çıkar">×</button></span>`).join('') || '<span class="not">Henüz malzeme yok</span>';
     $('#malzemeler').querySelectorAll('[data-sil]').forEach(b => b.onclick = () => { f.malzemeler.splice(+b.dataset.sil, 1); ciz(); });
+    const olasi = f.yemek ? [...f.yemek.olasi, ...f.yemek.temel].filter(m => !f.malzemeler.some(x => kucuk(x) === kucuk(m))) : [];
+    $('#olasiAlan').hidden = !olasi.length;
+    $('#olasi').innerHTML = olasi.map(m => `<button type="button" class="cip olasi" data-ek="${esc(m)}">+ ${esc(m)}</button>`).join('');
+    $('#olasi').querySelectorAll('[data-ek]').forEach(b => b.onclick = () => { f.malzemeler.push(b.dataset.ek); ciz(); });
     const oto = alerjenBul(f.malzemeler);
     $('#alerjenler').innerHTML = ALERJENLER.map(a => {
       const secili = oto.has(a) || f.elle.has(a);
@@ -608,11 +637,28 @@ function paylasEkrani() {
       f.elle.has(a) ? f.elle.delete(a) : f.elle.add(a); ciz();
     });
   };
+  const yemekSec = (y, hangi) => {
+    f.yemek = y; f.malzemeler = [...y.temel];
+    if (f.tur !== y.tur) { secimBagla($('#tur'), y.tur, turDegis); turDegis(y.tur, true); }
+    const yaz = hangi && kucuk(hangi) !== kucuk(y.ad) ? hangi.charAt(0).toLocaleUpperCase('tr') + hangi.slice(1) : y.ad;
+    const ek = $('#baslik').value.match(/[,(].*$/);
+    $('#baslik').value = yaz + (ek ? ek[0] : '');
+    $('#tarifOneri').innerHTML = `<p class="not">“${esc(y.ad)}” için temel malzemeleri doldurdum. Kendi tarifine göre çıkar ya da ekle.</p>`;
+    ciz();
+  };
   const tarifBak = () => {
-    const k = kucuk($('#baslik').value), kutu = $('#tarifOneri');
-    const anahtar = YIYECEK.includes(f.tur) && Object.keys(RECIPES).find(r => k && (k === r || k.startsWith(r + ' ') || k.startsWith(r + ',')));
-    if (!anahtar) { kutu.innerHTML = ''; return; }
-    if (!f.malzemeler.length) { f.malzemeler = [...RECIPES[anahtar]]; ciz(); kutu.innerHTML = `<p class="not">“${esc(anahtar)}” için malzeme listesini doldurdum; kendi tarifine göre düzelt.</p>`; }
+    const kutu = $('#tarifOneri');
+    if (!YIYECEK.includes(f.tur)) { kutu.innerHTML = ''; return; }
+    const sonuc = yemekAra($('#baslik').value);
+    if (f.yemek && sonuc[0]?.y === f.yemek) return;
+    f.yemek = null; ciz();
+    if (!$('#baslik').value.trim()) { kutu.innerHTML = ''; return; }
+    if (!sonuc.length) { kutu.innerHTML = $('#baslik').value.trim().length >= 3 ? '<p class="not">Kütüphanede bulamadık; malzemeleri aşağıya kendin ekle.</p>' : ''; return; }
+    kutu.innerHTML = `<div class="oneri">${sonuc.map((x, i) => `<button type="button" data-o="${i}">${esc(x.y.ad)}${kucuk(x.hangi) !== kucuk(x.y.ad) ? `<small>${esc(x.hangi)} olarak da bilinir</small>` : ''}</button>`).join('')}<button type="button" class="elle" data-o="-1">Hiçbiri, kendim yazacağım</button></div>`;
+    kutu.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+      const i = +b.dataset.o; if (i < 0) { kutu.innerHTML = '<p class="not">Malzemeleri aşağıya kendin ekle.</p>'; return; }
+      yemekSec(sonuc[i].y, sonuc[i].hangi);
+    });
   };
   const ekle = () => {
     const v = $('#malzeme').value.trim(); if (!v) return;
@@ -684,24 +730,38 @@ async function teslimEkrani() {
     adresler = Object.fromEntries((data || []).map(a => [a.profil_id, a]));
   }
   const DURUM = { bekliyor: 'Bekliyor', teslim: 'Teslim alındı', gelmedi: 'Gelinmedi', iptal: 'Bırakıldı', acik: 'Açık', ayrildi: 'Ayrıldı' };
+  const sonAyirma = i => (i.a || []).slice().sort((x, y) => y.created_at.localeCompare(x.created_at))[0];
+  const gun = 864e5, yeni = a => a && Date.now() - new Date(a.created_at) < 2 * gun;
+  const mIds = [...al.data.filter(a => a.durum === 'bekliyor' || yeni(a)).map(a => a.id), ...ver.data.map(sonAyirma).filter(yeni).map(a => a.id)];
+  let msj = [];
+  if (mIds.length) { const { data } = await sb.from('mesajlar').select('*').in('ayirma_id', mIds).order('created_at'); msj = data || []; }
   $('#aldim').innerHTML = al.data.length ? al.data.filter(a => a.ilan).map(a => {
     const i = a.ilan, ad = adresler[i.sahip], kim = i.p ? (i.p.rol === 'esnaf' && i.p.dukkan_adi ? i.p.dukkan_adi : i.p.ad) : 'Komşu';
     return `<div class="kart"><div class="satir" style="justify-content:space-between"><span class="etiket ${i.tur}">${TUR[i.tur]?.ad || ''}</span><span class="durum ${a.durum}">${DURUM[a.durum]}</span></div>
       <h3>${esc(i.baslik)}</h3><p class="alt">${esc(kim)} · ${gunAdi(i.teslim_gunu)} ${saat(i.teslim_saati)}</p>
       ${a.durum === 'bekliyor' ? (ad ? `<div class="adres"><b>${esc(NOKTA[ad.teslim_noktasi])}</b><br>${esc(ad.adres)}${ad.tarif ? `<br><span class="alt">${esc(ad.tarif)}</span>` : ''}</div>` : '<div class="adres">Adres henüz eklenmemiş; Vitrin’den komşuna ulaşamazsan ayırmayı bırak.</div>') : ''}
+      ${a.durum === 'bekliyor' || msj.some(m => m.ayirma_id === a.id) ? mesajKutusu(a.id, msj, a.durum === 'bekliyor' ? MESAJ_ALAN : null, uid, kim) : ''}
       <div class="satir" style="margin-top:10px">${a.durum === 'bekliyor' ? `<button class="btn cizgi kucuk" data-birak="${a.id}">Ayırmayı bırak</button>` : ''}
       <button class="btn cizgi kucuk" data-bildir="${esc(i.sahip)}" data-ilan="${i.id}">Sorun bildir</button></div></div>`;
   }).join('') : `<div class="bos">Henüz bir şey ayırmadın.</div>`;
   $('#verdim').innerHTML = ver.data.length ? ver.data.map(i => {
-    const aktif = (i.a || []).find(x => x.durum === 'bekliyor'), son = (i.a || []).slice().sort((x, y) => y.created_at.localeCompare(x.created_at))[0];
+    const aktif = (i.a || []).find(x => x.durum === 'bekliyor'), son = sonAyirma(i);
     return `<div class="kart"><div class="satir" style="justify-content:space-between"><span class="etiket ${i.tur}">${TUR[i.tur]?.ad || ''}</span><span class="durum ${i.durum}">${i.durum === 'iptal' ? 'Kaldırıldı' : DURUM[i.durum]}</span></div>
       <h3>${esc(i.baslik)}</h3><p class="alt">${gunAdi(i.teslim_gunu)} ${saat(i.teslim_saati)}${aktif ? ` · <b>${esc(aktif.ap?.ad || 'Bir komşu')}</b> ayırdı, gelecek` : ''}</p>
+      ${son && (aktif || msj.some(m => m.ayirma_id === son.id)) ? mesajKutusu(son.id, msj, aktif ? MESAJ_VEREN : null, uid, son.ap?.ad || 'Komşun') : ''}
       <div class="satir" style="margin-top:10px">
         ${aktif ? `<button class="btn kucuk" data-sonuc="teslim" data-a="${aktif.id}" data-ilan="${i.id}">Teslim ettim</button><button class="btn cizgi kucuk" data-sonuc="gelmedi" data-a="${aktif.id}">Gelmedi</button>` : ''}
         ${i.durum === 'acik' ? `<button class="btn cizgi kucuk" data-kaldir="${i.id}">Kaldır</button>` : ''}
         ${son && son.durum !== 'iptal' ? `<button class="btn cizgi kucuk" data-bildir="${esc(son.alan)}" data-ilan="${i.id}">Sorun bildir</button>` : ''}
       </div></div>`;
   }).join('') : `<div class="bos">Henüz paylaşmadın.</div>`;
+  ekran.querySelectorAll('[data-msj]').forEach(b => b.onclick = async () => {
+    if (b.dataset.msj === 'gelemiyorum' && !confirm('Bugün gelemeyeceğini komşuna bildirelim mi? Ayırman bırakılır, paylaşım vitrine döner.')) return;
+    bekle(b, async () => {
+      const { error } = await sb.rpc('mesaj_gonder', { p_ayirma: +b.dataset.ay, p_kod: b.dataset.msj });
+      error ? mesaj(hataMetni(error), true) : mesaj('Komşuna iletildi'); teslimEkrani();
+    });
+  });
   ekran.querySelectorAll('[data-birak]').forEach(b => b.onclick = () => bekle(b, async () => {
     const { error } = await sb.rpc('ayirma_iptal', { p_ayirma: +b.dataset.birak });
     error ? mesaj(hataMetni(error), true) : mesaj('Bıraktın; paylaşım tekrar vitrinde'); teslimEkrani();

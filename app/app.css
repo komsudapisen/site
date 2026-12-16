@@ -493,3 +493,12 @@ body{background:#dedad3 url(../doku/kirec.jpg) 0 0/512px}
 [data-kur-dugme]+.kur-adim{margin-top:12px}
 [data-kur-dugme]:not([hidden])+.kur-adim{display:none}
 [data-kur-dugme][hidden]{display:none!important}
+
+/* yeni gelen: nasıl işler */
+.nasil{text-align:left;margin:4px 0 16px;padding:0;list-style:none;counter-reset:n;max-width:440px}
+.nasil li{counter-increment:n;position:relative;padding:0 0 12px 40px;font-size:15.5px;line-height:1.45;color:#2c4458;font-weight:300}
+.nasil li b{font-weight:500;color:var(--navy)}
+.nasil li::before{content:counter(n);position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;border:1.5px solid var(--navy);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500}
+.bos-kapi h2{margin:0 0 8px}
+.bos-kapi p{margin:0 0 14px}
+.bos-kapi .nasil li{color:inherit}

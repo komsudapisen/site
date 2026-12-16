@@ -507,11 +507,19 @@ function kilitKarti() {
       <text x="${M}" y="${M + 32}" text-anchor="middle" class="etk">komşu</text>
     </svg>
     <h1>${esc(S.cember?.ad || 'Çemberin')} çemberi ${n <= 1 ? 'kuruldu' : 'açılıyor'}</h1>
-    <p>Paylaşım iki kişi arasında başlar. Mahallenden ${esik - n <= 1 ? 'bir komşu' : (esik - n) + ' komşu'} daha katıldığında kapı kendiliğinden açılır.</p>
+    ${n <= 1 ? '<p>İlk gelen sensin; çember senin sayende kuruldu.</p>' : ''}
+    <p>Çemberin, parkın çevresinde yürüyerek gidip gelinen komşulardan oluşur. Paylaşım iki kişi arasında başlar: mahallenden ${esik - n <= 1 ? 'bir komşu' : (esik - n) + ' komşu'} daha katıldığında kapı kendiliğinden açılır.</p>
+    ${nasilIsler()}
     <p class="not">Bu arada teslim adresini ekleyebilir, aklına gelen bir komşuna haber verebilirsin.</p>
     <button class="btn sicak" id="davet">Bir komşuna haber ver</button>
   </section>`;
 }
+// Yeni gelen için: kapının ardında ne olur
+const nasilIsler = () => `<ol class="nasil">
+    <li><b>Paylaşırsın.</b> Ne olduğunu ve teslim saatini yazarsın; kapı açılır, sofrada yerini alır.</li>
+    <li><b>Komşun ayırır.</b> Sofrada gördüğüne “Ayır” der; adres ve teslim noktası yalnız ona görünür.</li>
+    <li><b>Saatinde buluşursunuz.</b> Yarım saat önce ikinize de hatırlatırız; bildirimleri “Ben” sekmesinden açabilirsin.</li>
+  </ol>`;
 function davetBagla() {
   const b = $('#davet'); if (!b) return;
   b.onclick = async () => {
@@ -611,8 +619,14 @@ async function vitrinEkrani() {
     liste.querySelectorAll('[data-ayir]').forEach(b => b.onclick = () => ayirSor(data.find(i => i.id == b.dataset.ayir), b));
   };
   if (!data.length) {
-    liste.innerHTML = `<div class="bos">Kapı kapalı: şu an açık paylaşım yok.<br>İlk paylaşım senden de gelebilir.<br><br><button class="btn" id="ilk">Paylaş</button></div>`;
-    $('#ilk').onclick = () => git('paylas'); return;
+    liste.innerHTML = `<div class="kart bos-kapi">
+      <h2>Kapı şimdilik kapalı</h2>
+      <p>Kapının ardında çemberinin sofrası var. Bir komşu bir şey paylaştığında kapı açılır, paylaşılan şey sofrada yerini alır. Şu an sofrada bir şey yok; çember yeni olabilir.</p>
+      ${nasilIsler()}
+      <p>İlk paylaşım senden de gelebilir: bir tabak yemek, fazla gelen bir paket erzak, kullanmadığın bir eşya.</p>
+      <div class="satir"><button class="btn" id="ilk">Paylaş</button><button class="btn cizgi" id="davet">Bir komşuna haber ver</button></div>
+    </div>`;
+    $('#ilk').onclick = () => git('paylas'); davetBagla(); return;
   }
   ciz();
   requestAnimationFrame(() => setTimeout(() => $('#giris')?.classList.add('acik'), 250));

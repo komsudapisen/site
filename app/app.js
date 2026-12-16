@@ -191,10 +191,28 @@ window.addEventListener('appinstalled', () => { kurIstek = null; document.queryS
 const ekliMi = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const iosMu = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const telefonMu = () => iosMu() || /Android/i.test(navigator.userAgent);
+const KUR_IK = {
+  cizgi: '<path d="M3 5h14M3 10h14M3 15h14"/>',
+  paylas: '<path d="M10 13V2M6 6l4-4 4 4M5 9H3v9h14V9h-2"/>',
+  dahafazla: '<path d="M5 8l5 5 5-5"/>',
+  ekle: '<rect x="2.5" y="2.5" width="15" height="15" rx="3.5"/><path d="M10 6.5v7M6.5 10h7"/>',
+  nokta: '<circle cx="10" cy="4" r="1.3" fill="currentColor"/><circle cx="10" cy="10" r="1.3" fill="currentColor"/><circle cx="10" cy="16" r="1.3" fill="currentColor"/>',
+  telefon: '<rect x="5.5" y="1.5" width="9" height="17" rx="2"/><path d="M9 16h2"/>'
+};
+const kurIk = ad => `<span class="kur-ik" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${KUR_IK[ad]}</svg></span>`;
 function kurAdimlari() {
-  if (iosMu()) return `<ol class="kur-adim"><li>Alttaki <b>paylaş</b> simgesine dokun <span class="kur-ik" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13V2M6 6l4-4 4 4M5 9H3v9h14V9h-2"/></svg></span></li><li><b>Ana Ekrana Ekle</b>’yi seç</li><li>Sağ üstte <b>Ekle</b>’ye dokun</li></ol>`;
+  if (iosMu()) return `<ol class="kur-adim">
+    <li>Safari’nin alt çubuğundaki ${kurIk('cizgi')} <b>üç çizgiye</b> dokun</li>
+    <li>${kurIk('paylas')} <b>Paylaş</b>’a dokun</li>
+    <li>${kurIk('dahafazla')} <b>Daha Fazla</b>’ya dokun</li>
+    <li>${kurIk('ekle')} <b>Ana Ekrana Ekle</b>’yi seç</li>
+    <li>Sağ üstte <b>Ekle</b>’ye dokun</li></ol>
+    <p class="not" style="margin:6px 0 0">Alt çubukta ${kurIk('paylas')} paylaş simgesi doğrudan görünüyorsa 1. adımı atlayabilirsin.</p>`;
   return `<button class="btn kucuk" data-kur-dugme ${kurIstek ? '' : 'hidden'}>Ana ekrana ekle</button>
-    <ol class="kur-adim" data-kur-elle><li>Sağ üstteki <b>⋮</b> menüsüne dokun</li><li><b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>’yi seç</li><li><b>Ekle</b>’ye dokun</li></ol>`;
+    <ol class="kur-adim" data-kur-elle>
+    <li>Chrome’da sağ üstteki ${kurIk('nokta')} <b>üç noktaya</b> dokun</li>
+    <li>${kurIk('telefon')} <b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>’yi seç</li>
+    <li>Açılan pencerede <b>Yükle</b>’ye (ya da <b>Ekle</b>’ye) dokun</li></ol>`;
 }
 function kurKarti(kalici) {
   if (ekliMi() || !telefonMu()) return '';

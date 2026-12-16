@@ -184,6 +184,36 @@ const bildirimSorulsun = () => bildirimVar() && Notification.permission === 'def
 const bildirimKarti = () => `<div class="kart vurgu bildirim-sor"><p style="margin:0 0 10px">Buluşmadan yarım saat önce hatırlatalım, komşunun kısa mesajları da telefonuna gelsin mi?</p><button class="btn kucuk" data-bildirim-ac>Bildirimleri aç</button></div>`;
 function bildirimBagla() { ekran.querySelectorAll('[data-bildirim-ac]').forEach(b => b.onclick = () => bekle(b, async () => { await bildirimAc(); if (b.closest('.bildirim-sor')) b.closest('.bildirim-sor').remove(); else benEkrani(); })); }
 
+/* ---------- ana ekrana ekleme ---------- */
+let kurIstek = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); kurIstek = e; document.querySelectorAll('[data-kur-dugme]').forEach(b => b.hidden = false); });
+window.addEventListener('appinstalled', () => { kurIstek = null; document.querySelectorAll('.kur-kart').forEach(k => k.remove()); });
+const ekliMi = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const iosMu = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const telefonMu = () => iosMu() || /Android/i.test(navigator.userAgent);
+function kurAdimlari() {
+  if (iosMu()) return `<ol class="kur-adim"><li>Alttaki <b>paylaş</b> simgesine dokun <span class="kur-ik" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13V2M6 6l4-4 4 4M5 9H3v9h14V9h-2"/></svg></span></li><li><b>Ana Ekrana Ekle</b>’yi seç</li><li>Sağ üstte <b>Ekle</b>’ye dokun</li></ol>`;
+  return `<button class="btn kucuk" data-kur-dugme ${kurIstek ? '' : 'hidden'}>Ana ekrana ekle</button>
+    <ol class="kur-adim" data-kur-elle><li>Sağ üstteki <b>⋮</b> menüsüne dokun</li><li><b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>’yi seç</li><li><b>Ekle</b>’ye dokun</li></ol>`;
+}
+function kurKarti(kalici) {
+  if (ekliMi() || !telefonMu()) return '';
+  if (!kalici && localStorage.getItem('kurGizle')) return '';
+  return `<div class="kart vurgu kur-kart"><h2 style="margin-top:0">Komşu’yu telefonuna ekle</h2>
+    <p class="not" style="margin-top:0">Ana ekranında bir uygulama gibi durur, tek dokunuşla açılır${iosMu() ? '; bildirimler de böyle gelir' : ''}.</p>
+    ${kurAdimlari()}
+    <p class="not" style="margin:10px 0 0">Uygulama mağazalarında da yakında.</p>
+    ${kalici ? '' : '<button class="bag" data-kur-gizle style="margin-top:8px">Şimdilik değil</button>'}</div>`;
+}
+function kurBagla() {
+  document.querySelectorAll('[data-kur-dugme]').forEach(b => b.onclick = async () => {
+    if (!kurIstek) return;
+    kurIstek.prompt(); const { outcome } = await kurIstek.userChoice; kurIstek = null;
+    if (outcome === 'accepted') document.querySelectorAll('.kur-kart').forEach(k => k.remove());
+  });
+  document.querySelectorAll('[data-kur-gizle]').forEach(b => b.onclick = () => { localStorage.setItem('kurGizle', '1'); b.closest('.kur-kart')?.remove(); });
+}
+
 /* ---------- hazır mesajlar (numarasız) ---------- */
 const MESAJ = { yoldayim: 'Yoldayım', gecikecegim: '10 dakika gecikeceğim', kapidayim: 'Kapıdayım', gelemiyorum: 'Bugün gelemiyorum',
   iniyorum: 'Aşağı iniyorum', hazirim: 'Hazır, bekliyorum', olmuyor: 'Bugün olmuyor, kusura bakma' };
@@ -531,10 +561,10 @@ const kanat = sag => `<svg viewBox="0 0 100 150" preserveAspectRatio="none" aria
 const KAPI_SOL = kanat(false), KAPI_SAG = kanat(true);
 async function vitrinEkrani() {
   if (!acikMi()) {
-    ekran.innerHTML = kilitKarti();
-    davetBagla(); return;
+    ekran.innerHTML = kurKarti() + kilitKarti();
+    davetBagla(); kurBagla(); return;
   }
-  ekran.innerHTML = `<h1>Çemberde neler var</h1>
+  ekran.innerHTML = kurKarti() + `<h1>Çemberde neler var</h1>
     <div class="giris" id="giris">
       <div class="kasa">
         <div id="sofraYer">${sofraSvg({})}</div>
@@ -543,6 +573,7 @@ async function vitrinEkrani() {
       <div class="esik"></div>
     </div>
     <div id="liste"><div class="yukleniyor">Yükleniyor…</div></div>`;
+  kurBagla();
   const { data, error } = await sb.from('ilanlar').select('id,tur,baslik,aciklama,malzemeler,alerjenler,foto_url,teslim_saati,teslim_gunu,durum,sahip,created_at,p:profiller!ilanlar_sahip_fkey(ad,rol,dukkan_adi)')
     .eq('cember_id', S.profil.cember_id).eq('durum', 'acik').gte('teslim_gunu', istGun()).order('created_at', { ascending: false }).limit(100);
   const liste = $('#liste'); if (!liste) return;
@@ -862,6 +893,7 @@ function benEkrani() {
     <label for="tarif">Kısa tarif</label><input id="tarif" maxlength="200" value="${esc(a.tarif || '')}" placeholder="Ör. Mavi kapı, zile bas">
     <button class="btn tam" id="kaydet">Kaydet</button>
    </form>
+   ${kurKarti(true)}
    <div class="kart"><h2 style="margin-top:0">Bildirimler</h2>
     ${!bildirimVar() ? `<p class="not" style="margin:0">${/iPhone|iPad/.test(navigator.userAgent) ? 'iPhone’da bildirim almak için uygulamayı Safari’den ana ekrana ekleyip oradan açmalısın.' : 'Bu tarayıcı bildirim desteklemiyor.'}</p>`
       : Notification.permission === 'granted' ? `<p class="not" style="margin:0 0 10px">Açık. Buluşmadan yarım saat önce hatırlatırız; komşunun kısa mesajları da gelir.</p><button class="btn cizgi kucuk" id="bildirimKapat">Bu telefonda kapat</button>`
@@ -879,7 +911,7 @@ function benEkrani() {
     <button class="btn tam cizgi" id="cik">Çıkış yap</button>
     <button class="btn tam cizgi" id="sil" style="margin-top:10px">Hesabımı sil</button></div>`;
   secimBagla($('#nokta'), nokta, v => nokta = v);
-  bildirimBagla();
+  bildirimBagla(); kurBagla();
   if ($('#bildirimKapat')) $('#bildirimKapat').onclick = () => bekle($('#bildirimKapat'), async () => { await bildirimKapat(); mesaj('Bu telefonda bildirimler kapandı'); benEkrani(); });
   $('#cik').onclick = async () => { await bildirimKapat(); sb.auth.signOut(); };
   $('#sil').onclick = async () => {

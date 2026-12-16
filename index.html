@@ -43,6 +43,7 @@ a{color:inherit}
 .dalga{display:block;width:100%;height:46px;background:var(--esp)}
 .dalga path.d{fill:var(--krem)}.dalga path.s{fill:none;stroke:var(--krem);stroke-width:1.4}
 .cta{display:flex;gap:10px;flex-wrap:wrap}
+.kurnot{font-size:.85rem;opacity:.72;margin:14px 0 0}.kurnot a{color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:4px;text-decoration:none;border:1px solid transparent;cursor:pointer;font:400 16px "Jost",sans-serif;letter-spacing:.02em}
 .btn.y{background:var(--krem);color:var(--esp)}.btn.w{background:transparent;color:var(--krem);border-color:rgba(242,241,238,.6)}
 .btn.y:hover{background:#fff}.btn.w:hover{border-color:var(--krem)}
@@ -135,6 +136,7 @@ form{background:#dedad3 url(doku/kirec.jpg) 0 0/512px}
   <h1>paylaşmak için gönüllü bir kuruluş</h1>
   <p class="lead">aynı mahallede oturan komşular ev yemeğini, erzakını ve eşyasını birbiriyle paylaşıyor.</p>
   <div class="cta"><a class="btn y" href="app/">sen de katıl</a><a class="btn w" href="#nasil">nasıl işler</a></div>
+  <p class="kurnot">uygulama mağazası gerekmez; telefonunun ana ekranına eklenir. <a href="#ekle">nasıl?</a> mağazalarda da yakında.</p>
  </div>
  <svg viewBox="0 0 520 400" role="img" aria-label="Duvar parçaları arasında salon kapısı; aplik ışığında bir komşu diğerine kap uzatıyor">
   <defs>
@@ -258,13 +260,14 @@ form{background:#dedad3 url(doku/kirec.jpg) 0 0/512px}
 
 <section class="band"><div class="in">
  <h2>sık sorulanlar</h2>
+ <details id="ekle"><summary>uygulamayı telefonuma nasıl eklerim?</summary><p>uygulama mağazası gerekmez. <b>iphone’da</b> sayfayı safari’de aç, alttaki paylaş simgesine dokun, “ana ekrana ekle”yi seç. <b>android’de</b> chrome’da sağ üstteki ⋮ menüsünden “ana ekrana ekle” ya da “uygulamayı yükle”yi seç. komşu, ana ekranında bir uygulama gibi durur ve tek dokunuşla açılır. app store ve google play’de de yakında.</p></details>
  <details><summary>ücretli mi?</summary><p>hayır. uygulama da paylaşılanlar da ücretsiz. para alışverişi yapılmaz.</p></details>
- <details><summary>neden parkta buluşmuyoruz?</summary><p>park yalnızca mahalleyi tanımlar. kalabalıkta kimin kim olduğu belli olmaz; bire bir, bina girişinde buluşmak daha güvenli.</p></details>
+ <details><summary>neden parkta buluşmuyoruz?</summary><p>park yalnızca mahalleyi tanımlar. kalabalıkta kimin kim olduğu belli olmaz; iki komşunun seçtiği saatte, sokağa açılan ilk noktada buluşmak daha güvenli.</p></details>
  <details><summary>adresimi herkes görecek mi?</summary><p>hayır. paylaşımda yalnızca “apartman kapısı önü” gibi bir bilgi görünür. tam adres yalnızca paylaşımı ayıran komşuya açılır.</p></details>
  <details><summary>yemeğin içinde ne olduğu nasıl bilinir?</summary><p>paylaşan komşu malzemeleri işaretler; alerjen içerenler (kuruyemiş, süt, gluten, yumurta, susam) paylaşımda ayrıca yazar.</p></details>
  <details><summary>neden kurye yok?</summary><p>kurye işin içine girince ücret ve kapıya gelen yabancılar da girer. ayıran komşu kendisi gelir: paylaşanın bina girişine ya da dükkânın önüne. böylece paylaşım ücretsiz, güvenli ve yüz yüze kalır.</p></details>
  <details><summary>neden satış yok?</summary><p>burada her şey ücretsiz. para girince paylaşım ticarete döner; güven ve “bugün benden, yarın senden” duygusu kaybolur. esnaf da ürününü satmaz, mahalleyle paylaşır.</p></details>
- <details><summary>esnaf nasıl katılır?</summary><p>esnaf, rafındaki ürünlerden birini ücretsiz olarak paylaşır; ne paylaşacağına ve ne sıklıkla paylaşacağına kendisi karar verir. ilk ayıran komşu dükkânın önünden alır. kalan, tarihi yaklaşmış ya da açılmış ürün yer almaz. satış, reklam ve kampanya yapılmaz; bozuk ürün kuralı esnaf için de geçerlidir. katılan dükkânın vitrinine “komşu’ya üyedir” etiketi verilir.</p></details>
+ <details><summary>esnaf nasıl katılır?</summary><p>esnaf, rafındaki ürünlerden birini ücretsiz olarak paylaşır; ne paylaşacağına ve ne sıklıkla paylaşacağına kendisi karar verir. ilk ayıran komşu dükkânın önünden alır. kalan, tarihi yaklaşmış ya da açılmış ürün yer almaz. satış, reklam ve kampanya yapılmaz; bozuk ürün kuralı esnaf için de geçerlidir. katılan dükkânın camına “bu dükkân da paylaşıyor” etiketi verilir.</p></details>
  <details><summary>büyük firmalar da katılabilir mi?</summary><p>evet, aynı kurallarla: paylaşım ücretsizdir; reklam, logo ya da kampanya yer almaz. firma ne kadar büyük olursa olsun, paylaşımı mahalledeki dükkânının önünde teslim edilen sıradan bir komşu paylaşımıdır.</p></details>
  <details><summary>eşya da paylaşılır mı?</summary><p>evet. iyi durumdaki giysi, mutfak eşyası, kitap ya da oyuncak paylaşılabilir. kırık, yırtık, lekeli ya da eksik parçalı eşya yer almaz; kötü durumda eşya da bozuk ürün gibi bildirilir.</p></details>
  <details><summary>hesabımı silebilir miyim?</summary><p>evet, uygulamada “ben” sekmesinden. hesabın ve paylaşımların, fotoğraflarınla birlikte silinir.</p></details>

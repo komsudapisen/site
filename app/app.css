@@ -487,3 +487,9 @@ body{background:#dedad3 url(../doku/kirec.jpg) 0 0/512px}
 .hazir-mesaj .cip{cursor:pointer}
 .sekmeler button.yeni .i{position:relative}
 .sekmeler button.yeni .i::after{content:"";position:absolute;top:-2px;right:-4px;width:8px;height:8px;border-radius:50%;background:#d69650}
+.kur-adim{margin:6px 0 0;padding-left:22px;line-height:1.7}
+.kur-adim li{margin:2px 0}
+.kur-ik{display:inline-block;vertical-align:-2px;margin-left:2px}
+[data-kur-dugme]+.kur-adim{margin-top:12px}
+[data-kur-dugme]:not([hidden])+.kur-adim{display:none}
+[data-kur-dugme][hidden]{display:none!important}

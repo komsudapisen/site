@@ -158,11 +158,12 @@ function girisEkrani() {
   ekran.innerHTML = `
   <div class="kart vurgu">
     <h1>Komşuya hoş geldin</h1>
-    <p>Mahallende pişeni, artanı, kullanmadığını komşunla paylaş. Satış yok, reklam yok, kurye yok.</p>
+    <p>Mahallende ev yemeğini, erzakını ve eşyanı komşunla paylaşabilirsin. Satış yok, reklam yok, kurye yok.</p>
   </div>
   <form id="f" class="kart" novalidate>
     <label for="eposta">E-posta adresin</label>
     <input id="eposta" type="email" autocomplete="email" inputmode="email" required placeholder="ornek@eposta.com">
+    <label class="onay"><input type="checkbox" id="onay"><span><a href="../gizlilik.html" target="_blank" rel="noopener">Aydınlatma metnini</a> ve <a href="../kurallar.html" target="_blank" rel="noopener">kuralları</a> okudum. Verilerimin bu metinde yazan sunucularda saklanmasına onay veriyorum.</span></label>
     <button class="btn tam" id="gonder">Giriş bağlantısı gönder</button>
     <p class="not">Şifre yok. E-postana gelen bağlantıya dokunman yeterli.</p>
   </form>`;
@@ -170,6 +171,7 @@ function girisEkrani() {
     ev.preventDefault();
     const eposta = $('#eposta').value.trim();
     if (!/^\S+@\S+\.\S+$/.test(eposta)) return mesaj('E-posta adresini kontrol eder misin?', true);
+    if (!$('#onay').checked) return mesaj('Devam etmek için onay kutusunun işaretli olması gerekiyor.', true);
     await bekle($('#gonder'), async () => {
       const { error } = await sb.auth.signInWithOtp({ email: eposta, options: { emailRedirectTo: location.origin + location.pathname } });
       if (error) return mesaj(hataMetni(error), true);
@@ -663,9 +665,25 @@ function benEkrani() {
     <li>Ev yemeğinde malzeme ve alerjenler yazılır. Eşya iyi durumda olur. Kalan, bayat ürün paylaşılmaz.</li>
     <li>3 farklı komşudan bildirim alan hesap kapanır.</li></ul></div>
    <div class="kart"><p>Soru, öneri: <a href="mailto:komsudapisen@komsudapisenbizedusen.com">komsudapisen@komsudapisenbizedusen.com</a></p>
-    <button class="btn tam cizgi" id="cik">Çıkış yap</button></div>`;
+    <p class="not"><a href="../gizlilik.html" target="_blank" rel="noopener">Aydınlatma metni</a> · <a href="../kurallar.html" target="_blank" rel="noopener">Kurallar</a></p>
+    <button class="btn tam cizgi" id="cik">Çıkış yap</button>
+    <button class="btn tam cizgi" id="sil" style="margin-top:10px">Hesabımı sil</button></div>`;
   secimBagla($('#nokta'), nokta, v => nokta = v);
   $('#cik').onclick = () => sb.auth.signOut();
+  $('#sil').onclick = async () => {
+    if (!confirm('Hesabın, adresin, paylaşımların ve ayırmaların kalıcı olarak silinecek. Emin misin?')) return;
+    await bekle($('#sil'), async () => {
+      const uid = S.oturum.user.id;
+      try {
+        const { data: d } = await sb.storage.from('fotolar').list(uid, { limit: 1000 });
+        if (d && d.length) await sb.storage.from('fotolar').remove(d.map(x => `${uid}/${x.name}`));
+      } catch (e) { /* fotoğraf yoksa sorun değil */ }
+      const { error } = await sb.rpc('hesabimi_sil');
+      if (error) return mesaj(hataMetni(error), true);
+      await sb.auth.signOut();
+      mesaj('Hesabın ve bütün bilgilerin silindi. Görüşmek üzere.');
+    });
+  };
   $('#f').onsubmit = async ev => {
     ev.preventDefault();
     const adres = $('#adres').value.trim(), tarif = $('#tarif').value.trim();

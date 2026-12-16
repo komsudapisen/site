@@ -456,3 +456,8 @@ body{background:#dedad3 url(../doku/kirec.jpg) 0 0/512px}
 .sofra .masa path.cz:first-child{fill:url(#cevizP)}
 .kapi .kanat{fill:url(#cevizP)}
 .kapi .tahta{display:none}
+
+.onay{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-size:14px;margin:14px 0;font-weight:300}
+.onay input{width:20px;height:20px;min-height:0;margin:2px 0 0;accent-color:#1f140c}
+.onay a,.not a{color:inherit;text-underline-offset:3px}
+.onay span,.onay a{color:#3a2c20}

@@ -204,13 +204,65 @@ function kodEkrani(eposta) {
   };
 }
 
+/* ---------- çember bulma (OpenStreetMap) ---------- */
+const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+async function getirJson(u, ms) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms);
+  try { const r = await fetch(u, { signal: ctl.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
+  finally { clearTimeout(t); }
+}
+const mesafeYaz = m => m < 1000 ? Math.round(m / 10) * 10 + ' m' : (m / 1000).toFixed(1).replace('.', ',') + ' km';
+async function yakinParklar(lat, lon) {
+  const R = 2000, q = `[out:json][timeout:20];(way["leisure"="park"]["name"](around:${R},${lat},${lon});relation["leisure"="park"]["name"](around:${R},${lat},${lon});node["leisure"="park"]["name"](around:${R},${lat},${lon}););out center tags;`;
+  let ham = null;
+  for (const u of OVERPASS) {
+    try {
+      const j = await getirJson(u + '?data=' + encodeURIComponent(q), 15000);
+      ham = (j.elements || []).map(e => { const c = e.center || e, t = e.tags || {}; return { id: 'osm-' + e.type[0] + e.id, ad: t['name:tr'] || t.name, lat: c.lat, lon: c.lon }; });
+      break;
+    } catch (e) { /* sıradaki sunucu */ }
+  }
+  if (!ham) {
+    const j = await getirJson(`https://photon.komoot.io/api/?q=park&lat=${lat}&lon=${lon}&limit=40&osm_tag=leisure:park&location_bias_scale=0.1&zoom=16`, 12000);
+    ham = (j.features || []).map(f => ({ id: 'osm-' + String(f.properties.osm_type || '').toLowerCase() + f.properties.osm_id, ad: f.properties.name, lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0] }));
+  }
+  const gor = new Set();
+  return ham.filter(x => x.ad && x.lat != null && /^osm-[nwr]\d+$/.test(x.id))
+    .map(x => ({ ...x, uz: uzaklik(lat, lon, x.lat, x.lon) })).filter(x => x.uz <= R * 1.25)
+    .sort((a, b) => a.uz - b.uz).filter(x => { const k = x.ad.toLocaleLowerCase('tr'); if (gor.has(k)) return false; gor.add(k); return true; });
+}
+async function yerAdi(lat, lon) {
+  try {
+    const j = await getirJson(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=14&accept-language=tr&lat=${lat}&lon=${lon}`, 10000);
+    const a = j.address || {}, semt = a.suburb || a.neighbourhood || a.quarter || a.village || a.town || '', il = a.town && a.town !== semt ? a.town : (a.city_district || a.county || a.province || a.city || '');
+    return { semt, yer: [semt, il].filter(Boolean).join(', ') };
+  } catch (e) { return { semt: '', yer: '' }; }
+}
+async function cemberSecenekleri(lat0, lon0) {
+  // gizlilik: konum yaklaşık 100 metreye yuvarlanır
+  const lat = Math.round(lat0 * 1000) / 1000, lon = Math.round(lon0 * 1000) / 1000;
+  const [{ data: mevcut }, parklar, yer] = await Promise.all([sb.rpc('yakin_cemberler', { p_lat: lat, p_lon: lon }), yakinParklar(lat, lon).catch(() => []), yerAdi(lat, lon)]);
+  const liste = (mevcut || []).map(c => ({ id: c.id, ad: c.ad, lat: c.lat, lon: c.lon, uz: c.uzaklik,
+    alt: `${c.yer ? c.yer + ' · ' : ''}${mesafeYaz(c.uzaklik)} · ${c.uye} komşu${c.durum === 'acik' ? ' · açık' : ''}` }));
+  const var_ = new Set(liste.map(c => c.id));
+  parklar.filter(p => !var_.has(p.id)).slice(0, 5).forEach(p => liste.push({ ...p, yeni: true, yer: yer.yer,
+    alt: `${mesafeYaz(p.uz)} · yeni çember, ilk komşu sen olursun` }));
+  if (!parklar.length) {
+    const glat = Math.round(lat * 100) / 100, glon = Math.round(lon * 100) / 100, id = `k-${glat.toFixed(2)}-${glon.toFixed(2)}`;
+    if (!var_.has(id)) liste.push({ id, ad: (yer.semt || 'Mahalle') + ' çevresi', lat: glat, lon: glon, yer: yer.yer, yeni: true, uz: 0,
+      alt: 'Yakında park yok; çember bulunduğun yerin çevresinde kurulur' });
+  }
+  liste.sort((a, b) => (!!a.yeni - !!b.yeni) || (a.uz - b.uz));
+  // 600 metre içinde kurulmuş bir çember varsa önce o gelsin; yoksa en yakın park
+  const yakinMevcut = liste.findIndex(c => !c.yeni && c.uz <= 800);
+  if (yakinMevcut < 0) liste.sort((a, b) => a.uz - b.uz);
+  return liste;
+}
+
 /* ---------- ilk kayıt ---------- */
 async function kayitEkrani() {
-  const [{ data: cemberler, error }, { data: sayilar }] = await Promise.all([
-    sb.from('cemberler').select('*').order('ad'), sb.rpc('cember_sayilari')]);
-  if (error) { ekran.innerHTML = `<div class="kart">${esc(hataMetni(error))}</div>`; return; }
-  const sayi = Object.fromEntries((sayilar || []).map(s => [s.cember_id, Number(s.komsu) + Number(s.esnaf)]));
   const f = { rol: 'komsu', cember: null, nokta: 'kapi' };
+  let secenekler = [];
   ekran.innerHTML = `
   <div class="kart vurgu"><h1>Seni tanıyalım</h1><p>Bir kere dolduracaksın. Adresin yalnızca senin paylaşımını ayıran komşuya görünür.</p></div>
   <form id="f" novalidate>
@@ -228,12 +280,11 @@ async function kayitEkrani() {
    </div>
    <div class="kart">
     <label>Çemberin</label>
-    <p class="not" style="margin-top:0">Çemberler bir parkın çevresindeki 600 metredir. Yeterince komşu katılınca açılır.</p>
-    <button type="button" class="btn ikincil kucuk" id="konum">Konumuma göre sırala</button>
-    <div class="secim" id="cember" style="margin-top:10px;grid-template-columns:1fr">
-      ${cemberler.map(c => `<button type="button" data-v="${esc(c.id)}" data-lat="${c.lat}" data-lon="${c.lon}">${esc(c.ad)}<small>${esc(c.yer || '')} · ${sayi[c.id] || 0}/${c.esik} komşu${c.durum === 'acik' ? ' · açık' : ''}<span class="mesafe"></span></small></button>`).join('')}
-    </div>
-    <p class="not">Parkın listede yok mu? <a href="../#kayit">Ana sayfadan ön kayıt bırak</a>, komşular toplanınca açalım.</p>
+    <p class="not" style="margin-top:0">Evine en yakın parkın çevresindeki yaklaşık 600 metre. Yakında park yoksa bulunduğun yerin çevresinde kurulur. Paylaşım iki kişi arasında başladığı için çember ikinci komşuyla açılır.</p>
+    <button type="button" class="btn ikincil kucuk" id="konum">Konumumu kullan</button>
+    <div class="ara-satir"><input id="semt" maxlength="80" placeholder="ya da semt yaz, ör. Kocatepe, Giresun" aria-label="Semt ya da sokak"><button type="button" class="btn ikincil kucuk" id="semtAra">Ara</button></div>
+    <div id="cemberSonuc"></div>
+    <p class="not">Konumun yalnızca en yakın parkı bulmak için yaklaşık olarak kullanılır, kaydedilmez.</p>
    </div>
    <div class="kart">
     <label>Teslim noktası</label>
@@ -253,26 +304,48 @@ async function kayitEkrani() {
     secimBagla($('#nokta'), f.nokta, v => f.nokta = v);
   };
   secimBagla($('#rol'), f.rol, v => { f.rol = v; $('#esnafAlan').hidden = v !== 'esnaf'; if (v === 'esnaf') f.nokta = 'dukkan'; noktaCiz(); });
-  secimBagla($('#cember'), f.cember, v => f.cember = v);
   noktaCiz();
-  $('#konum').onclick = () => {
-    if (!navigator.geolocation) return mesaj('Bu cihaz konum vermiyor', true);
-    navigator.geolocation.getCurrentPosition(p => {
-      const kutu = $('#cember'), lat = p.coords.latitude, lon = p.coords.longitude;
-      const dugmeler = [...kutu.children].map(b => ({ b, m: uzaklik(lat, lon, +b.dataset.lat, +b.dataset.lon) })).sort((x, y) => x.m - y.m);
-      dugmeler.forEach(({ b, m }) => { b.querySelector('.mesafe').textContent = ' · ' + (m < 1000 ? Math.round(m) + ' m' : (m / 1000).toFixed(1) + ' km'); kutu.appendChild(b); });
-      if (dugmeler[0] && dugmeler[0].m <= 600) dugmeler[0].b.click();
-    }, () => mesaj('Konum alınamadı; listeden seçebilirsin', true), { enableHighAccuracy: false, timeout: 10000 });
+  const sonuc = $('#cemberSonuc');
+  const goster = async (lat, lon) => {
+    sonuc.innerHTML = '<p class="not">Yakındaki parklar aranıyor…</p>'; f.cember = null;
+    try { secenekler = await cemberSecenekleri(lat, lon); }
+    catch (e) { sonuc.innerHTML = '<p class="not">Parklar şu an alınamadı; birkaç saniye sonra yeniden denenebilir.</p>'; return; }
+    sonuc.innerHTML = `<div class="secim" id="cember" style="margin-top:10px;grid-template-columns:1fr">${secenekler.map((c, i) =>
+      `<button type="button" data-v="${i}">${esc(c.ad)}<small>${esc(c.alt)}</small></button>`).join('')}</div>`;
+    secimBagla($('#cember'), '0', v => f.cember = +v); f.cember = 0;
   };
+  $('#konum').onclick = () => {
+    if (!navigator.geolocation) return mesaj('Bu cihaz konum vermiyor; semt yazarak da olur', true);
+    sonuc.innerHTML = '<p class="not">Konumun alınıyor…</p>';
+    navigator.geolocation.getCurrentPosition(p => goster(p.coords.latitude, p.coords.longitude),
+      () => { sonuc.innerHTML = '<p class="not">Konum izni verilmedi, sorun değil; semt yazarak da olur.</p>'; },
+      { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 });
+  };
+  const semtAra = async () => {
+    const q = $('#semt').value.trim(); if (!q) return;
+    sonuc.innerHTML = '<p class="not">Aranıyor…</p>';
+    try {
+      const j = await getirJson('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=tr&accept-language=tr&q=' + encodeURIComponent(q), 12000);
+      if (!j.length) { sonuc.innerHTML = '<p class="not">Bu adı bulamadık. Semt ve ilçe birlikte yazılınca daha kolay bulunur, örneğin “Kocatepe, Giresun”.</p>'; return; }
+      goster(+j[0].lat, +j[0].lon);
+    } catch (e) { sonuc.innerHTML = '<p class="not">Arama şu an yapılamadı; konumla da olur.</p>'; }
+  };
+  $('#semtAra').onclick = semtAra;
+  $('#semt').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); semtAra(); } };
   $('#f').onsubmit = async ev => {
     ev.preventDefault();
     const ad = $('#ad').value.trim(), adres = $('#adres').value.trim(), tarif = $('#tarif').value.trim();
     if (ad.length < 2) return mesaj('Adını yaz (en az 2 harf)', true);
-    if (!f.cember) return mesaj('Çemberini seç', true);
+    if (f.cember == null || !secenekler[f.cember]) return mesaj('Çemberin için konumunu kullan ya da semtini yaz', true);
     if (adres.length < 5) return mesaj('Adresini yaz', true);
     if (f.rol === 'esnaf' && !$('#dukkan').value.trim()) return mesaj('Dükkânının adını yaz', true);
     await bekle($('#kaydet'), async () => {
-      const profil = { id: S.oturum.user.id, ad, cember_id: f.cember, rol: f.rol };
+      const c = secenekler[f.cember];
+      if (c.yeni) {
+        const { error: ce } = await sb.rpc('cember_kur', { p_id: c.id, p_ad: c.ad, p_yer: c.yer || '', p_lat: c.lat, p_lon: c.lon });
+        if (ce) return mesaj(hataMetni(ce), true);
+      }
+      const profil = { id: S.oturum.user.id, ad, cember_id: c.id, rol: f.rol };
       if (f.rol === 'esnaf') { profil.esnaf_turu = $('#tur').value; profil.dukkan_adi = $('#dukkan').value.trim(); }
       let { error } = await sb.from('profiller').insert(profil);
       if (error) return mesaj(hataMetni(error), true);
@@ -287,14 +360,14 @@ async function kayitEkrani() {
 
 function banEkrani() {
   ekran.innerHTML = `<div class="kart"><h1>Hesabın askıya alındı</h1>
-  <p>Üç farklı komşudan bildirim geldiği için hesabın kapatıldı. Bir yanlışlık olduğunu düşünüyorsan bize yaz:</p>
+  <p>Bir bildirim üzerine inceledik ve hesabını askıya aldık. Bir yanlışlık olduğunu düşünüyorsan itiraz için bize yazabilirsin:</p>
   <p><a href="mailto:komsudapisen@komsudapisenbizedusen.com">komsudapisen@komsudapisenbizedusen.com</a></p>
   <button class="btn tam cizgi" id="cik">Çıkış yap</button></div>`;
   $('#cik').onclick = () => sb.auth.signOut();
 }
 
 function kilitKarti() {
-  const esik = S.cember?.esik || 5, n = Math.min(S.sayi || 0, esik);
+  const esik = S.cember?.esik || 2, n = Math.min(S.sayi || 0, esik);
   // Çember: halka üzerinde her komşu bir nokta; katılanlar dolu
   const R = 92, M = 110, nokta = Array.from({ length: esik }, (_, k) => {
     const a = -Math.PI / 2 + k * 2 * Math.PI / esik, x = M + R * Math.cos(a), y = M + R * Math.sin(a);
@@ -309,15 +382,16 @@ function kilitKarti() {
       <text x="${M}" y="${M + 6}" text-anchor="middle" class="sayi">${n}/${esik}</text>
       <text x="${M}" y="${M + 32}" text-anchor="middle" class="etk">komşu</text>
     </svg>
-    <h1>${esc(S.cember?.ad || 'Çemberin')} çemberi açılıyor</h1>
-    <p>${esik - n > 0 ? `${esik - n} kişi daha katılınca` : 'Çok az kaldı;'} paylaşım başlıyor.</p>
-    <button class="btn sicak" id="davet">Komşunu davet et</button>
+    <h1>${esc(S.cember?.ad || 'Çemberin')} çemberi ${n <= 1 ? 'kuruldu' : 'açılıyor'}</h1>
+    <p>Paylaşım iki kişi arasında başlar. Mahallenden ${esik - n <= 1 ? 'bir komşu' : (esik - n) + ' komşu'} daha katıldığında kapı kendiliğinden açılır.</p>
+    <p class="not">Bu arada teslim adresini ekleyebilir, aklına gelen bir komşuna haber verebilirsin.</p>
+    <button class="btn sicak" id="davet">Bir komşuna haber ver</button>
   </section>`;
 }
 function davetBagla() {
   const b = $('#davet'); if (!b) return;
   b.onclick = async () => {
-    const veri = { title: 'Komşu', text: 'Komşuda pişer, bize de düşer. Mahallemizde paylaşıyoruz, sen de katıl:', url: location.origin + '/' };
+    const veri = { title: 'Komşu', text: `Mahallemizde ev yemeği, erzak ve eşya paylaşan bir komşuluk ağı var: Komşu. ${S.cember?.ad ? S.cember.ad + ' çemberimiz' : 'Çemberimiz'} ikinci komşuyla açılıyor. Katılmak istersen:`, url: location.origin + '/app/' };
     try { if (navigator.share) await navigator.share(veri); else { await navigator.clipboard.writeText(veri.text + ' ' + veri.url); mesaj('Davet metni kopyalandı'); } } catch (_) { }
   };
 }
@@ -412,7 +486,7 @@ async function vitrinEkrani() {
     liste.querySelectorAll('[data-ayir]').forEach(b => b.onclick = () => ayirSor(data.find(i => i.id == b.dataset.ayir), b));
   };
   if (!data.length) {
-    liste.innerHTML = `<div class="bos">Kapı kapalı: şu an açık paylaşım yok.<br>İlk paylaşan sen ol!<br><br><button class="btn" id="ilk">Paylaş</button></div>`;
+    liste.innerHTML = `<div class="bos">Kapı kapalı: şu an açık paylaşım yok.<br>İlk paylaşım senden de gelebilir.<br><br><button class="btn" id="ilk">Paylaş</button></div>`;
     $('#ilk').onclick = () => git('paylas'); return;
   }
   ciz();
@@ -607,7 +681,7 @@ async function teslimEkrani() {
     return `<div class="kart"><div class="satir" style="justify-content:space-between"><span class="etiket ${i.tur}">${TUR[i.tur]?.ad || ''}</span><span class="durum ${i.durum}">${i.durum === 'iptal' ? 'Kaldırıldı' : DURUM[i.durum]}</span></div>
       <h3>${esc(i.baslik)}</h3><p class="alt">${gunAdi(i.teslim_gunu)} ${saat(i.teslim_saati)}${aktif ? ` · <b>${esc(aktif.ap?.ad || 'Bir komşu')}</b> ayırdı, gelecek` : ''}</p>
       <div class="satir" style="margin-top:10px">
-        ${aktif ? `<button class="btn kucuk" data-sonuc="teslim" data-a="${aktif.id}">Teslim ettim</button><button class="btn cizgi kucuk" data-sonuc="gelmedi" data-a="${aktif.id}">Gelmedi</button>` : ''}
+        ${aktif ? `<button class="btn kucuk" data-sonuc="teslim" data-a="${aktif.id}" data-ilan="${i.id}">Teslim ettim</button><button class="btn cizgi kucuk" data-sonuc="gelmedi" data-a="${aktif.id}">Gelmedi</button>` : ''}
         ${i.durum === 'acik' ? `<button class="btn cizgi kucuk" data-kaldir="${i.id}">Kaldır</button>` : ''}
         ${son && son.durum !== 'iptal' ? `<button class="btn cizgi kucuk" data-bildir="${esc(son.alan)}" data-ilan="${i.id}">Sorun bildir</button>` : ''}
       </div></div>`;
@@ -617,19 +691,34 @@ async function teslimEkrani() {
     error ? mesaj(hataMetni(error), true) : mesaj('Bıraktın; ilan tekrar vitrinde'); teslimEkrani();
   }));
   ekran.querySelectorAll('[data-sonuc]').forEach(b => b.onclick = () => bekle(b, async () => {
+    const foto = b.dataset.sonuc === 'teslim' ? await fotoAdresi(+b.dataset.ilan) : null;
     const { error } = await sb.rpc('teslim_sonucu', { p_ayirma: +b.dataset.a, p_sonuc: b.dataset.sonuc });
+    if (!error && foto) await fotoSil(foto);
     error ? mesaj(hataMetni(error), true) : mesaj(b.dataset.sonuc === 'teslim' ? 'Elinize sağlık!' : 'İlan tekrar vitrine çıktı'); teslimEkrani();
   }));
   ekran.querySelectorAll('[data-kaldir]').forEach(b => b.onclick = () => bekle(b, async () => {
+    const foto = await fotoAdresi(+b.dataset.kaldir);
     const { error } = await sb.from('ilanlar').update({ durum: 'iptal' }).eq('id', +b.dataset.kaldir);
+    if (!error && foto) await fotoSil(foto);
     error ? mesaj(hataMetni(error), true) : mesaj('Kaldırıldı'); teslimEkrani();
   }));
   ekran.querySelectorAll('[data-bildir]').forEach(b => b.onclick = () => bildirSor(b.dataset.bildir, +b.dataset.ilan));
 }
+// Teslimden ya da kaldırmadan sonra fotoğrafa gerek kalmaz: depodan silinir (adresini veritabanı temizler)
+async function fotoAdresi(ilanId) {
+  try { const { data } = await sb.from('ilanlar').select('foto_url').eq('id', ilanId).maybeSingle(); return data?.foto_url || null; }
+  catch (e) { return null; }
+}
+async function fotoSil(u) {
+  try {
+    const yol = decodeURIComponent(u.split('/fotolar/')[1] || '').split('?')[0];
+    if (yol) await sb.storage.from('fotolar').remove([yol]);
+  } catch (e) { /* haftalık temizlik yakalar */ }
+}
 function bildirSor(hakkinda, ilan_id) {
   const d = document.createElement('dialog');
   d.innerHTML = `<form method="dialog" id="bf"><h2 style="margin-top:0">Sorun bildir</h2>
-    <p class="not">Aynı kişi 3 farklı komşudan bildirim alırsa hesabı kapanır. Lütfen yalnızca gerçek sorunları bildir.</p>
+    <p class="not">Bildirimin doğrudan bize gelir; inceleriz. Gerçekten bir sorun varsa hesabı askıya alırız. Lütfen yalnızca gerçek sorunları bildir.</p>
     <label for="neden">Ne oldu?</label>
     <select id="neden"><option value="gelmedi">Gelmedi / teslim etmedi</option><option value="bozuk">Yemek ya da ürün bozuktu</option><option value="kotu_durum">Eşya kötü durumdaydı</option><option value="art_niyet">Kaba ya da güvensiz davrandı</option><option value="diger">Diğer</option></select>
     <label for="acik">Kısaca anlat (isteğe bağlı)</label><textarea id="acik" maxlength="300"></textarea>
@@ -663,7 +752,7 @@ function benEkrani() {
     <li>Teslim saatini paylaşan seçer. Teslim apartman girişinde ya da site güvenliğinde olur, daire kapısında asla.</li>
     <li>Alan kişi gider. Adres yalnızca ayırana görünür.</li>
     <li>Ev yemeğinde malzeme ve alerjenler yazılır. Eşya iyi durumda olur. Kalan, bayat ürün paylaşılmaz.</li>
-    <li>3 farklı komşudan bildirim alan hesap kapanır.</li></ul></div>
+    <li>Bildirimler bize gelir; inceleriz. Gerçek bir sorunda hesap askıya alınır, itiraz hakkı vardır.</li></ul></div>
    <div class="kart"><p>Soru, öneri: <a href="mailto:komsudapisen@komsudapisenbizedusen.com">komsudapisen@komsudapisenbizedusen.com</a></p>
     <p class="not"><a href="../gizlilik.html" target="_blank" rel="noopener">Aydınlatma metni</a> · <a href="../kurallar.html" target="_blank" rel="noopener">Kurallar</a></p>
     <button class="btn tam cizgi" id="cik">Çıkış yap</button>

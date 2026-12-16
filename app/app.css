@@ -461,3 +461,15 @@ body{background:#dedad3 url(../doku/kirec.jpg) 0 0/512px}
 .onay input{width:20px;height:20px;min-height:0;margin:2px 0 0;accent-color:#1f140c}
 .onay a,.not a{color:inherit;text-underline-offset:3px}
 .onay span,.onay a{color:#3a2c20}
+
+.ara-satir{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
+.ara-satir input{margin:0}
+/* sıcak bekleme: ince halka, bekleyen komşu yavaşça nefes alır */
+.halka .iz{stroke:rgba(31,20,12,.14);stroke-width:1.5}
+.halka .ilerleme{stroke:var(--esp);stroke-width:1.5}
+.halka .dolu{fill:var(--esp);stroke:var(--esp)}
+.halka .bos{fill:rgba(214,150,80,.18);stroke:#c98a4b;stroke-width:1.2;stroke-dasharray:3 3;transform-box:fill-box;transform-origin:center;animation:nefes 2.8s ease-in-out infinite}
+@keyframes nefes{50%{fill:rgba(214,150,80,.42);transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.halka .bos{animation:none}}
+.halka .sayi{font-weight:300}
+.kilit .not{max-width:34ch;margin-left:auto;margin-right:auto}

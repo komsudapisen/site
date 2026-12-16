@@ -74,6 +74,10 @@ a{color:inherit}
 .circ span{display:inline-block;font-size:13px;letter-spacing:.04em;border:1px solid var(--esp);border-radius:3px;padding:0 8px;margin-top:6px}
 .circ span.open{background:var(--esp);color:var(--krem)}
 .circ .open-i::after{background:var(--ates);box-shadow:0 0 10px 3px rgba(214,150,80,.5)}
+.cember-anlat{display:grid;grid-template-columns:160px minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.cember-anlat svg{width:100%;height:auto}
+.cember-anlat p{margin:0 0 14px;max-width:62ch;color:var(--soft)}
+@media(max-width:600px){.cember-anlat{grid-template-columns:minmax(0,1fr)}.cember-anlat svg{width:120px}}
 .join{background:var(--esp2);color:var(--krem)}
 .jgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
 @media(max-width:880px){.jgrid{grid-template-columns:minmax(0,1fr)}}
@@ -127,7 +131,7 @@ form{background:#dedad3 url(doku/kirec.jpg) 0 0/512px}
  <div>
   <h1>paylaşmak için gönüllü bir kuruluş</h1>
   <p class="lead">aynı mahallede oturan komşular ev yemeğini, erzakını ve eşyasını birbiriyle paylaşıyor. ücretsiz, bire bir, bina girişinde.</p>
-  <div class="cta"><a class="btn y" href="#haber">mahallene gelince haber verelim</a><a class="btn w" href="#nasil">nasıl işler</a></div>
+  <div class="cta"><a class="btn y" href="app/">uygulamaya katıl</a><a class="btn w" href="#nasil">nasıl işler</a></div>
  </div>
  <svg viewBox="0 0 520 400" role="img" aria-label="Duvar parçaları arasında salon kapısı; aplik ışığında bir komşu diğerine kap uzatıyor">
   <defs>
@@ -189,7 +193,7 @@ form{background:#dedad3 url(doku/kirec.jpg) 0 0/512px}
    <div><h3>sokağa açılan ilk nokta</h3><p>teslim apartman kapısının ya da site güvenliğinin önünde olur. kimse kimsenin evine çıkmaz.</p></div>
    <div><h3>bire bir</h3><p>her paylaşım iki komşu arasında. ayıran gelir, paylaşan kapının önüne iner.</p></div>
    <div><h3>ıssız sokakta başka bir nokta</h3><p>istenirse yakındaki aydınlık bir yer, örneğin bir eczane ya da market önü, teslim noktası olabilir.</p></div>
-   <div><h3>bozuk ürün</h3><p>bozuk ürün veren ya da art niyetli bir hesap, üç farklı komşudan bildirim alınca kapanır.</p></div>
+   <div><h3>bozuk ürün</h3><p>bozuk ürün ya da art niyet uygulamadan bildirilir; bildirim doğrudan bize gelir. inceleriz, gerçekten bir sorun varsa hesap askıya alınır. yanlışlık olduğunu düşünen itiraz edebilir.</p></div>
   </div>
  </div>
 </div></section>
@@ -212,14 +216,20 @@ form{background:#dedad3 url(doku/kirec.jpg) 0 0/512px}
 
 <section class="band" id="cemberler" style="padding-top:0"><div class="in">
  <h2>park çemberleri</h2>
- <p style="margin:0 0 12px;color:var(--soft);max-width:65ch">bir çember iki komşuyla açılır; paylaşım zaten iki kişi arasında başlar. ilk çember beşiktaş’ta, abbasağa parkı çevresinde. <a href="deneme.html" style="font-weight:400;text-decoration-thickness:1px;text-underline-offset:3px">haritada en yakın çember (deneme) →</a></p>
- <div class="circ" id="circ"></div>
+ <div class="cember-anlat">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#1f140c" stroke-width=".6" stroke-dasharray="2 2.4"/><circle cx="50" cy="50" r="6" fill="none" stroke="#1f140c" stroke-width=".7"/><g fill="none" stroke="#1f140c" stroke-width=".55"><path d="M24 34l4-3.5 4 3.5v5h-8zM68 28l4-3.5 4 3.5v5h-8zM70 64l4-3.5 4 3.5v5h-8zM22 62l4-3.5 4 3.5v5h-8zM45 76l4-3.5 4 3.5v5h-8z"/></g></svg>
+  <div>
+   <p>her mahalle, evlere en yakın parkın çevresindeki yaklaşık 600 metrelik bir çember. uygulamaya katılırken konumunu ya da semtini verirsin; en yakın park bulunur, orada çember yoksa kendiliğinden kurulur. yakında park yoksa çember bulunduğun yerin çevresinde kurulur.</p>
+   <p>paylaşım iki kişi arasında başladığı için çember ikinci komşuyla açılır. örneğin beşiktaş’ta abbasağa parkı’nın çevresi bir çember olur; o çevrede oturan iki komşu katıldığında kapı açılır.</p>
+   <p><a href="deneme.html" style="text-underline-offset:3px">haritada en yakın çember (deneme) →</a></p>
+  </div>
+ </div>
 </div></section>
 
 <section class="band join" id="haber"><div class="in jgrid">
  <div>
-  <h2>mahallene gelince haber verelim</h2>
-  <p style="font-size:18px;max-width:46ch;margin:0 0 16px">çemberin açıldığı gün sana yazarız. o günden sonra vitrin açık; yemeğini, erzakını, eşyanı paylaşabilirsin.</p>
+  <h2>önce haber almak istersen</h2>
+  <p style="font-size:18px;max-width:46ch;margin:0 0 16px">uygulamaya hemen katılmak yerine önce haber almak istersen, çemberin açıldığında sana yazarız.</p>
   <p style="max-width:46ch;margin:0">adresini sormuyoruz. adın, sana nasıl ulaşacağımız ve en yakın park yeterli.</p>
  </div>
  <form id="f" novalidate>
@@ -227,8 +237,7 @@ form{background:#dedad3 url(doku/kirec.jpg) 0 0/512px}
    <label for="ad">adın</label><input id="ad" name="ad" autocomplete="given-name" required>
    <label for="ilet">e-posta ya da telefon</label><input id="ilet" name="iletisim" autocomplete="email" required>
    <label for="kim">nasıl katılıyorsun?</label><select id="kim" name="kim"><option value="">komşu olarak</option><option>fırın</option><option>bakkal</option><option>manav</option><option>market</option><option>makarnacı</option><option>tatlıcı / çikolatacı</option><option>kahveci</option><option>tuhafiye</option><option>beyaz eşyacı</option><option>firma / marka</option><option>başka bir esnaf</option></select>
-   <label for="cem">en yakın park</label><select id="cem" name="cember"></select>
-   <div id="digerW" hidden><label for="diger">park ya da mahalle adı</label><input id="diger" name="diger" placeholder="Örn. Ihlamur, Fulya, Arnavutköy"></div>
+   <label for="cem">en yakın park ya da semt</label><input id="cem" name="cember" maxlength="80" placeholder="ör. abbasağa parkı, kocatepe">
    <label class="chk"><input type="checkbox" id="kvkk" required><span><a href="gizlilik.html" target="_blank" rel="noopener">aydınlatma metnini</a> okudum. çemberim açılınca bu bilgilerle bana ulaşılmasına ve bilgilerimin metinde yazan sunucularda saklanmasına onay veriyorum. bilgilerim başka amaçla kullanılmaz ve istediğimde silinir.</span></label>
    <button class="btn r" type="submit">gönder</button>
    <p class="err" id="err" role="alert"></p>
@@ -247,8 +256,8 @@ form{background:#dedad3 url(doku/kirec.jpg) 0 0/512px}
  <details><summary>neden satış yok?</summary><p>burada her şey ücretsiz. para girince paylaşım ticarete döner; güven ve “bugün benden, yarın senden” duygusu kaybolur. esnaf da ürününü satmaz, mahalleyle paylaşır.</p></details>
  <details><summary>esnaf nasıl katılır?</summary><p>esnaf, rafındaki ürünlerden birini ücretsiz paylaşım olarak ilan eder; ne paylaşacağına ve ne sıklıkla paylaşacağına kendisi karar verir. ilk ayıran komşu dükkânın önünden alır. kalan, tarihi yaklaşmış ya da açılmış ürün yer almaz. satış, reklam ve kampanya yapılmaz; bozuk ürün kuralı esnaf için de geçerlidir. katılan dükkânın vitrinine “komşu’ya üyedir” etiketi verilir.</p></details>
  <details><summary>büyük firmalar da katılabilir mi?</summary><p>evet, aynı kurallarla: paylaşım ücretsizdir; reklam, logo ya da kampanya yer almaz. firma ne kadar büyük olursa olsun, ilan mahalledeki dükkânının önünde teslim edilen sıradan bir komşu paylaşımıdır.</p></details>
- <details><summary>eşya da paylaşılır mı?</summary><p>evet. iyi durumdaki giysi, mutfak eşyası, kitap ya da oyuncak paylaşılabilir. kırık, yırtık, lekeli ya da eksik parçalı eşya yer almaz; kötü durumda eşya veren hesap da bozuk ürün kuralıyla kapanır.</p></details>
- <details><summary>bozuk ürün gelirse?</summary><p>uygulamadan bildirilir. üç farklı komşudan bildirim alan hesap kapanır.</p></details>
+ <details><summary>eşya da paylaşılır mı?</summary><p>evet. iyi durumdaki giysi, mutfak eşyası, kitap ya da oyuncak paylaşılabilir. kırık, yırtık, lekeli ya da eksik parçalı eşya yer almaz; kötü durumda eşya da bozuk ürün gibi bildirilir.</p></details>
+ <details><summary>bozuk ürün gelirse?</summary><p>uygulamadan bildirilir; bildirim doğrudan bize gelir. inceleriz, gerçekten bir sorun varsa hesabı askıya alırız. yanlışlık olduğunu düşünen itiraz edebilir.</p></details>
 </div></section>
 
 <footer class="band"><div class="in">
@@ -258,23 +267,14 @@ form{background:#dedad3 url(doku/kirec.jpg) 0 0/512px}
 
 <script>
 {
-// Çember durumu: bir çember açılınca durum:'acik' yap.
-const CEMBERLER=[
- {id:'abbasaga',ad:'Abbasağa Parkı',yer:'Beşiktaş',durum:'pilot'},
- {id:'yildiz',ad:'Yıldız Parkı',yer:'Beşiktaş',durum:'kayit'},
- {id:'macka',ad:'Maçka Parkı',yer:'Şişli / Beşiktaş',durum:'kayit'}];
-const DURUM={acik:['open','vitrin açık'],pilot:['','pilot · iki komşuyla açılır'],kayit:['','ön kayıt açık']};
 // Ön kayıt formu: Google Form bağlanınca doldurulacak.
 const FORM={action:'https://docs.google.com/forms/d/e/1FAIpQLSciPmx0Ddat8AZFm7SlOYAoOGhGlgd58AcDVBUgcxnrZM8EWg/formResponse',yedek:'https://docs.google.com/forms/d/e/1FAIpQLSciPmx0Ddat8AZFm7SlOYAoOGhGlgd58AcDVBUgcxnrZM8EWg/viewform',alan:{ad:'entry.315364279',iletisim:'entry.859618867',cember:'entry.377949354'}};
 
 const $=id=>document.getElementById(id);
-$('circ').innerHTML=CEMBERLER.map(c=>{const [k,t]=DURUM[c.durum];return `<div><i class="${k?'open-i':''}"></i><div><h3>${c.ad.toLocaleLowerCase('tr')}</h3><div style="color:var(--soft);font-size:14px">${c.yer.toLocaleLowerCase('tr')}</div><span class="${k}">${t}</span></div></div>`}).join('');
-$('cem').innerHTML=CEMBERLER.map(c=>`<option value="${c.ad}">${c.ad.toLocaleLowerCase('tr')}</option>`).join('')+'<option value="diger">başka bir yer</option>';
-$('cem').onchange=e=>{$('digerW').hidden=e.target.value!=='diger'};
 
 $('f').addEventListener('submit',async e=>{
  e.preventDefault();
- const ad=$('ad').value.trim(),il=$('ilet').value.trim(),cs=$('cem').value,kim=$('kim').value,park=cs==='diger'?($('diger').value.trim()||'Başka bir yer'):cs,cem=park+(kim?' · Esnaf: '+kim:'');
+ const ad=$('ad').value.trim(),il=$('ilet').value.trim(),kim=$('kim').value,park=$('cem').value.trim()||'Belirtilmedi',cem=park+(kim?' · Esnaf: '+kim:'');
  if(!ad||!il){$('err').textContent='adın ve sana nasıl ulaşacağımız eksik kaldı.';return}
  if(!/@|\d{7,}/.test(il.replace(/\s/g,''))){$('err').textContent='e-posta ya da telefon tam görünmüyor.';return}
  if(!$('kvkk').checked){$('err').textContent='devam etmek için onay kutusunun işaretli olması gerekiyor.';return}

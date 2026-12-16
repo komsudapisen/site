@@ -102,12 +102,8 @@ body{text-transform:lowercase}input,.leaflet-control-attribution{text-transform:
 <script src="vendor/leaflet/leaflet.js"></script>
 <script>
 const YARICAP=600, ARAMA=2000;
-// Bizim çemberlerimiz: sitedeki listeyle aynı. Durumlar elle güncellenir.
-const BILINEN=[
- {ad:'Abbasağa Parkı',durum:'pilot'},
- {ad:'Yıldız Parkı',durum:'kayit'},
- {ad:'Maçka Parkı',durum:'kayit'}];
-const DURUM={acik:['open','Vitrin açık'],pilot:['','Pilot · yakında açılıyor'],kayit:['','Ön kayıt açık'],yeni:['','Henüz kimse yok']};
+const BILINEN=[];
+const DURUM={acik:['open','Vitrin açık'],pilot:['','Pilot · yakında açılıyor'],kayit:['','Ön kayıt açık'],yeni:['','Çember']};
 const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 
 const $=id=>document.getElementById(id);
@@ -179,8 +175,8 @@ async function yerlestir(lat,lon,etiket){
  if(!liste.length){
   L.circle([lat,lon],{radius:YARICAP,color:'#6e4e34',weight:2,dashArray:'6 6',fillColor:'#d69650',fillOpacity:.15}).addTo(katman);
   yaz(`<span class="tag">Yeni çember</span><h2 style="margin-top:8px">Yakınında isimli park yok</h2>
-   <p class="d">2 km içinde park bulunamadı. Böyle yerlerde çember senin bulunduğun noktanın çevresinde açılır; teslim noktası olarak cami avlusu, meydan ya da bir esnaf önü seçilir.</p>
-   <a class="btn cta" href="./#haber">bu bölge için kayıt</a>`);
+   <p class="d">2 km içinde park bulunamadı. Böyle yerlerde çember senin bulunduğun yerin çevresinde kurulur; ikinci komşu katılınca açılır.</p>
+   <a class="btn cta" href="app/">uygulamada bu bölgeye katıl</a>`);
   return}
  sec(0);
 }
@@ -202,7 +198,7 @@ function sec(i){
   <p class="d">${ic?`Parka ${m(p.uz)} uzaktasın, 600 metrelik çemberin içindesin.`:`Parka ${m(p.uz)} uzaktasın. Çemberin biraz dışında kalıyorsun ama en yakın park bu; seni buraya yazarız.`}</p>
   <div style="font-weight:800;font-size:15px">Yakındaki parklar</div>
   <ol>${diger}</ol>
-  <a class="btn cta" href="./#haber">bu çember için kayıt</a>`);
+  <a class="btn cta" href="app/">uygulamada bu çembere katıl</a>`);
  $('sonuc').querySelectorAll('li button').forEach(b=>b.onclick=()=>sec(+b.dataset.i));
 }
 

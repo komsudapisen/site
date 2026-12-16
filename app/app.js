@@ -688,13 +688,13 @@ async function teslimEkrani() {
   }).join('') : `<div class="bos">Henüz paylaşmadın.</div>`;
   ekran.querySelectorAll('[data-birak]').forEach(b => b.onclick = () => bekle(b, async () => {
     const { error } = await sb.rpc('ayirma_iptal', { p_ayirma: +b.dataset.birak });
-    error ? mesaj(hataMetni(error), true) : mesaj('Bıraktın; ilan tekrar vitrinde'); teslimEkrani();
+    error ? mesaj(hataMetni(error), true) : mesaj('Bıraktın; paylaşım tekrar vitrinde'); teslimEkrani();
   }));
   ekran.querySelectorAll('[data-sonuc]').forEach(b => b.onclick = () => bekle(b, async () => {
     const foto = b.dataset.sonuc === 'teslim' ? await fotoAdresi(+b.dataset.ilan) : null;
     const { error } = await sb.rpc('teslim_sonucu', { p_ayirma: +b.dataset.a, p_sonuc: b.dataset.sonuc });
     if (!error && foto) await fotoSil(foto);
-    error ? mesaj(hataMetni(error), true) : mesaj(b.dataset.sonuc === 'teslim' ? 'Elinize sağlık!' : 'İlan tekrar vitrine çıktı'); teslimEkrani();
+    error ? mesaj(hataMetni(error), true) : mesaj(b.dataset.sonuc === 'teslim' ? 'Elinize sağlık!' : 'Paylaşım tekrar vitrine çıktı'); teslimEkrani();
   }));
   ekran.querySelectorAll('[data-kaldir]').forEach(b => b.onclick = () => bekle(b, async () => {
     const foto = await fotoAdresi(+b.dataset.kaldir);
